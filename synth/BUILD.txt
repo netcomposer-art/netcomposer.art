@@ -1,7 +1,7 @@
 app: ASTRID (NetComposer Synth)
 repo: netcomposer-art/astrid
-commit: fbf1fad8a7bce29a39823f757efba83548ea0536
-built: 2026-11-27T19:55:51.546Z
+commit: a13c6b9e1c838d53e928560e2c86428f83214ff2
+built: 2026-11-28T17:09:56.492Z
 base: /synth/
 api: https://synth.netcomposer.art
 migrate-from: https://synth.netcomposer.art
