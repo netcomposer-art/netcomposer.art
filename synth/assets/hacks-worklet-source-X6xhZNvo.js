@@ -485,9 +485,12 @@ function ncBiquadStep(f, io, out) {
   }
 function ncEqCreate(sr) {
     return {
-      type: 'eq', sr: sr, f: [ncBiquad(), ncBiquad(), ncBiquad()],
+      type: 'eq', sr: sr, f: [ncBiquad(), ncBiquad(), ncBiquad(), ncBiquad(), ncBiquad()],
       lowS: 0, lowT: 0, midS: 0, midT: 0, hiS: 0, hiT: 0, logHzS: 6.907755278982137, logHzT: 6.907755278982137,
       lowHz: 250, highHz: 4000, midQ: 0.9, range: 12,
+      lmS: 0, lmT: 0, lmLogS: 5.991464547107982, lmLogT: 5.991464547107982, lmQ: 0.9, lmOn: false,
+      hmS: 0, hmT: 0, hmLogS: 8.160518247477505, hmLogT: 8.160518247477505, hmQ: 0.9, hmOn: false,
+      lowLogS: 5.521460917862246, lowLogT: 5.521460917862246, lowHzT: 250, hiLogS: 8.294049640102028, hiLogT: 8.294049640102028, highHzT: 4000,
       flat: true, dirty: true, tick: 0,
       bypass: 1, bypassT: 1, kFast: ncCoef(0.02, sr), kSlow: ncCoef(0.08, sr), immediate: false
     };
@@ -500,17 +503,23 @@ function ncEqApply(st, p, snap) {
     }
     var v2 = p.low_hz != null || p.high_hz != null || p.mid_q != null;
     if (v2) st.range = 18;
-    if (p.low_hz != null) st.lowHz = clamp(p.low_hz, st.lowHz, 40, 400);
-    if (p.high_hz != null) st.highHz = clamp(p.high_hz, st.highHz, 2000, 12000);
+    if (p.low_hz != null) { st.lowHzT = clamp(p.low_hz, st.lowHzT, 30, 600); st.lowLogT = Math.log(st.lowHzT); if (snap || st.flat) { st.lowLogS = st.lowLogT; st.lowHz = st.lowHzT; } }
+    if (p.high_hz != null) { st.highHzT = clamp(p.high_hz, st.highHzT, 2000, 16000); st.hiLogT = Math.log(st.highHzT); if (snap || st.flat) { st.hiLogS = st.hiLogT; st.highHz = st.highHzT; } }
     if (p.mid_q != null) st.midQ = clamp(p.mid_q, st.midQ, 0.3, 6);
+    if (p.lm_q != null) st.lmQ = clamp(p.lm_q, st.lmQ, 0.3, 6);
+    if (p.hm_q != null) st.hmQ = clamp(p.hm_q, st.hmQ, 0.3, 6);
     var r = st.range;
     st.lowT = clamp(p.low_db, st.lowT, -r, r);
     st.midT = clamp(p.mid_db, st.midT, -r, r);
     st.hiT = clamp(p.high_db, st.hiT, -r, r);
+    st.lmT = clamp(p.lm_db, st.lmT, -r, r);
+    st.hmT = clamp(p.hm_db, st.hmT, -r, r);
     var hz = clamp(p.mid_hz, Math.exp(st.logHzT), 200, 5000);
     st.logHzT = Math.log(hz);
+    if (p.lm_hz != null) st.lmLogT = Math.log(clamp(p.lm_hz, 400, 60, 1500));
+    if (p.hm_hz != null) st.hmLogT = Math.log(clamp(p.hm_hz, 3500, 800, 12000));
     st.dirty = true;
-    if (snap) { st.lowS = st.lowT; st.midS = st.midT; st.hiS = st.hiT; st.logHzS = st.logHzT; }
+    if (snap) { st.lowS = st.lowT; st.midS = st.midT; st.hiS = st.hiT; st.logHzS = st.logHzT; st.lmS = st.lmT; st.hmS = st.hmT; st.lmLogS = st.lmLogT; st.hmLogS = st.hmLogT; }
   }
 function ncEqStep(st, io, out) {
     var xL = io[0], xR = io[1];
@@ -526,29 +535,44 @@ function ncEqStep(st, io, out) {
       if (Math.abs(st.hiT - st.hiS) < 1e-4) st.hiS = st.hiT;
       if (Math.abs(st.logHzT - st.logHzS) < 1e-5) st.logHzS = st.logHzT;
     }
-    var flat = st.lowS === 0 && st.midS === 0 && st.hiS === 0;
+    if (st.lmS !== st.lmT || st.lmLogS !== st.lmLogT || st.hmS !== st.hmT || st.hmLogS !== st.hmLogT || st.lowLogS !== st.lowLogT || st.hiLogS !== st.hiLogT) {
+      st.lmS += (st.lmT - st.lmS) * k; if (Math.abs(st.lmT - st.lmS) < 1e-4) st.lmS = st.lmT;
+      st.lmLogS += (st.lmLogT - st.lmLogS) * k; if (Math.abs(st.lmLogT - st.lmLogS) < 1e-5) st.lmLogS = st.lmLogT;
+      st.hmS += (st.hmT - st.hmS) * k; if (Math.abs(st.hmT - st.hmS) < 1e-4) st.hmS = st.hmT;
+      st.hmLogS += (st.hmLogT - st.hmLogS) * k; if (Math.abs(st.hmLogT - st.hmLogS) < 1e-5) st.hmLogS = st.hmLogT;
+      if (st.lowLogS !== st.lowLogT) { st.lowLogS += (st.lowLogT - st.lowLogS) * k; if (Math.abs(st.lowLogT - st.lowLogS) < 1e-5) st.lowLogS = st.lowLogT; st.lowHz = st.lowLogS === st.lowLogT ? st.lowHzT : Math.exp(st.lowLogS); }
+      if (st.hiLogS !== st.hiLogT) { st.hiLogS += (st.hiLogT - st.hiLogS) * k; if (Math.abs(st.hiLogT - st.hiLogS) < 1e-5) st.hiLogS = st.hiLogT; st.highHz = st.hiLogS === st.hiLogT ? st.highHzT : Math.exp(st.hiLogS); }
+      moving = true;
+    }
+    var flat = st.lowS === 0 && st.midS === 0 && st.hiS === 0 && st.lmS === 0 && st.hmS === 0;
     if (flat) {
-      if (!st.flat) { ncEqClear(st); st.flat = true; }
+      if (!st.flat) { ncEqClear(st); st.flat = true; st.lmOn = false; st.hmOn = false; }
       out[0] = xL; out[1] = xR;
       return;
     }
     if (st.flat) { st.flat = false; st.dirty = true; st.tick = 0; }
-    // Coefficients follow moving dials every 16 samples, then once more when they settle.
     var redo = false;
     if (moving) { st.dirty = true; redo = (st.tick++ & 15) === 0; }
     else if (st.dirty) { redo = true; st.dirty = false; st.tick = 0; }
+    var lm = st.lmS !== 0, hm = st.hmS !== 0;
+    if (lm && !st.lmOn) { st.f[3].z1L = 0; st.f[3].z2L = 0; st.f[3].z1R = 0; st.f[3].z2R = 0; st.lmOn = true; redo = true; } else if (!lm) st.lmOn = false;
+    if (hm && !st.hmOn) { st.f[4].z1L = 0; st.f[4].z2L = 0; st.f[4].z1R = 0; st.f[4].z2R = 0; st.hmOn = true; redo = true; } else if (!hm) st.hmOn = false;
     if (redo) {
       ncBiquadSet(st.f[0], 0, st.lowHz, st.lowS, 0.7071, st.sr);
       ncBiquadSet(st.f[1], 1, Math.exp(st.logHzS), st.midS, st.midQ, st.sr);
       ncBiquadSet(st.f[2], 2, st.highHz, st.hiS, 0.7071, st.sr);
+      if (lm) ncBiquadSet(st.f[3], 1, Math.exp(st.lmLogS), st.lmS, st.lmQ, st.sr);
+      if (hm) ncBiquadSet(st.f[4], 1, Math.exp(st.hmLogS), st.hmS, st.hmQ, st.sr);
     }
     (NC_IO[0] = xL, NC_IO[1] = xR, ncBiquadStep(st.f[0], NC_IO, out));
+    if (lm) (NC_IO[0] = out[0], NC_IO[1] = out[1], ncBiquadStep(st.f[3], NC_IO, out));
     (NC_IO[0] = out[0], NC_IO[1] = out[1], ncBiquadStep(st.f[1], NC_IO, out));
+    if (hm) (NC_IO[0] = out[0], NC_IO[1] = out[1], ncBiquadStep(st.f[4], NC_IO, out));
     (NC_IO[0] = out[0], NC_IO[1] = out[1], ncBiquadStep(st.f[2], NC_IO, out));
   }
 function ncEqClear(st) {
     var i;
-    for (i = 0; i < 3; i++) { st.f[i].z1L = 0; st.f[i].z2L = 0; st.f[i].z1R = 0; st.f[i].z2R = 0; }
+    for (i = 0; i < 5; i++) { st.f[i].z1L = 0; st.f[i].z2L = 0; st.f[i].z1R = 0; st.f[i].z2R = 0; }
   }
 function ncPassSet(f, kind, hz, q, sr) {
     var w0 = 6.283185307179586 * hz / sr;
