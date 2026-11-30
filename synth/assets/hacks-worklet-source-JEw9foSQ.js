@@ -1547,6 +1547,67 @@ function asChoirStep(st, io, out) {
     out[0] = xL * (1 - m) + (0.35 * xL + 1.6 * sumL) * t;
     out[1] = xR * (1 - m) + (0.35 * xR + 1.6 * sumR) * t;
   }
+function asDelayLRApply(st, p, snap) {
+    if (st.lrOffT === undefined) { st.lrPP = 0; st.lrOffS = 0; st.lrOffT = 0; st.lrWdS = 1; st.lrWdT = 1; }
+    // hacks.ts sends them only when moved: a missing one is its default (Off, 0, 100 %).
+    st.lrPP = p.pingpong != null && +p.pingpong ? 1 : 0;
+    st.lrOffT = asClamp(p.offset_s == null ? 0 : +p.offset_s * st.sr, 0, 0, 0.2 * st.sr);
+    if (st.lrOffT > st.n - 8 - st.dlyT) st.lrOffT = st.n - 8 - st.dlyT;
+    if (st.lrOffT < 0) st.lrOffT = 0;
+    st.lrWdT = asClamp(p.width == null ? 1 : p.width, 1, 0, 2);
+    if (snap) { st.lrOffS = st.lrOffT; st.lrWdS = st.lrWdT; }
+  }
+function asDelayLROn(st) {
+    return st.lrOffT !== undefined && (st.lrPP === 1 || st.lrOffS !== 0 || st.lrOffT !== 0 || st.lrWdS !== 1 || st.lrWdT !== 1);
+  }
+function asDelayLRStep(st, io, out) {
+    var xL = io[0], xR = io[1];
+    var kf = st.immediate ? 1 : st.kFast;
+    var ks = st.immediate ? 1 : st.kSlow;
+    st.dlyS += (st.dlyT - st.dlyS) * ks;
+    st.fbS += (st.fbT - st.fbS) * kf;
+    st.wetS += (st.wetT - st.wetS) * kf;
+    var off = st.lrOffS + (st.lrOffT - st.lrOffS) * ks;
+    if (off - st.lrOffT < 1e-6 && off - st.lrOffT > -1e-6) off = st.lrOffT;
+    st.lrOffS = off;
+    var wd = st.lrWdS + (st.lrWdT - st.lrWdS) * kf;
+    if (wd - st.lrWdT < 1e-9 && wd - st.lrWdT > -1e-9) wd = st.lrWdT;
+    st.lrWdS = wd;
+    var n = st.n, max = n - 3;
+    var ago = st.dlyS;
+    var i0 = Math.floor(ago);
+    var f = ago - i0;
+    if (i0 < 1) { i0 = 1; f = 0; }
+    if (i0 > max) { i0 = max; f = 0; }
+    var aL = ncIdx(st.w, n, i0);
+    var bL = aL === 0 ? n - 1 : aL - 1;
+    var dL = st.bufL[aL] * (1 - f) + st.bufL[bL] * f;
+    var agoR = ago + off;
+    var r0 = Math.floor(agoR);
+    var fR = agoR - r0;
+    if (r0 < 1) { r0 = 1; fR = 0; }
+    if (r0 > max) { r0 = max; fR = 0; }
+    var aR = ncIdx(st.w, n, r0);
+    var bR = aR === 0 ? n - 1 : aR - 1;
+    var dR = st.bufR[aR] * (1 - fR) + st.bufR[bR] * fR;
+    var fb = st.fbS;
+    if (st.lrPP === 1) {
+      st.bufL[st.w] = ncFlush((xL + xR) * 0.5 + fb * dR);
+      st.bufR[st.w] = ncFlush(fb * dL);
+    } else {
+      st.bufL[st.w] = ncFlush(xL + fb * dL);
+      st.bufR[st.w] = ncFlush(xR + fb * dR);
+    }
+    var w = st.w + 1;
+    st.w = w >= n ? 0 : w;
+    var eL = dL, eR = dR;
+    if (wd !== 1) { var md = (dL + dR) * 0.5; eL = md + (dL - md) * wd; eR = md + (dR - md) * wd; }
+    var wet = st.wetS;
+    var dryG = Math.cos(wet * HALFPI);
+    var wetG = Math.sin(wet * HALFPI);
+    out[0] = dryG * xL + wetG * eL;
+    out[1] = dryG * xR + wetG * eR;
+  }
 function ncWidgetCreate(type, sr) {
     var st;
     if (type === 'flanger') st = asFlangerCreate(sr);
@@ -1572,6 +1633,7 @@ function ncWidgetApply(st, p, snap, bypass, auto) {
     else if (st.type === 'hall') asHallApply(st, p, snap);
     else if (st.type === 'choir') asChoirApply(st, p, snap);
     ncVendorWidgetApply(st, p, snap, bypass, auto);
+    if (st.type === 'delay') asDelayLRApply(st, p, snap);
   }
 function ncClearState(st) {
     if (st && asIsMod(st.type)) {
@@ -1587,7 +1649,22 @@ function ncClearState(st) {
   }
 function ncWidgetStep(st, io, out) {
     var xL = io[0], xR = io[1];
-    if (!asIsMod(st.type)) (NC_IO[0] = xL, NC_IO[1] = xR, ncVendorWidgetStep(st, NC_IO, out));
+    if (st.type === 'delay' && asDelayLROn(st)) {
+      // The site's ncWidgetStep, with its Delay step swapped for the left-right one (same bypass, same order).
+      var kd = st.immediate ? 1 : st.kFast;
+      st.bypass += (st.bypassT - st.bypass) * kd;
+      (NC_IO[0] = xL, NC_IO[1] = xR, asDelayLRStep(st, NC_IO, out));
+      var bd = st.bypass;
+      if (bd < 0.999) {
+        if (bd <= 0.001) { out[0] = xL; out[1] = xR; }
+        else {
+          var dg = Math.cos(bd * HALFPI);
+          var wg = Math.sin(bd * HALFPI);
+          out[0] = dg * xL + wg * out[0];
+          out[1] = dg * xR + wg * out[1];
+        }
+      }
+    } else if (!asIsMod(st.type)) (NC_IO[0] = xL, NC_IO[1] = xR, ncVendorWidgetStep(st, NC_IO, out));
     else {
       var k = st.immediate ? 1 : st.kFast;
       st.bypass += (st.bypassT - st.bypass) * k;
