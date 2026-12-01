@@ -1,5 +1,5 @@
 app: VANE Arp
 repo: netcomposer-art/vane
-commit: 70e7609bd8f9854c5b1a06b82b95230f7a2d9006
-built: 2026-12-01T15:47:32.476Z
+commit: 8b4a513b2dd7cebfebfc240579382a64211b0b58
+built: 2026-12-01T18:19:31.731Z
 base: /vane/
