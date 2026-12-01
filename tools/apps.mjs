@@ -26,7 +26,7 @@ export const APPS = {
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
     // The Studio loads the instruments in iframes from their own paths.
-    alsoLoads: ["/rhythm/", "/bass/", "/synth/", "/lucy/", "/nyx/", "/calliope/", "/aria/", "/looper/"],
+    alsoLoads: ["/rhythm/", "/bass/", "/synth/", "/lucy/", "/nyx/", "/calliope/", "/vane/", "/aria/", "/looper/"],
   },
   lucy: {
     name: "LUCY Audio",
@@ -44,6 +44,14 @@ export const APPS = {
   calliope: {
     name: "CALLIOPE Generator",
     repo: "netcomposer-art/calliope",
+    build: ["node", "scripts/build-site.mjs"],
+    out: "dist",
+  },
+  // The Studio's arp module (no sound of its own): up to four lanes that never restart, each played into an
+  // instrument over the Studio's notes bus (Peter, 2026-12-01). Only when the player adds it.
+  vane: {
+    name: "VANE Arp",
+    repo: "netcomposer-art/vane",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
