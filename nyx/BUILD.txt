@@ -1,5 +1,5 @@
 app: NYX Sampler
 repo: netcomposer-art/nyx
-commit: 5bcf6ffbb5dd5e6582e905c4354b227e61d33da6
-built: 2026-12-03T15:09:07.330Z
+commit: 8f679a818a607d3343c30be327e234bf6d39529f
+built: 2026-12-03T15:33:54.503Z
 base: /nyx/
