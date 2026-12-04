@@ -1,5 +1,5 @@
 app: NetComposer Studio
 repo: netcomposer-art/nc-studio
-commit: 08ed5da6bcaad7d91f282c26f27e3a2f3be693a6
-built: 2026-12-04T01:41:28.201Z
+commit: 8bae53bb6174359a56c6e707eaef31264f73b046
+built: 2026-12-04T04:42:53.259Z
 base: /studio/
