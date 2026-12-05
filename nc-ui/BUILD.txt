@@ -1,6 +1,6 @@
 repo: netcomposer-art/nc-ui
-commit: 8e176b0e50a927160ec75b915610b694b2e005f6
-branch: layers-colours
+commit: 21df806b0ad6e4fb6884edbf312aaed9b6d1bcab
+branch: layers-presets
 version: 0.2.0
-date: 2026-12-05T03:27:40.873Z
+date: 2026-12-05T15:31:49.533Z
 base: /nc-ui/
