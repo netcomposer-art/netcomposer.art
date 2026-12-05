@@ -1,6 +1,6 @@
 repo: netcomposer-art/nc-ui
-commit: b3f2c574e426108428407d3ba1c629f165e0614a
-branch: eq-grab-cursor
+commit: 8e176b0e50a927160ec75b915610b694b2e005f6
+branch: layers-colours
 version: 0.2.0
-date: 2026-12-04T17:15:04.594Z
+date: 2026-12-05T03:27:40.873Z
 base: /nc-ui/

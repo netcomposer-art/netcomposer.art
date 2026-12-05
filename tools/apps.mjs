@@ -26,7 +26,7 @@ export const APPS = {
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
     // The Studio loads the instruments in iframes from their own paths.
-    alsoLoads: ["/rhythm/", "/bass/", "/synth/", "/lucy/", "/nyx/", "/calliope/", "/vane/", "/lfo/", "/aria/", "/looper/"],
+    alsoLoads: ["/rhythm/", "/bass/", "/synth/", "/lucy/", "/nyx/", "/calliope/", "/vane/", "/lfo/", "/layers/", "/aria/", "/looper/"],
   },
   lucy: {
     name: "LUCY Audio",
@@ -60,6 +60,14 @@ export const APPS = {
   lfo: {
     name: "LFO Global modulators",
     repo: "netcomposer-art/lfo",
+    build: ["node", "scripts/build-site.mjs"],
+    out: "dist",
+  },
+  // The Studio's Layers module (no sound of its own): one keyboard plays up to four instruments at once, each at its
+  // own octave, semitones, keys and level (Peter, 2026-12-04). Only when the player adds it.
+  layers: {
+    name: "Layers",
+    repo: "netcomposer-art/layers",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },

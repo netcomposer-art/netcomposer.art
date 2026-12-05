@@ -1,0 +1,5 @@
+app: Layers
+repo: netcomposer-art/layers
+commit: 7a37c2f1552ee5156ab24615519b2b1cd58c4c56
+built: 2026-12-05T12:13:00.539Z
+base: /layers/
