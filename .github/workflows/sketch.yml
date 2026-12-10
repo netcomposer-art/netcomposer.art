@@ -6,7 +6,8 @@ on:
 
 jobs:
   render:
-    runs-on: ubuntu-latest
+    # Pinned (2026-12-10): ubuntu-latest moved to 26.04, whose apt sources had no Ubuntu archive, so ffmpeg wasn't found.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
