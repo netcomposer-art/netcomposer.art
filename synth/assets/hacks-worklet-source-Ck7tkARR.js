@@ -1614,7 +1614,10 @@ function asDriveBiasApply(st, p, snap) {
     if (snap) st.biasS = st.biasT;
   }
 function asDriveBiasOn(st) {
-    return st.biasT !== undefined && (st.biasS !== 0 || st.biasT !== 0);
+    if (st.biasT !== undefined && (st.biasS !== 0 || st.biasT !== 0)) return true;
+    // the site's step plays: its antialiasing f is F at bias 0
+    if (st.fB !== undefined) st.fB = 0;
+    return false;
   }
 function asDcBlock(st, x, i, w) {
     var dc = st.dc, y = x - dc[i] + st.dcR * dc[i + 2];
@@ -1622,9 +1625,12 @@ function asDcBlock(st, x, i, w) {
     dc[i] = x; dc[i + 2] = y;
     return w === 1 ? y : x + (y - x) * w;
   }
-function asBiasAdaa(st, ch, u, B, tb) {
+function asBiasF(u, B, tb) {
     var v = u + B, a = v < 0 ? -v : v;
-    var F = a + Math.log(1 + Math.exp(-2 * a)) - 0.6931471805599453 - tb * u;
+    return a + Math.log(1 + Math.exp(-2 * a)) - 0.6931471805599453 - tb * u;
+  }
+function asBiasAdaa(st, ch, u, B, tb) {
+    var F = asBiasF(u, B, tb);
     var d = u - st.u[ch];
     var y = (d > 1e-5 || d < -1e-5) ? (F - st.f[ch]) / d : Math.tanh(0.5 * (u + st.u[ch]) + B) - tb;
     st.u[ch] = u; st.f[ch] = F;
@@ -1645,13 +1651,17 @@ function asDriveBiasStep(st, io, out) {
     if (B === 0) { st.dc[0] = 0; st.dc[1] = 0; st.dc[2] = 0; st.dc[3] = 0; }
     var trim = st.outS === 0 ? 1 : Math.pow(10, st.outS / 20);
     if (st.driveS === 0) {
-      st.u[0] = 0; st.u[1] = 0; st.f[0] = 0; st.f[1] = 0;
+      st.u[0] = 0; st.u[1] = 0; st.f[0] = 0; st.f[1] = 0; st.fB = 0;
       out[0] = xL * trim; out[1] = xR * trim;
       return;
     }
     var g = Math.pow(10, st.driveS / 20) - 1;
     var comp = 0.25 / Math.tanh(0.25 * g) / g;
     var tb = Math.tanh(B), w = B >= 0.03 ? 1 : B / 0.03; // full from 5 % bias
+    // The antialiasing divides F(u) - F(u_prev) by u - u_prev, so both must use this sample's bias: while the bias
+    // moves (or right after the site's unbiased step, whose f is F at bias 0), F(u_prev) is worked out again with it.
+    // Without this the mismatch is divided by tiny input steps near the peaks: loud crackle (Peter, 2026-12-11).
+    if (B !== st.fB) { st.f[0] = asBiasF(st.u[0], B, tb); st.f[1] = asBiasF(st.u[1], B, tb); st.fB = B; }
     var a = g * comp * asBiasAdaa(st, 0, g * xL, B, tb);
     var b = g * comp * asBiasAdaa(st, 1, g * xR, B, tb);
     if (B !== 0) { a = asDcBlock(st, a, 0, w); b = asDcBlock(st, b, 1, w); }
@@ -1673,7 +1683,7 @@ function ncWidgetCreate(type, sr) {
     // sample peaks since the processor last read them. Set here, so every state has them from the start.
     if (st) { st.mt = 0; st.pi = 0; st.po = 0; st.pg = 0; }
     // the Drive's Bias state (asDriveBiasApply), made here so nothing allocates once it plays
-    if (st && st.type === 'drive') { st.biasS = 0; st.biasT = 0; st.dc = new Float64Array(4); st.dcR = 1 - TWOPI * 10 / sr; }
+    if (st && st.type === 'drive') { st.biasS = 0; st.biasT = 0; st.fB = 0; st.dc = new Float64Array(4); st.dcR = 1 - TWOPI * 10 / sr; }
     return st;
   }
 function ncWidgetApply(st, p, snap, bypass, auto) {
@@ -1700,7 +1710,7 @@ function ncClearState(st) {
       return;
     }
     ncVendorClearState(st);
-    if (st && st.type === 'drive' && st.dc) st.dc.fill(0);
+    if (st && st.type === 'drive' && st.dc) { st.dc.fill(0); st.fB = -1; } // f was zeroed: work it out again
   }
 function ncWidgetStep(st, io, out) {
     var xL = io[0], xR = io[1];
