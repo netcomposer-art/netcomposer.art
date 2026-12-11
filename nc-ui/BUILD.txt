@@ -1,6 +1,6 @@
 repo: netcomposer-art/nc-ui
-commit: 8219eb6ea48972c4aede7024417a73d9cc549a81
+commit: d29ed8b921c0e27e4a99d9c407cf4263d37a5800
 branch: main
 version: 0.2.0
-date: 2026-12-06T22:13:35.848Z
+date: 2026-12-11T15:09:58.993Z
 base: /nc-ui/
