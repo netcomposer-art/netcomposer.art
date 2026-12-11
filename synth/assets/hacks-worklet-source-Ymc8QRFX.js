@@ -1608,6 +1608,57 @@ function asDelayLRStep(st, io, out) {
     out[0] = dryG * xL + wetG * eL;
     out[1] = dryG * xR + wetG * eR;
   }
+function asDriveBiasApply(st, p, snap) {
+    // hacks.ts sends it only when moved: a missing one is 0.
+    st.biasT = asClamp(p.bias == null ? 0 : +p.bias, 0, 0, 1);
+    if (snap) st.biasS = st.biasT;
+  }
+function asDriveBiasOn(st) {
+    return st.biasT !== undefined && (st.biasS !== 0 || st.biasT !== 0);
+  }
+function asDcBlock(st, x, i, w) {
+    var dc = st.dc, y = x - dc[i] + st.dcR * dc[i + 2];
+    if (y > -1e-15 && y < 1e-15) y = 0;
+    dc[i] = x; dc[i + 2] = y;
+    return w === 1 ? y : x + (y - x) * w;
+  }
+function asBiasAdaa(st, ch, u, B, tb) {
+    var v = u + B, a = v < 0 ? -v : v;
+    var F = a + Math.log(1 + Math.exp(-2 * a)) - 0.6931471805599453 - tb * u;
+    var d = u - st.u[ch];
+    var y = (d > 1e-5 || d < -1e-5) ? (F - st.f[ch]) / d : Math.tanh(0.5 * (u + st.u[ch]) + B) - tb;
+    st.u[ch] = u; st.f[ch] = F;
+    return y;
+  }
+function asDriveBiasStep(st, io, out) {
+    var xL = io[0], xR = io[1];
+    var k = st.immediate ? 1 : st.kFast;
+    st.driveS += (st.driveT - st.driveS) * k;
+    st.outS += (st.outT - st.outS) * k;
+    st.mixS += (st.mixT - st.mixS) * k;
+    if (Math.abs(st.driveT - st.driveS) < 1e-5) st.driveS = st.driveT;
+    if (Math.abs(st.outT - st.outS) < 1e-5) st.outS = st.outT;
+    if (Math.abs(st.mixT - st.mixS) < 1e-6) st.mixS = st.mixT;
+    st.biasS += (st.biasT - st.biasS) * k;
+    if (Math.abs(st.biasT - st.biasS) < 1e-6) st.biasS = st.biasT;
+    var B = st.biasS * 0.6; // nc-fx's BIAS_MAX
+    if (B === 0) { st.dc[0] = 0; st.dc[1] = 0; st.dc[2] = 0; st.dc[3] = 0; }
+    var trim = st.outS === 0 ? 1 : Math.pow(10, st.outS / 20);
+    if (st.driveS === 0) {
+      st.u[0] = 0; st.u[1] = 0; st.f[0] = 0; st.f[1] = 0;
+      out[0] = xL * trim; out[1] = xR * trim;
+      return;
+    }
+    var g = Math.pow(10, st.driveS / 20) - 1;
+    var comp = 0.25 / Math.tanh(0.25 * g) / g;
+    var tb = Math.tanh(B), w = B >= 0.03 ? 1 : B / 0.03; // full from 5 % bias
+    var a = g * comp * asBiasAdaa(st, 0, g * xL, B, tb);
+    var b = g * comp * asBiasAdaa(st, 1, g * xR, B, tb);
+    if (B !== 0) { a = asDcBlock(st, a, 0, w); b = asDcBlock(st, b, 1, w); }
+    var m = st.mixS;
+    out[0] = trim * ((1 - m) * xL + m * a);
+    out[1] = trim * ((1 - m) * xR + m * b);
+  }
 function ncWidgetCreate(type, sr) {
     var st;
     if (type === 'flanger') st = asFlangerCreate(sr);
@@ -1621,6 +1672,8 @@ function ncWidgetCreate(type, sr) {
     // Level taps (the Hacks cards' meters): mt 1 while the page meters this hack; pi / po its input and output
     // sample peaks since the processor last read them. Set here, so every state has them from the start.
     if (st) { st.mt = 0; st.pi = 0; st.po = 0; st.pg = 0; }
+    // the Drive's Bias state (asDriveBiasApply), made here so nothing allocates once it plays
+    if (st && st.type === 'drive') { st.biasS = 0; st.biasT = 0; st.dc = new Float64Array(4); st.dcR = 1 - TWOPI * 10 / sr; }
     return st;
   }
 function ncWidgetApply(st, p, snap, bypass, auto) {
@@ -1634,6 +1687,7 @@ function ncWidgetApply(st, p, snap, bypass, auto) {
     else if (st.type === 'choir') asChoirApply(st, p, snap);
     ncVendorWidgetApply(st, p, snap, bypass, auto);
     if (st.type === 'delay') asDelayLRApply(st, p, snap);
+    else if (st.type === 'drive') asDriveBiasApply(st, p, snap);
   }
 function ncClearState(st) {
     if (st && asIsMod(st.type)) {
@@ -1646,6 +1700,7 @@ function ncClearState(st) {
       return;
     }
     ncVendorClearState(st);
+    if (st && st.type === 'drive' && st.dc) st.dc.fill(0);
   }
 function ncWidgetStep(st, io, out) {
     var xL = io[0], xR = io[1];
@@ -1662,6 +1717,21 @@ function ncWidgetStep(st, io, out) {
           var wg = Math.sin(bd * HALFPI);
           out[0] = dg * xL + wg * out[0];
           out[1] = dg * xR + wg * out[1];
+        }
+      }
+    } else if (st.type === 'drive' && asDriveBiasOn(st)) {
+      // The site's ncWidgetStep, with its Drive step swapped for the biased one (same bypass, same order).
+      var kb = st.immediate ? 1 : st.kFast;
+      st.bypass += (st.bypassT - st.bypass) * kb;
+      (NC_IO[0] = xL, NC_IO[1] = xR, asDriveBiasStep(st, NC_IO, out));
+      var bb = st.bypass;
+      if (bb < 0.999) {
+        if (bb <= 0.001) { out[0] = xL; out[1] = xR; }
+        else {
+          var dgb = Math.cos(bb * HALFPI);
+          var wgb = Math.sin(bb * HALFPI);
+          out[0] = dgb * xL + wgb * out[0];
+          out[1] = dgb * xR + wgb * out[1];
         }
       }
     } else if (!asIsMod(st.type)) (NC_IO[0] = xL, NC_IO[1] = xR, ncVendorWidgetStep(st, NC_IO, out));
