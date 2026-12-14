@@ -58,7 +58,7 @@ export const APPS = {
   // The Studio's Global LFOs (no sound of its own): four LFOs every instrument computes alike, in phase
   // (Peter, 2026-12-02). Only when the player adds it.
   lfo: {
-    name: "LFO Global modulators",
+    name: "OLGA LFO",
     repo: "netcomposer-art/lfo",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",

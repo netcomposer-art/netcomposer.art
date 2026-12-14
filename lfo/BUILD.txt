@@ -1,5 +1,5 @@
-app: LFO Global modulators
+app: OLGA LFO
 repo: netcomposer-art/lfo
-commit: 1f491f0725fde4822631a006c3e25f326c789827
-built: 2026-12-02T22:54:11.509Z
+commit: bf7ce1c6a14163991508d643e9f8a7c100345927
+built: 2026-12-14T03:38:25.742Z
 base: /lfo/
