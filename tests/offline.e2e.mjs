@@ -102,7 +102,21 @@ const browser = await chromium.launch({
   args: ["--autoplay-policy=no-user-gesture-required", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"],
 });
 
+// Not a first visit (the Studio's first-visit.ts, 2026-12-13): a first visit now opens a blank canvas and offers the
+// demo; this test wants every instrument in, as a returning Studio has. Legacy-copy "on" is inert and says so.
+function notFirstVisit() {
+  try {
+    if (window.top !== window) return;
+    if (
+      localStorage.getItem("netcomposer.studio.instances.v1") === null &&
+      localStorage.getItem("netcomposer.studio.legacy-copy.v1") === null
+    )
+      localStorage.setItem("netcomposer.studio.legacy-copy.v1", "on");
+  } catch {}
+}
+
 async function studio(ctx, { width = 1440, height = 1000 } = {}) {
+  await ctx.addInitScript(notFirstVisit);
   const page = await ctx.newPage();
   await page.setViewportSize({ width, height });
   const errors = [];
