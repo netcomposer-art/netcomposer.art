@@ -4,19 +4,19 @@
 export const APPS = {
   synth: {
     name: "ASTRID",
-    repo: "psemmelhack/NetComposer-Synth",
+    repo: "netcomposer-art/astrid",
     build: ["node", "artifacts/netcomposer-synth/build-site.mjs"],
     out: "artifacts/netcomposer-synth/dist/site",
   },
   rhythm: {
     name: "PETRA Rhythm",
-    repo: "psemmelhack/ASTRID-Rhythm",
+    repo: "netcomposer-art/petra",
     build: ["node", "scripts/build-site.mjs"],
     out: "apps/rhythm/dist",
   },
   bass: {
     name: "OLIVE Bass",
-    repo: "psemmelhack/ASTRID-Bass",
+    repo: "netcomposer-art/olive",
     build: ["node", "scripts/build-site.mjs"],
     out: "apps/bass/dist",
   },
@@ -59,7 +59,7 @@ export const APPS = {
   // (Peter, 2026-12-02). Only when the player adds it.
   lfo: {
     name: "OLGA LFO",
-    repo: "netcomposer-art/lfo",
+    repo: "netcomposer-art/olga",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
@@ -83,7 +83,7 @@ export const APPS = {
   // back over the Studio's notes bus (Peter, 2026-11-10). Only when the player adds it.
   looper: {
     name: "LUPA Looper",
-    repo: "netcomposer-art/looper",
+    repo: "netcomposer-art/lupa",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
