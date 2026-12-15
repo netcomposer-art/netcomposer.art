@@ -129,6 +129,10 @@ main { min-width: 0; max-width: var(--help-measure); padding: var(--help-gap) 0 
 }
 .help h1 .kind { color: var(--nc-ui-text-sub); }
 .lede { font-size: var(--help-h3); line-height: var(--nc-ui-leading-normal); color: var(--nc-ui-text-sub); margin: 0 0 var(--nc-ui-space-40); }
+/* "Source on GitHub" under the lede (tools/help/source.mjs; off until the open-source launch). */
+.lede:has(+ .source) { margin-bottom: var(--nc-ui-space-16); }
+.source { margin: 0 0 var(--nc-ui-space-40); font-size: var(--nc-ui-font-size-sm); color: var(--nc-ui-text-sub); }
+.source a { color: var(--nc-ui-text-sub); font-family: var(--nc-ui-font-family-mono); }
 .help h2 {
   margin: var(--nc-ui-space-64) 0 var(--nc-ui-space-16);
   padding-top: var(--nc-ui-space-16);
