@@ -81,3 +81,21 @@ test("help pages use no inline colours, scripts or images", () => {
     assert.doesNotMatch(html, /#[0-9a-f]{6}\b/i, `${slug}: no raw colour`);
   }
 });
+
+test("Source on GitHub: off until launch; when on, every page links its folders in netcomposer-art/triki", async () => {
+  const { SOURCE, SOURCE_LIVE, sourceUrl } = await import("../tools/help/source.mjs");
+  const { loadPages, render } = await import("../tools/help/build.mjs");
+  assert.deepEqual(Object.keys(SOURCE).sort(), [...ORDER].sort(), "every help page has its source folders");
+  const pages = await loadPages();
+  for (const slug of ORDER) {
+    const shown = readFileSync(join(site, fileOf(slug)), "utf8");
+    // triki is private until the open-source launch: no page may link it yet.
+    if (!SOURCE_LIVE) assert.ok(!shown.includes("github.com/netcomposer-art/triki"), `${slug}: no triki link before launch`);
+    const live = render(pages, slug, true);
+    for (const path of SOURCE[slug]) {
+      assert.ok(live.includes(`href="${sourceUrl(path)}"`), `${slug}: links ${path || "the repository"} when on`);
+      assert.match(path, /^$|^(apps|packages)\/[a-z-]+$/, `${slug}: ${path} is a triki folder`);
+    }
+    assert.match(live, /<p class="source">Source on GitHub: /, `${slug}: the line under the title`);
+  }
+});

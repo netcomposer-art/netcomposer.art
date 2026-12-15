@@ -10,6 +10,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { sourceLine } from "./source.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, "..", "..");
@@ -67,7 +68,7 @@ function navList(pages, current) {
   ).join("");
 }
 
-export function render(pages, slug) {
+export function render(pages, slug, live) {
   const p = pages[slug];
   const i = ORDER.indexOf(slug);
   const prev = i > 0 ? ORDER[i - 1] : null;
@@ -112,7 +113,7 @@ export function render(pages, slug) {
 <ol class="crumbs" aria-label="Breadcrumbs">${crumbs}</ol>
 <h1>${p.title}</h1>
 ${p.lede ? `<p class="lede">${p.lede}</p>` : ""}
-${toc}
+${sourceLine(slug, live)}${toc}
 ${withAnchors(p.body.trim())}
 ${pager}
 </main>
