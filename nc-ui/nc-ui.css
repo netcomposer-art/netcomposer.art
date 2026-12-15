@@ -495,6 +495,7 @@
   --nc-synth-key-white: var(--nc-ui-color-ivory);
   --nc-synth-key-black: var(--nc-ui-text);
   --nc-synth-key-hint-on-dark: var(--nc-ui-color-paper);
+  --nc-synth-key-on: var(--nc-ui-color-accent-pad);
   --nc-synth-key-held-base: var(--nc-ui-color-white);
   --nc-synth-keybed-height: 64px;
   --nc-synth-curve-label-font: var(--nc-ui-font-family-mono-generic);

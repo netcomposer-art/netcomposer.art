@@ -2,12 +2,22 @@
 
 netcomposer.art serves ASTRID at `/synth/`, PETRA Rhythm at `/rhythm/`, OLIVE Bass at `/bass/` and NetComposer Studio at `/studio/`, next to Create at `/create/`. The Studio loads the instruments in same-origin iframes and plays them on one AudioContext. Everything sits on one origin so NC Sync (BroadcastChannel, same-origin only) reaches every app. The plan is `hosting/one-domain-proposal.md`, approved 2026-10-27.
 
-| Path | Source repo (private) | Built by |
-|---|---|---|
-| `/synth/` | psemmelhack/NetComposer-Synth | `node artifacts/netcomposer-synth/build-site.mjs` |
-| `/rhythm/` | psemmelhack/ASTRID-Rhythm | `node scripts/build-site.mjs` |
-| `/bass/` | psemmelhack/ASTRID-Bass | `node scripts/build-site.mjs` |
-| `/studio/` | netcomposer-art/nc-studio | `node scripts/build-site.mjs` |
+Every app is one folder of the monorepo **netcomposer-art/triki** (private until launch; since 2026-12-15, before that one repo per app). `tools/apps.mjs` is the list.
+
+| Path | App | Folder in triki | Built by (in that folder) |
+|---|---|---|---|
+| `/synth/` | ASTRID | `apps/astrid` | `node artifacts/netcomposer-synth/build-site.mjs` |
+| `/rhythm/` | PETRA Rhythm | `apps/petra` | `node scripts/build-site.mjs` |
+| `/bass/` | OLIVE Bass | `apps/olive` | `node scripts/build-site.mjs` |
+| `/studio/` | TRIKI Studio | `apps/studio` | `node scripts/build-site.mjs` |
+| `/lucy/` | LUCY Audio | `apps/lucy` | `node scripts/build-site.mjs` |
+| `/nyx/` | NYX Sampler | `apps/nyx` | `node scripts/build-site.mjs` |
+| `/calliope/` | CALLIOPE Generator | `apps/calliope` | `node scripts/build-site.mjs` |
+| `/vane/` | VANE Arp | `apps/vane` | `node scripts/build-site.mjs` |
+| `/lfo/` | OLGA LFO | `apps/olga` | `node scripts/build-site.mjs` |
+| `/layers/` | Layers | `apps/layers` | `node scripts/build-site.mjs` |
+| `/aria/` | ARIA Situation | `apps/aria` | `node scripts/build-site.mjs` |
+| `/looper/` | LUPA Looper | `apps/lupa` | `node scripts/build-site.mjs` |
 
 One service worker serves them all: `/sw.js`, scope `/` (below, "Offline"). `/synth/sw.js` and `/bass/sw.js` are the
 retired workers of ASTRID and Bass: they only delete their old caches and unregister an old registration.
@@ -39,23 +49,23 @@ visit then offline; deploy A then B; a failed save).
 
 ## The one live nc-ui at /nc-ui/
 
-`/nc-ui/` is the NetComposer design language (netcomposer-art/nc-ui): tokens and the module kit. Every instrument links `/nc-ui/nc-ui.css` (the Studio and ASTRID link `/nc-ui/tokens.css`), so a change published here reaches every module on its next load, with no app rebuild. Each app carries a fallback that loads only if `/nc-ui/` fails. Publish with `node tools/pull-ui.mjs --from <nc-ui clone at the commit to ship>`; `nc-ui/BUILD.txt` names the commit.
+`/nc-ui/` is the NetComposer design language (triki's `packages/nc-ui`): tokens and the module kit. Every instrument links `/nc-ui/nc-ui.css` (the Studio and ASTRID link `/nc-ui/tokens.css`), so a change published here reaches every module on its next load, with no app rebuild. Each app carries a fallback that loads only if `/nc-ui/` fails. Publish with `node tools/pull-ui.mjs --from <triki clone at the commit to ship>`; `nc-ui/BUILD.txt` names the commit. Publish it together with any app built from the same commit: ASTRID bundles no token copy.
 
 ## How a build gets here
 Builds are committed to this repo. GitHub Pages deploys `main` as it is, with no build step and no secrets.
 
-1. Merge the app's hosting PR in its own repo.
-2. In a clone of that repo, check out the commit to ship (normally its `main`) and install node_modules.
-3. Run `node tools/pull-app.mjs <synth|rhythm|bass|studio> --from <clone>`. It runs the app's `build:site`, checks the output, and replaces `<app>/` here. The checks are:
+1. Merge the change in triki.
+2. In a clone of netcomposer-art/triki, check out the commit to ship (normally its `main`).
+3. Run `node tools/pull-app.mjs <synth|rhythm|bass|studio|lucy|nyx|calliope|vane|lfo|layers|aria|looper> --from <triki clone>`. It installs the app's folder if needed, runs its site build there, checks the output, and replaces `<app>/` here. The checks are:
    - `index.html` and `BUILD.txt` exist;
-   - the build is from the clone's HEAD with no uncommitted changes;
+   - the build is from the clone's HEAD with no uncommitted changes, and `BUILD.txt` names the app's folder;
    - every asset sits under `/<app>/`;
    - there are no source maps.
 4. Run `node --test tests/apps.test.mjs` (it also checks `sw.js`, which step 3 rewrote).
 5. Optionally run `node tools/serve-local.mjs` (port 5720) and open the apps on one origin.
 6. Commit `<app>/` and `sw.js` in a PR. Merging to `main` publishes it.
 
-`<app>/BUILD.txt` always says which repo and commit is live.
+`<app>/BUILD.txt` always says which repo, folder and commit is live (builds from before 2026-12-15 name the old per-app repos).
 
 ### Later: deploy builds as an Actions artifact (follow-up, not set up)
 Each full set of builds adds about 2.2 MB to this repo's history, which is fine for v1 (decided 2026-10-27). A later step is to switch Pages to "GitHub Actions" as its source and deploy an artifact built by a workflow (`actions/upload-pages-artifact` then `actions/deploy-pages`), so built files stop landing in the repo. That means changing the Pages source setting, which only Peter does, plus the read-only token described above. Neither exists yet.

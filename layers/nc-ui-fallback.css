@@ -496,6 +496,7 @@
   --nc-synth-key-white: var(--nc-ui-color-ivory);
   --nc-synth-key-black: var(--nc-ui-text);
   --nc-synth-key-hint-on-dark: var(--nc-ui-color-paper);
+  --nc-synth-key-on: var(--nc-ui-color-accent-pad);
   --nc-synth-key-held-base: var(--nc-ui-color-white);
   --nc-synth-keybed-height: 64px;
   --nc-synth-curve-label-font: var(--nc-ui-font-family-mono-generic);
@@ -2701,6 +2702,14 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
 .nc-eq-node[data-tone="3"] { --nc-eq-tone: var(--nc-ui-eq-band-3); }
 .nc-eq-node[data-tone="4"] { --nc-eq-tone: var(--nc-ui-eq-band-4); }
 .nc-eq-node[data-tone="5"] { --nc-eq-tone: var(--nc-ui-eq-band-5); }
+/* A selected dot's sliders (Peter, 2026-12-06): the selected-row tint, edge to edge into the module padding as a lane
+   row's, with a marker in the dot's own colour. Nothing moves: the inset and the padding cancel. */
+[data-nc-eq-linked] {
+  margin-inline: calc(-1 * var(--nc-ui-row-inset));
+  padding-inline: var(--nc-ui-row-inset);
+  background: var(--nc-ui-accent-tint);
+  box-shadow: inset var(--nc-ui-marker-width) 0 0 var(--nc-eq-tone, var(--nc-ui-accent));
+}
 /* The hit area (target-min), and a soft halo in the band's colour while it is hovered, focused or dragged. */
 .nc-eq-node::before {
   content: "";
@@ -3361,7 +3370,16 @@ html[data-nc-hosted] .nc-step-editor[data-placement="sheet"] { bottom: var(--nc-
 }
 /* nc-ui help (installHelpTips): a label's description, shown when the pointer rests on it. The toast's dark slab,
    smaller and wrapping; it never takes the pointer, so it can't block the control under it. No motion. */
-[data-nc-help] { cursor: help; }
+/* No help cursor: the "?" over every control was annoying and distracting (Peter, 2026-12-05). Each element keeps its
+   own cursor; the dotted underline on hover says there is help, and the words come after the pointer rests. Apps built
+   with an older kit still carry the help cursor in their fallback layer: this rule (unlayered in the live sheet, no
+   specificity, so any control's own cursor still wins) puts the plain arrow back over them. */
+:where([data-nc-help]:not(a, button, input, select, textarea, [role="button"], [role="slider"], [contenteditable])) {
+  cursor: default;
+}
+:where(input[data-nc-help], textarea[data-nc-help]) {
+  cursor: auto;
+}
 [data-nc-help]:hover { text-decoration: underline dotted; text-underline-offset: 0.2em; }
 /* The EQ graph carries help text on its plot and every dot, and the "?" above read as "not something to drag" (Peter,
    2026-12-04). The dots show a hand (closed while dragged), the plot the plain arrow; the help still shows on hover. A
@@ -3498,6 +3516,11 @@ html[data-nc-hosted] .nc-step-editor[data-placement="sheet"] { bottom: var(--nc-
 /* In the console a card is a column: a select row gets the same space under it as a slider row. */
 .nc-module-body[data-nc-layout="console"] .nc-ui-fx { display: flex; flex-direction: column; gap: var(--nc-ui-module-gap); }
 .nc-module-body[data-nc-layout="console"] .nc-ui-fx > .nc-field:not([data-nc-slider]) { padding-bottom: var(--nc-ui-module-gap); }
+/* More's rows keep the same leading as the card's own (Peter, 2026-12-11: "the MORE section ... is way too tightly
+   designed. Put more vertical space between all the adjusters and dropdown"): a gap under its label and between every
+   row, and a dropdown keeps the gap under it, as above. */
+.nc-module-body[data-nc-layout="console"] .nc-ui-fx > .nc-ui-more > :not(summary) { margin-top: var(--nc-ui-module-gap); }
+.nc-module-body[data-nc-layout="console"] .nc-ui-fx > .nc-ui-more > .nc-field:not([data-nc-slider]) { padding-bottom: var(--nc-ui-module-gap); }
 /* Folded cards in a console row (769 px up): a narrow column, the whole column one button. Once any card is folded the
    fx area is a row of its cards' own widths, so the strips get the room back. */
 @media (min-width: 769px) {

@@ -21,6 +21,18 @@
   --nc-ui-color-lucy-purple: #9B30FF;
   --nc-ui-color-calliope-pink: #FC409F;
   --nc-ui-color-aria-magma: #FF2A3D;
+  --nc-ui-color-vane-indigo: #3A2FB0;
+  --nc-ui-color-layers-slate: #6282AD;
+  --nc-ui-color-layers-mauve: #9A7096;
+  --nc-ui-color-layers-clay: #A87062;
+  --nc-ui-color-layers-sand: #987B4B;
+  --nc-ui-color-ramp-1: #B5B5B5;
+  --nc-ui-color-ramp-2: #9E9E9E;
+  --nc-ui-color-ramp-3: #878787;
+  --nc-ui-color-ramp-4: #707070;
+  --nc-ui-color-ramp-5: #5A5A5A;
+  --nc-ui-color-ramp-6: #434343;
+  --nc-ui-color-ramp-7: #2C2C2C;
   --nc-ui-color-looper-gray: #3F4448;
   --nc-ui-color-triki-charcoal: #2E2E2E;
   --nc-ui-color-nyx-amber: #BF8001;
@@ -451,7 +463,19 @@
   --nc-ui-instrument-nyx: var(--nc-ui-color-nyx-amber);
   --nc-ui-instrument-calliope: var(--nc-ui-color-calliope-pink);
   --nc-ui-instrument-looper: var(--nc-ui-color-looper-gray);
+  --nc-ui-slider-ramp-1: var(--nc-ui-color-ramp-1);
+  --nc-ui-slider-ramp-2: var(--nc-ui-color-ramp-2);
+  --nc-ui-slider-ramp-3: var(--nc-ui-color-ramp-3);
+  --nc-ui-slider-ramp-4: var(--nc-ui-color-ramp-4);
+  --nc-ui-slider-ramp-5: var(--nc-ui-color-ramp-5);
+  --nc-ui-slider-ramp-6: var(--nc-ui-color-ramp-6);
+  --nc-ui-slider-ramp-7: var(--nc-ui-color-ramp-7);
+  --nc-ui-instrument-vane: var(--nc-ui-color-vane-indigo);
   --nc-ui-instrument-aria: var(--nc-ui-color-aria-magma);
+  --nc-ui-layer-1: var(--nc-ui-color-layers-slate);
+  --nc-ui-layer-2: var(--nc-ui-color-layers-mauve);
+  --nc-ui-layer-3: var(--nc-ui-color-layers-clay);
+  --nc-ui-layer-4: var(--nc-ui-color-layers-sand);
   --nc-ui-page-title-size: var(--nc-ui-font-size-xl);
   --nc-ui-page-title-tracking: var(--nc-ui-tracking-8);
   --nc-ui-page-sub-size: var(--nc-ui-font-size-lg);
@@ -472,6 +496,7 @@
   --nc-synth-key-white: var(--nc-ui-color-ivory);
   --nc-synth-key-black: var(--nc-ui-text);
   --nc-synth-key-hint-on-dark: var(--nc-ui-color-paper);
+  --nc-synth-key-on: var(--nc-ui-color-accent-pad);
   --nc-synth-key-held-base: var(--nc-ui-color-white);
   --nc-synth-keybed-height: 64px;
   --nc-synth-curve-label-font: var(--nc-ui-font-family-mono-generic);
@@ -547,6 +572,18 @@
   --nc-ui-color-olive-green: #9CA536;
   --nc-ui-color-lucy-purple: #B566FF;
   --nc-ui-color-calliope-pink: #FD7CBD;
+  --nc-ui-color-vane-indigo: #8F86F0;
+  --nc-ui-color-layers-slate: #87A7D0;
+  --nc-ui-color-layers-mauve: #BE95BA;
+  --nc-ui-color-layers-clay: #CC9587;
+  --nc-ui-color-layers-sand: #BCA072;
+  --nc-ui-color-ramp-1: #5C5C5C;
+  --nc-ui-color-ramp-2: #707070;
+  --nc-ui-color-ramp-3: #868686;
+  --nc-ui-color-ramp-4: #9C9C9C;
+  --nc-ui-color-ramp-5: #B3B3B3;
+  --nc-ui-color-ramp-6: #C9C9C9;
+  --nc-ui-color-ramp-7: #E0E0E0;
   --nc-ui-color-looper-gray: #A9AFB4;
   --nc-ui-color-triki-charcoal: #BFBEBD;
   --nc-ui-color-nyx-amber: #FEAA02;
@@ -640,6 +677,18 @@
     --nc-ui-color-olive-green: #9CA536;
     --nc-ui-color-lucy-purple: #B566FF;
     --nc-ui-color-calliope-pink: #FD7CBD;
+    --nc-ui-color-vane-indigo: #8F86F0;
+    --nc-ui-color-layers-slate: #87A7D0;
+    --nc-ui-color-layers-mauve: #BE95BA;
+    --nc-ui-color-layers-clay: #CC9587;
+    --nc-ui-color-layers-sand: #BCA072;
+    --nc-ui-color-ramp-1: #5C5C5C;
+    --nc-ui-color-ramp-2: #707070;
+    --nc-ui-color-ramp-3: #868686;
+    --nc-ui-color-ramp-4: #9C9C9C;
+    --nc-ui-color-ramp-5: #B3B3B3;
+    --nc-ui-color-ramp-6: #C9C9C9;
+    --nc-ui-color-ramp-7: #E0E0E0;
     --nc-ui-color-looper-gray: #A9AFB4;
     --nc-ui-color-triki-charcoal: #BFBEBD;
     --nc-ui-color-nyx-amber: #FEAA02;
@@ -820,6 +869,13 @@
   --nc-ui-color-ivory: #FCFBF9;
   --nc-ui-color-surf: #ECE9E7;
   --nc-ui-color-accent: #5E3420;
+  --nc-ui-color-ramp-1: #B9B4B0;
+  --nc-ui-color-ramp-2: #A39D99;
+  --nc-ui-color-ramp-3: #8B8682;
+  --nc-ui-color-ramp-4: #746F6B;
+  --nc-ui-color-ramp-5: #5E5955;
+  --nc-ui-color-ramp-6: #47423E;
+  --nc-ui-color-ramp-7: #302B28;
   --nc-ui-color-paper-bright: #FDFCFA;
   --nc-ui-color-accent-pad: #864A2D;
   --nc-ui-color-accent-velocity-min: #90624D;
@@ -862,6 +918,13 @@
     --nc-ui-color-ivory: #D3CDC9;
     --nc-ui-color-surf: #504A45;
     --nc-ui-color-accent: #C9997A;
+    --nc-ui-color-ramp-1: #615B56;
+    --nc-ui-color-ramp-2: #756F6A;
+    --nc-ui-color-ramp-3: #8B8580;
+    --nc-ui-color-ramp-4: #A29B95;
+    --nc-ui-color-ramp-5: #B8B2AD;
+    --nc-ui-color-ramp-6: #CEC8C4;
+    --nc-ui-color-ramp-7: #E3DFDC;
     --nc-ui-color-paper-bright: #1D1815;
     --nc-ui-color-accent-pad: #B17C5A;
     --nc-ui-color-accent-velocity-min: #A77F64;
@@ -904,6 +967,13 @@
   --nc-ui-color-ivory: #D3CDC9;
   --nc-ui-color-surf: #504A45;
   --nc-ui-color-accent: #C9997A;
+  --nc-ui-color-ramp-1: #615B56;
+  --nc-ui-color-ramp-2: #756F6A;
+  --nc-ui-color-ramp-3: #8B8580;
+  --nc-ui-color-ramp-4: #A29B95;
+  --nc-ui-color-ramp-5: #B8B2AD;
+  --nc-ui-color-ramp-6: #CEC8C4;
+  --nc-ui-color-ramp-7: #E3DFDC;
   --nc-ui-color-paper-bright: #1D1815;
   --nc-ui-color-accent-pad: #B17C5A;
   --nc-ui-color-accent-velocity-min: #A77F64;
@@ -947,6 +1017,13 @@
   --nc-ui-color-ivory: #FAFBFD;
   --nc-ui-color-surf: #E8EAED;
   --nc-ui-color-accent: #2F5878;
+  --nc-ui-color-ramp-1: #B1B6BB;
+  --nc-ui-color-ramp-2: #9A9FA4;
+  --nc-ui-color-ramp-3: #83888D;
+  --nc-ui-color-ramp-4: #6C7176;
+  --nc-ui-color-ramp-5: #565B60;
+  --nc-ui-color-ramp-6: #3F4448;
+  --nc-ui-color-ramp-7: #282D31;
   --nc-ui-color-paper-bright: #FBFCFE;
   --nc-ui-color-accent-pad: #24618D;
   --nc-ui-color-accent-velocity-min: #4A7394;
@@ -989,6 +1066,13 @@
     --nc-ui-color-ivory: #C9CFD6;
     --nc-ui-color-surf: #454C54;
     --nc-ui-color-accent: #8FB4D6;
+    --nc-ui-color-ramp-1: #565D65;
+    --nc-ui-color-ramp-2: #697179;
+    --nc-ui-color-ramp-3: #7F8790;
+    --nc-ui-color-ramp-4: #959DA6;
+    --nc-ui-color-ramp-5: #ACB4BD;
+    --nc-ui-color-ramp-6: #C3CAD1;
+    --nc-ui-color-ramp-7: #DCE1E6;
     --nc-ui-color-paper-bright: #141A20;
     --nc-ui-color-accent-pad: #658EB3;
     --nc-ui-color-accent-velocity-min: #6D8CA9;
@@ -1031,6 +1115,13 @@
   --nc-ui-color-ivory: #C9CFD6;
   --nc-ui-color-surf: #454C54;
   --nc-ui-color-accent: #8FB4D6;
+  --nc-ui-color-ramp-1: #565D65;
+  --nc-ui-color-ramp-2: #697179;
+  --nc-ui-color-ramp-3: #7F8790;
+  --nc-ui-color-ramp-4: #959DA6;
+  --nc-ui-color-ramp-5: #ACB4BD;
+  --nc-ui-color-ramp-6: #C3CAD1;
+  --nc-ui-color-ramp-7: #DCE1E6;
   --nc-ui-color-paper-bright: #141A20;
   --nc-ui-color-accent-pad: #658EB3;
   --nc-ui-color-accent-velocity-min: #6D8CA9;
@@ -1074,6 +1165,13 @@
   --nc-ui-color-ivory: #F9FBFC;
   --nc-ui-color-surf: #E6EBEC;
   --nc-ui-color-accent: #0C4C56;
+  --nc-ui-color-ramp-1: #ADB7B9;
+  --nc-ui-color-ramp-2: #96A0A2;
+  --nc-ui-color-ramp-3: #7F898B;
+  --nc-ui-color-ramp-4: #697274;
+  --nc-ui-color-ramp-5: #535C5E;
+  --nc-ui-color-ramp-6: #3C4547;
+  --nc-ui-color-ramp-7: #252E2F;
   --nc-ui-color-paper-bright: #FAFCFD;
   --nc-ui-color-accent-pad: #006877;
   --nc-ui-color-accent-velocity-min: #407883;
@@ -1116,6 +1214,13 @@
     --nc-ui-color-ivory: #C7D0D2;
     --nc-ui-color-surf: #434E4F;
     --nc-ui-color-accent: #60B0BE;
+    --nc-ui-color-ramp-1: #545E60;
+    --nc-ui-color-ramp-2: #677375;
+    --nc-ui-color-ramp-3: #7D898B;
+    --nc-ui-color-ramp-4: #939FA1;
+    --nc-ui-color-ramp-5: #AAB6B8;
+    --nc-ui-color-ramp-6: #C1CBCD;
+    --nc-ui-color-ramp-7: #DAE2E3;
     --nc-ui-color-paper-bright: #121B1D;
     --nc-ui-color-accent-pad: #3799A9;
     --nc-ui-color-accent-velocity-min: #5095A1;
@@ -1158,6 +1263,13 @@
   --nc-ui-color-ivory: #C7D0D2;
   --nc-ui-color-surf: #434E4F;
   --nc-ui-color-accent: #60B0BE;
+  --nc-ui-color-ramp-1: #545E60;
+  --nc-ui-color-ramp-2: #677375;
+  --nc-ui-color-ramp-3: #7D898B;
+  --nc-ui-color-ramp-4: #939FA1;
+  --nc-ui-color-ramp-5: #AAB6B8;
+  --nc-ui-color-ramp-6: #C1CBCD;
+  --nc-ui-color-ramp-7: #DAE2E3;
   --nc-ui-color-paper-bright: #121B1D;
   --nc-ui-color-accent-pad: #3799A9;
   --nc-ui-color-accent-velocity-min: #5095A1;
@@ -2590,6 +2702,14 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
 .nc-eq-node[data-tone="3"] { --nc-eq-tone: var(--nc-ui-eq-band-3); }
 .nc-eq-node[data-tone="4"] { --nc-eq-tone: var(--nc-ui-eq-band-4); }
 .nc-eq-node[data-tone="5"] { --nc-eq-tone: var(--nc-ui-eq-band-5); }
+/* A selected dot's sliders (Peter, 2026-12-06): the selected-row tint, edge to edge into the module padding as a lane
+   row's, with a marker in the dot's own colour. Nothing moves: the inset and the padding cancel. */
+[data-nc-eq-linked] {
+  margin-inline: calc(-1 * var(--nc-ui-row-inset));
+  padding-inline: var(--nc-ui-row-inset);
+  background: var(--nc-ui-accent-tint);
+  box-shadow: inset var(--nc-ui-marker-width) 0 0 var(--nc-eq-tone, var(--nc-ui-accent));
+}
 /* The hit area (target-min), and a soft halo in the band's colour while it is hovered, focused or dragged. */
 .nc-eq-node::before {
   content: "";
@@ -3250,8 +3370,24 @@ html[data-nc-hosted] .nc-step-editor[data-placement="sheet"] { bottom: var(--nc-
 }
 /* nc-ui help (installHelpTips): a label's description, shown when the pointer rests on it. The toast's dark slab,
    smaller and wrapping; it never takes the pointer, so it can't block the control under it. No motion. */
-[data-nc-help] { cursor: help; }
+/* No help cursor: the "?" over every control was annoying and distracting (Peter, 2026-12-05). Each element keeps its
+   own cursor; the dotted underline on hover says there is help, and the words come after the pointer rests. Apps built
+   with an older kit still carry the help cursor in their fallback layer: this rule (unlayered in the live sheet, no
+   specificity, so any control's own cursor still wins) puts the plain arrow back over them. */
+:where([data-nc-help]:not(a, button, input, select, textarea, [role="button"], [role="slider"], [contenteditable])) {
+  cursor: default;
+}
+:where(input[data-nc-help], textarea[data-nc-help]) {
+  cursor: auto;
+}
 [data-nc-help]:hover { text-decoration: underline dotted; text-underline-offset: 0.2em; }
+/* The EQ graph carries help text on its plot and every dot, and the "?" above read as "not something to drag" (Peter,
+   2026-12-04). The dots show a hand (closed while dragged), the plot the plain arrow; the help still shows on hover. A
+   locked graph keeps its zoom-in plot and inert dots. */
+.nc-eq[data-nc-help]:not([data-locked]) .nc-eq-plot { cursor: default; }
+.nc-eq-node[data-nc-help] { cursor: grab; }
+.nc-eq-node[data-nc-help][data-drag="true"] { cursor: grabbing; }
+.nc-eq[data-locked] .nc-eq-node[data-nc-help] { cursor: inherit; }
 .nc-ui-help {
   position: fixed;
   z-index: 6;
@@ -3380,6 +3516,11 @@ html[data-nc-hosted] .nc-step-editor[data-placement="sheet"] { bottom: var(--nc-
 /* In the console a card is a column: a select row gets the same space under it as a slider row. */
 .nc-module-body[data-nc-layout="console"] .nc-ui-fx { display: flex; flex-direction: column; gap: var(--nc-ui-module-gap); }
 .nc-module-body[data-nc-layout="console"] .nc-ui-fx > .nc-field:not([data-nc-slider]) { padding-bottom: var(--nc-ui-module-gap); }
+/* More's rows keep the same leading as the card's own (Peter, 2026-12-11: "the MORE section ... is way too tightly
+   designed. Put more vertical space between all the adjusters and dropdown"): a gap under its label and between every
+   row, and a dropdown keeps the gap under it, as above. */
+.nc-module-body[data-nc-layout="console"] .nc-ui-fx > .nc-ui-more > :not(summary) { margin-top: var(--nc-ui-module-gap); }
+.nc-module-body[data-nc-layout="console"] .nc-ui-fx > .nc-ui-more > .nc-field:not([data-nc-slider]) { padding-bottom: var(--nc-ui-module-gap); }
 /* Folded cards in a console row (769 px up): a narrow column, the whole column one button. Once any card is folded the
    fx area is a row of its cards' own widths, so the strips get the room back. */
 @media (min-width: 769px) {

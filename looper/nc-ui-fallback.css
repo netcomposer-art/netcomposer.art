@@ -21,6 +21,18 @@
   --nc-ui-color-lucy-purple: #9B30FF;
   --nc-ui-color-calliope-pink: #FC409F;
   --nc-ui-color-aria-magma: #FF2A3D;
+  --nc-ui-color-vane-indigo: #3A2FB0;
+  --nc-ui-color-layers-slate: #6282AD;
+  --nc-ui-color-layers-mauve: #9A7096;
+  --nc-ui-color-layers-clay: #A87062;
+  --nc-ui-color-layers-sand: #987B4B;
+  --nc-ui-color-ramp-1: #B5B5B5;
+  --nc-ui-color-ramp-2: #9E9E9E;
+  --nc-ui-color-ramp-3: #878787;
+  --nc-ui-color-ramp-4: #707070;
+  --nc-ui-color-ramp-5: #5A5A5A;
+  --nc-ui-color-ramp-6: #434343;
+  --nc-ui-color-ramp-7: #2C2C2C;
   --nc-ui-color-looper-gray: #3F4448;
   --nc-ui-color-triki-charcoal: #2E2E2E;
   --nc-ui-color-nyx-amber: #BF8001;
@@ -372,6 +384,8 @@
   --nc-ui-eq-band-1: var(--nc-ui-color-olive-green);
   --nc-ui-eq-band-2: var(--nc-ui-color-astrid-orange);
   --nc-ui-eq-band-3: var(--nc-ui-color-petra-blue);
+  --nc-ui-eq-band-4: var(--nc-ui-color-lucy-purple);
+  --nc-ui-eq-band-5: var(--nc-ui-color-nyx-amber);
   --nc-ui-eq-panel-layer: 10;
   --nc-ui-fx-fold-width: 120px;
   --nc-ui-fx-fold-width-slim: 60px;
@@ -437,7 +451,9 @@
   --nc-ui-tab-pad-y: var(--nc-ui-space-6);
   --nc-ui-tab-mark: var(--nc-ui-border-thick);
   --nc-ui-select-pad-end: var(--nc-ui-space-18);
-  --nc-ui-select-mark: var(--nc-ui-space-5);
+  --nc-ui-select-mark: var(--nc-ui-space-8);
+  --nc-ui-select-mark-h: var(--nc-ui-space-4);
+  --nc-ui-select-mark-inset: var(--nc-ui-space-3);
   --nc-ui-page-head-layer: 20;
   --nc-ui-page-head-bg: var(--nc-ui-color-paper-bright);
   --nc-ui-instrument-astrid: var(--nc-ui-color-astrid-orange);
@@ -447,7 +463,19 @@
   --nc-ui-instrument-nyx: var(--nc-ui-color-nyx-amber);
   --nc-ui-instrument-calliope: var(--nc-ui-color-calliope-pink);
   --nc-ui-instrument-looper: var(--nc-ui-color-looper-gray);
+  --nc-ui-slider-ramp-1: var(--nc-ui-color-ramp-1);
+  --nc-ui-slider-ramp-2: var(--nc-ui-color-ramp-2);
+  --nc-ui-slider-ramp-3: var(--nc-ui-color-ramp-3);
+  --nc-ui-slider-ramp-4: var(--nc-ui-color-ramp-4);
+  --nc-ui-slider-ramp-5: var(--nc-ui-color-ramp-5);
+  --nc-ui-slider-ramp-6: var(--nc-ui-color-ramp-6);
+  --nc-ui-slider-ramp-7: var(--nc-ui-color-ramp-7);
+  --nc-ui-instrument-vane: var(--nc-ui-color-vane-indigo);
   --nc-ui-instrument-aria: var(--nc-ui-color-aria-magma);
+  --nc-ui-layer-1: var(--nc-ui-color-layers-slate);
+  --nc-ui-layer-2: var(--nc-ui-color-layers-mauve);
+  --nc-ui-layer-3: var(--nc-ui-color-layers-clay);
+  --nc-ui-layer-4: var(--nc-ui-color-layers-sand);
   --nc-ui-page-title-size: var(--nc-ui-font-size-xl);
   --nc-ui-page-title-tracking: var(--nc-ui-tracking-8);
   --nc-ui-page-sub-size: var(--nc-ui-font-size-lg);
@@ -468,6 +496,7 @@
   --nc-synth-key-white: var(--nc-ui-color-ivory);
   --nc-synth-key-black: var(--nc-ui-text);
   --nc-synth-key-hint-on-dark: var(--nc-ui-color-paper);
+  --nc-synth-key-on: var(--nc-ui-color-accent-pad);
   --nc-synth-key-held-base: var(--nc-ui-color-white);
   --nc-synth-keybed-height: 64px;
   --nc-synth-curve-label-font: var(--nc-ui-font-family-mono-generic);
@@ -543,6 +572,18 @@
   --nc-ui-color-olive-green: #9CA536;
   --nc-ui-color-lucy-purple: #B566FF;
   --nc-ui-color-calliope-pink: #FD7CBD;
+  --nc-ui-color-vane-indigo: #8F86F0;
+  --nc-ui-color-layers-slate: #87A7D0;
+  --nc-ui-color-layers-mauve: #BE95BA;
+  --nc-ui-color-layers-clay: #CC9587;
+  --nc-ui-color-layers-sand: #BCA072;
+  --nc-ui-color-ramp-1: #5C5C5C;
+  --nc-ui-color-ramp-2: #707070;
+  --nc-ui-color-ramp-3: #868686;
+  --nc-ui-color-ramp-4: #9C9C9C;
+  --nc-ui-color-ramp-5: #B3B3B3;
+  --nc-ui-color-ramp-6: #C9C9C9;
+  --nc-ui-color-ramp-7: #E0E0E0;
   --nc-ui-color-looper-gray: #A9AFB4;
   --nc-ui-color-triki-charcoal: #BFBEBD;
   --nc-ui-color-nyx-amber: #FEAA02;
@@ -636,6 +677,18 @@
     --nc-ui-color-olive-green: #9CA536;
     --nc-ui-color-lucy-purple: #B566FF;
     --nc-ui-color-calliope-pink: #FD7CBD;
+    --nc-ui-color-vane-indigo: #8F86F0;
+    --nc-ui-color-layers-slate: #87A7D0;
+    --nc-ui-color-layers-mauve: #BE95BA;
+    --nc-ui-color-layers-clay: #CC9587;
+    --nc-ui-color-layers-sand: #BCA072;
+    --nc-ui-color-ramp-1: #5C5C5C;
+    --nc-ui-color-ramp-2: #707070;
+    --nc-ui-color-ramp-3: #868686;
+    --nc-ui-color-ramp-4: #9C9C9C;
+    --nc-ui-color-ramp-5: #B3B3B3;
+    --nc-ui-color-ramp-6: #C9C9C9;
+    --nc-ui-color-ramp-7: #E0E0E0;
     --nc-ui-color-looper-gray: #A9AFB4;
     --nc-ui-color-triki-charcoal: #BFBEBD;
     --nc-ui-color-nyx-amber: #FEAA02;
@@ -816,6 +869,13 @@
   --nc-ui-color-ivory: #FCFBF9;
   --nc-ui-color-surf: #ECE9E7;
   --nc-ui-color-accent: #5E3420;
+  --nc-ui-color-ramp-1: #B9B4B0;
+  --nc-ui-color-ramp-2: #A39D99;
+  --nc-ui-color-ramp-3: #8B8682;
+  --nc-ui-color-ramp-4: #746F6B;
+  --nc-ui-color-ramp-5: #5E5955;
+  --nc-ui-color-ramp-6: #47423E;
+  --nc-ui-color-ramp-7: #302B28;
   --nc-ui-color-paper-bright: #FDFCFA;
   --nc-ui-color-accent-pad: #864A2D;
   --nc-ui-color-accent-velocity-min: #90624D;
@@ -858,6 +918,13 @@
     --nc-ui-color-ivory: #D3CDC9;
     --nc-ui-color-surf: #504A45;
     --nc-ui-color-accent: #C9997A;
+    --nc-ui-color-ramp-1: #615B56;
+    --nc-ui-color-ramp-2: #756F6A;
+    --nc-ui-color-ramp-3: #8B8580;
+    --nc-ui-color-ramp-4: #A29B95;
+    --nc-ui-color-ramp-5: #B8B2AD;
+    --nc-ui-color-ramp-6: #CEC8C4;
+    --nc-ui-color-ramp-7: #E3DFDC;
     --nc-ui-color-paper-bright: #1D1815;
     --nc-ui-color-accent-pad: #B17C5A;
     --nc-ui-color-accent-velocity-min: #A77F64;
@@ -900,6 +967,13 @@
   --nc-ui-color-ivory: #D3CDC9;
   --nc-ui-color-surf: #504A45;
   --nc-ui-color-accent: #C9997A;
+  --nc-ui-color-ramp-1: #615B56;
+  --nc-ui-color-ramp-2: #756F6A;
+  --nc-ui-color-ramp-3: #8B8580;
+  --nc-ui-color-ramp-4: #A29B95;
+  --nc-ui-color-ramp-5: #B8B2AD;
+  --nc-ui-color-ramp-6: #CEC8C4;
+  --nc-ui-color-ramp-7: #E3DFDC;
   --nc-ui-color-paper-bright: #1D1815;
   --nc-ui-color-accent-pad: #B17C5A;
   --nc-ui-color-accent-velocity-min: #A77F64;
@@ -943,6 +1017,13 @@
   --nc-ui-color-ivory: #FAFBFD;
   --nc-ui-color-surf: #E8EAED;
   --nc-ui-color-accent: #2F5878;
+  --nc-ui-color-ramp-1: #B1B6BB;
+  --nc-ui-color-ramp-2: #9A9FA4;
+  --nc-ui-color-ramp-3: #83888D;
+  --nc-ui-color-ramp-4: #6C7176;
+  --nc-ui-color-ramp-5: #565B60;
+  --nc-ui-color-ramp-6: #3F4448;
+  --nc-ui-color-ramp-7: #282D31;
   --nc-ui-color-paper-bright: #FBFCFE;
   --nc-ui-color-accent-pad: #24618D;
   --nc-ui-color-accent-velocity-min: #4A7394;
@@ -985,6 +1066,13 @@
     --nc-ui-color-ivory: #C9CFD6;
     --nc-ui-color-surf: #454C54;
     --nc-ui-color-accent: #8FB4D6;
+    --nc-ui-color-ramp-1: #565D65;
+    --nc-ui-color-ramp-2: #697179;
+    --nc-ui-color-ramp-3: #7F8790;
+    --nc-ui-color-ramp-4: #959DA6;
+    --nc-ui-color-ramp-5: #ACB4BD;
+    --nc-ui-color-ramp-6: #C3CAD1;
+    --nc-ui-color-ramp-7: #DCE1E6;
     --nc-ui-color-paper-bright: #141A20;
     --nc-ui-color-accent-pad: #658EB3;
     --nc-ui-color-accent-velocity-min: #6D8CA9;
@@ -1027,6 +1115,13 @@
   --nc-ui-color-ivory: #C9CFD6;
   --nc-ui-color-surf: #454C54;
   --nc-ui-color-accent: #8FB4D6;
+  --nc-ui-color-ramp-1: #565D65;
+  --nc-ui-color-ramp-2: #697179;
+  --nc-ui-color-ramp-3: #7F8790;
+  --nc-ui-color-ramp-4: #959DA6;
+  --nc-ui-color-ramp-5: #ACB4BD;
+  --nc-ui-color-ramp-6: #C3CAD1;
+  --nc-ui-color-ramp-7: #DCE1E6;
   --nc-ui-color-paper-bright: #141A20;
   --nc-ui-color-accent-pad: #658EB3;
   --nc-ui-color-accent-velocity-min: #6D8CA9;
@@ -1070,6 +1165,13 @@
   --nc-ui-color-ivory: #F9FBFC;
   --nc-ui-color-surf: #E6EBEC;
   --nc-ui-color-accent: #0C4C56;
+  --nc-ui-color-ramp-1: #ADB7B9;
+  --nc-ui-color-ramp-2: #96A0A2;
+  --nc-ui-color-ramp-3: #7F898B;
+  --nc-ui-color-ramp-4: #697274;
+  --nc-ui-color-ramp-5: #535C5E;
+  --nc-ui-color-ramp-6: #3C4547;
+  --nc-ui-color-ramp-7: #252E2F;
   --nc-ui-color-paper-bright: #FAFCFD;
   --nc-ui-color-accent-pad: #006877;
   --nc-ui-color-accent-velocity-min: #407883;
@@ -1112,6 +1214,13 @@
     --nc-ui-color-ivory: #C7D0D2;
     --nc-ui-color-surf: #434E4F;
     --nc-ui-color-accent: #60B0BE;
+    --nc-ui-color-ramp-1: #545E60;
+    --nc-ui-color-ramp-2: #677375;
+    --nc-ui-color-ramp-3: #7D898B;
+    --nc-ui-color-ramp-4: #939FA1;
+    --nc-ui-color-ramp-5: #AAB6B8;
+    --nc-ui-color-ramp-6: #C1CBCD;
+    --nc-ui-color-ramp-7: #DAE2E3;
     --nc-ui-color-paper-bright: #121B1D;
     --nc-ui-color-accent-pad: #3799A9;
     --nc-ui-color-accent-velocity-min: #5095A1;
@@ -1154,6 +1263,13 @@
   --nc-ui-color-ivory: #C7D0D2;
   --nc-ui-color-surf: #434E4F;
   --nc-ui-color-accent: #60B0BE;
+  --nc-ui-color-ramp-1: #545E60;
+  --nc-ui-color-ramp-2: #677375;
+  --nc-ui-color-ramp-3: #7D898B;
+  --nc-ui-color-ramp-4: #939FA1;
+  --nc-ui-color-ramp-5: #AAB6B8;
+  --nc-ui-color-ramp-6: #C1CBCD;
+  --nc-ui-color-ramp-7: #DAE2E3;
   --nc-ui-color-paper-bright: #121B1D;
   --nc-ui-color-accent-pad: #3799A9;
   --nc-ui-color-accent-velocity-min: #5095A1;
@@ -1775,23 +1891,24 @@ button, input, select { font: inherit; color: inherit; }
 }
 .nc-select:hover:not(:disabled) { border-bottom-color: var(--nc-ui-text-sub); }
 .nc-select:focus-visible { outline: none; border-bottom-color: var(--nc-ui-accent); }
-/* The ▾ (Peter, 2026-11-23: "1/8" and "50%" didn't look like dropdowns; LUPA's ▾ for every instrument). A small solid
+/* The ▾ (Peter, 2026-11-23: "1/8" and "50%" didn't look like dropdowns; 2026-11-24: ASTRID's ▾, 8×4 px, 3 px in, on
+   every instrument). A small solid
    triangle at the select's end, inside its end padding, so the words keep their room: quiet (text-sub), the text
    colour on hover and focus, the divider grey when the select is off. Drawn as a background (a <select> has no
    ::after), so it is the same on every platform and font. .nc-dd puts the same ▾ on an app's own select. */
 :is(.nc-select, .nc-dd) {
-  background-image: conic-gradient(from -26.565deg at 50% 100%, var(--nc-ui-text-sub) 53.13deg, transparent 0);
-  background-size: var(--nc-ui-select-mark) var(--nc-ui-select-mark);
-  background-position: right 0 center;
+  background-image: conic-gradient(from -45deg at 50% 100%, var(--nc-ui-text-sub) 90deg, transparent 0);
+  background-size: var(--nc-ui-select-mark) var(--nc-ui-select-mark-h);
+  background-position: right var(--nc-ui-select-mark-inset) top 55%;
   background-repeat: no-repeat;
   background-origin: border-box;
 }
 .nc-dd { appearance: none; }
 :is(.nc-select, .nc-dd):is(:hover, :focus):not(:disabled) {
-  background-image: conic-gradient(from -26.565deg at 50% 100%, var(--nc-ui-text) 53.13deg, transparent 0);
+  background-image: conic-gradient(from -45deg at 50% 100%, var(--nc-ui-text) 90deg, transparent 0);
 }
 :is(.nc-select, .nc-dd):disabled {
-  background-image: conic-gradient(from -26.565deg at 50% 100%, var(--nc-ui-divider) 53.13deg, transparent 0);
+  background-image: conic-gradient(from -45deg at 50% 100%, var(--nc-ui-divider) 90deg, transparent 0);
 }
 /* Slots on one line, Morph under them as a slider row (label and value, then the slider). */
 .nc-slot-row { flex-direction: column; align-items: stretch; gap: var(--nc-ui-module-gap); }
@@ -2358,7 +2475,8 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
 .nc-ui-fx:has(> .nc-ui-fx-hd > [data-nc-fx-hide]) { position: relative; }
 .nc-ui-fx-hd > [data-nc-fx-hide] { position: absolute; top: var(--nc-ui-control-gap); left: var(--nc-ui-control-gap); z-index: 1; }
 /* The horizontal-fold toggle (foldToggle): a small solid triangle, about the ×'s size, in text-sub (ink on hover).
-   ◀ while open, flipped to ▶ while folded; the flip takes motion-press, and reduced motion makes it instant. −/+
+   ▶ while open, flipped to ◀ while folded (Peter, 2026-11-24, reversing 2026-10-31); the flip takes motion-press,
+   and reduced motion makes it instant. −/+
    (.nc-hide) stays the vertical hide: the triangle means fold sideways. */
 .nc-fold-toggle {
   position: relative;
@@ -2381,7 +2499,7 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
   width: calc(var(--nc-ui-control-gap) * 1.5);
   height: calc(var(--nc-ui-control-gap) * 2);
   background: currentColor;
-  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
   transition: transform var(--nc-ui-motion-press) var(--nc-ui-motion-press-easing);
 }
 .nc-fold-toggle[aria-expanded="false"] .nc-fold-tri,
@@ -2582,6 +2700,16 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
 .nc-eq-node[data-tone="1"] { --nc-eq-tone: var(--nc-ui-eq-band-1); }
 .nc-eq-node[data-tone="2"] { --nc-eq-tone: var(--nc-ui-eq-band-2); }
 .nc-eq-node[data-tone="3"] { --nc-eq-tone: var(--nc-ui-eq-band-3); }
+.nc-eq-node[data-tone="4"] { --nc-eq-tone: var(--nc-ui-eq-band-4); }
+.nc-eq-node[data-tone="5"] { --nc-eq-tone: var(--nc-ui-eq-band-5); }
+/* A selected dot's sliders (Peter, 2026-12-06): the selected-row tint, edge to edge into the module padding as a lane
+   row's, with a marker in the dot's own colour. Nothing moves: the inset and the padding cancel. */
+[data-nc-eq-linked] {
+  margin-inline: calc(-1 * var(--nc-ui-row-inset));
+  padding-inline: var(--nc-ui-row-inset);
+  background: var(--nc-ui-accent-tint);
+  box-shadow: inset var(--nc-ui-marker-width) 0 0 var(--nc-eq-tone, var(--nc-ui-accent));
+}
 /* The hit area (target-min), and a soft halo in the band's colour while it is hovered, focused or dragged. */
 .nc-eq-node::before {
   content: "";
@@ -2603,18 +2731,28 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
   transition: transform var(--nc-ui-motion-press) var(--nc-ui-motion-press-easing);
   pointer-events: none;
 }
+/* With a mouse the hit area is a little wider than the dot, not the touch target: five bands sit close in a card, and
+   a 44 px area let a neighbour's dot take the press (Peter, 2026-11-28). The dot in use comes to the front. */
+@media (hover: hover) and (pointer: fine) {
+  .nc-eq-node::before { width: calc(var(--nc-ui-eq-node-size) + var(--nc-ui-control-gap) * 2); height: calc(var(--nc-ui-eq-node-size) + var(--nc-ui-control-gap) * 2); }
+}
+.nc-eq-node:hover, .nc-eq-node[data-active="true"], .nc-eq-node[data-drag="true"] { z-index: 2; }
 .nc-eq-node:hover::after, .nc-eq-node[data-active="true"]::after { transform: scale(1); }
 .nc-eq-node[data-drag="true"] { cursor: grabbing; }
 .nc-eq-node:focus-visible { box-shadow: 0 0 0 calc(var(--nc-ui-hairline) * 2) var(--nc-ui-eq-graph-bg), 0 0 0 calc(var(--nc-ui-hairline) * 2 + var(--nc-ui-focus-width)) var(--nc-ui-focus-ring); }
 .nc-eq[data-on="false"] .nc-eq-node { --nc-eq-tone: var(--nc-ui-text-sub); }
-/* Not maximized: a display. The dots are markers; a click on the plot maximizes the card. */
+/* Not maximized on a touch screen: a display. The dots are markers; a tap on the plot maximizes the card. With a mouse
+   (Peter, 2026-11-28) the dots drag in the card too. */
 .nc-eq[data-locked] .nc-eq-plot { cursor: zoom-in; }
 .nc-eq[data-locked] .nc-eq-node { pointer-events: none; cursor: inherit; }
-/* The readout beside the band in use: "MID −18 dB · 938 Hz · Q 0.3". */
+/* The readout beside the band in use (Peter, 2026-11-28, like FabFilter): the band's name with its dot, then its
+   frequency, gain and Q, one per line. */
 .nc-eq-tip {
   position: absolute;
   z-index: 2;
-  padding: var(--nc-ui-hairline) var(--nc-ui-control-gap);
+  display: flex;
+  flex-direction: column;
+  padding: var(--nc-ui-control-gap) calc(var(--nc-ui-control-gap) * 1.5);
   border-radius: var(--nc-ui-slot-radius);
   background: var(--nc-ui-eq-graph-bg);
   box-shadow: inset 0 0 0 var(--nc-ui-hairline) var(--nc-ui-divider);
@@ -2628,6 +2766,13 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
   pointer-events: none;
 }
 .nc-eq-tip[hidden] { display: none; }
+.nc-eq-tip-name { display: inline-flex; align-items: center; gap: var(--nc-ui-control-gap); font-weight: 600; }
+.nc-eq-tip-name::before { content: ""; width: var(--nc-ui-control-gap); height: var(--nc-ui-control-gap); border-radius: 50%; background: var(--nc-eq-tone, var(--nc-ui-eq-curve)); }
+.nc-eq-tip[data-tone="1"] { --nc-eq-tone: var(--nc-ui-eq-band-1); }
+.nc-eq-tip[data-tone="2"] { --nc-eq-tone: var(--nc-ui-eq-band-2); }
+.nc-eq-tip[data-tone="3"] { --nc-eq-tone: var(--nc-ui-eq-band-3); }
+.nc-eq-tip[data-tone="4"] { --nc-eq-tone: var(--nc-ui-eq-band-4); }
+.nc-eq-tip[data-tone="5"] { --nc-eq-tone: var(--nc-ui-eq-band-5); }
 /* Maximize (controls.js setMax): four corner ticks, out to maximize and in to restore, after the switch. */
 .nc-fx-max, .nc-fx-close {
   position: relative;
@@ -3225,8 +3370,24 @@ html[data-nc-hosted] .nc-step-editor[data-placement="sheet"] { bottom: var(--nc-
 }
 /* nc-ui help (installHelpTips): a label's description, shown when the pointer rests on it. The toast's dark slab,
    smaller and wrapping; it never takes the pointer, so it can't block the control under it. No motion. */
-[data-nc-help] { cursor: help; }
+/* No help cursor: the "?" over every control was annoying and distracting (Peter, 2026-12-05). Each element keeps its
+   own cursor; the dotted underline on hover says there is help, and the words come after the pointer rests. Apps built
+   with an older kit still carry the help cursor in their fallback layer: this rule (unlayered in the live sheet, no
+   specificity, so any control's own cursor still wins) puts the plain arrow back over them. */
+:where([data-nc-help]:not(a, button, input, select, textarea, [role="button"], [role="slider"], [contenteditable])) {
+  cursor: default;
+}
+:where(input[data-nc-help], textarea[data-nc-help]) {
+  cursor: auto;
+}
 [data-nc-help]:hover { text-decoration: underline dotted; text-underline-offset: 0.2em; }
+/* The EQ graph carries help text on its plot and every dot, and the "?" above read as "not something to drag" (Peter,
+   2026-12-04). The dots show a hand (closed while dragged), the plot the plain arrow; the help still shows on hover. A
+   locked graph keeps its zoom-in plot and inert dots. */
+.nc-eq[data-nc-help]:not([data-locked]) .nc-eq-plot { cursor: default; }
+.nc-eq-node[data-nc-help] { cursor: grab; }
+.nc-eq-node[data-nc-help][data-drag="true"] { cursor: grabbing; }
+.nc-eq[data-locked] .nc-eq-node[data-nc-help] { cursor: inherit; }
 .nc-ui-help {
   position: fixed;
   z-index: 6;
@@ -3355,6 +3516,11 @@ html[data-nc-hosted] .nc-step-editor[data-placement="sheet"] { bottom: var(--nc-
 /* In the console a card is a column: a select row gets the same space under it as a slider row. */
 .nc-module-body[data-nc-layout="console"] .nc-ui-fx { display: flex; flex-direction: column; gap: var(--nc-ui-module-gap); }
 .nc-module-body[data-nc-layout="console"] .nc-ui-fx > .nc-field:not([data-nc-slider]) { padding-bottom: var(--nc-ui-module-gap); }
+/* More's rows keep the same leading as the card's own (Peter, 2026-12-11: "the MORE section ... is way too tightly
+   designed. Put more vertical space between all the adjusters and dropdown"): a gap under its label and between every
+   row, and a dropdown keeps the gap under it, as above. */
+.nc-module-body[data-nc-layout="console"] .nc-ui-fx > .nc-ui-more > :not(summary) { margin-top: var(--nc-ui-module-gap); }
+.nc-module-body[data-nc-layout="console"] .nc-ui-fx > .nc-ui-more > .nc-field:not([data-nc-slider]) { padding-bottom: var(--nc-ui-module-gap); }
 /* Folded cards in a console row (769 px up): a narrow column, the whole column one button. Once any card is folded the
    fx area is a row of its cards' own widths, so the strips get the room back. */
 @media (min-width: 769px) {
@@ -3692,7 +3858,7 @@ html[data-nc-hosted] .nc-step-editor[data-placement="sheet"] { bottom: var(--nc-
 .nc-strip[data-silent="true"] .nc-strip-name, .nc-strip[data-silent="true"] .nc-strip-db { color: var(--nc-ui-text-sub); }
 /* Minimize (onFold): the fold triangle in the top-left corner, above the name; the name row and its × as before, so a
    minimize click can't land on remove. Folded, the strip is a narrow column on the same rows (meters still line up): the
-   ▶ in the corner, the name row kept but unseen, M and S stacked over the Inserts and M/S rows, then the name read bottom to top under a small mark in the
+   ◀ in the corner, the name row kept but unseen, M and S stacked over the Inserts and M/S rows, then the name read bottom to top under a small mark in the
    fader cap's colour (one button, the FX fold's look) beside a thin meter. At once: no motion. */
 /* The triangle sits in the strip's top-left corner, above the name; folded, centred over the column. */
 .nc-strip > [data-nc-strip-hide] { position: absolute; top: var(--nc-ui-control-gap); left: var(--nc-ui-control-gap); z-index: 1; }

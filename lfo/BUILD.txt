@@ -1,5 +1,6 @@
 app: OLGA LFO
-repo: netcomposer-art/lfo
-commit: bf7ce1c6a14163991508d643e9f8a7c100345927
-built: 2026-12-14T03:38:25.742Z
+repo: netcomposer-art/triki
+path: apps/olga
+commit: 65ec997b61cccb9f0a52bfcb219d66e5a3eb1bd0
+built: 2026-12-15T18:26:19.050Z
 base: /lfo/
