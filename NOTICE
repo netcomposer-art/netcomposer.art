@@ -1,0 +1,44 @@
+netcomposer.art (the TRIKI website)
+Copyright (C) 2026 Peter Semmelhack
+
+The code of this website, and of the TRIKI apps it serves, is free
+software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version (LICENSE), with the additional terms below. The apps' source is
+the TRIKI repository (github.com/netcomposer-art/triki); each built app's
+BUILD.txt names the commit it came from.
+
+Additional terms under section 7 of the GNU AGPL version 3:
+
+1. Attribution (section 7(b)). Any version of this program that you
+   convey, or that users interact with over a network, must display the
+   following line in its About, Credits or equivalent screen, in legible
+   text and in the program's normal interface:
+
+       Based on TRIKI, created by Peter Semmelhack (netcomposer.art)
+
+   An About screen reachable from the main menu or settings is enough.
+   No logo, splash screen or placement on every screen is required.
+
+2. Origin (section 7(c)). Modified versions must be marked as changed
+   from the original and must not be presented as the original TRIKI
+   or as made or endorsed by Peter Semmelhack.
+
+3. Trademarks (section 7(e)). This license grants no rights in the names
+   TRIKI, NetComposer, ASTRID, PETRA, OLIVE, NYX, LUCY, LUPA, CALLIOPE,
+   VANE, ARIA or OLGA, or in their logos. See TRADEMARK.md.
+
+Content. The site's own words, compositions, performance records,
+performance audio (audio/) and help pages are under CC BY-SA 4.0
+(LICENSE-content), as the pages already state. Each performance record
+lists every source sound it used, with its creator and license.
+
+Kept under their own licenses:
+- nc-ui (nc-ui/) and the other shared libraries built into the apps: MIT,
+  see packages/ in the TRIKI repository.
+- create/synth-audio/: its own LICENSE in that folder.
+- Fonts in create/fonts/: Inter and IBM Plex Mono, SIL Open Font License
+  1.1 (OFL.txt and IBMPlexMono-OFL.txt beside them).
+- Third-party code and fonts inside each built app: listed in that app's
+  NOTICE in the TRIKI repository.
