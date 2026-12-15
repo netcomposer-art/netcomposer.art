@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OLGA / LFO — TRIKI Help</title>
+<meta name="description" content="OLGA, the TRIKI Studio's four Global LFOs: waveform, rate in Hz or synced to the bar, grid, amount and offset, and which instruments use them.">
+<link rel="canonical" href="https://netcomposer.art/help/olga/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<link rel="stylesheet" href="/nc-ui/nc-ui.css">
+<link rel="stylesheet" href="/help/help.css">
+</head>
+<body class="help">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<a class="brand" href="/help/">TRIKI <span class="sep">/</span> Help</a>
+<a class="open" href="/studio/">Open the Studio</a>
+</header>
+<div class="frame">
+<nav class="side" aria-label="Help pages"><ul><li class="nav-group"><span class="nav-head">Start</span><ul><li><a href="/help/">Help home</a></li><li><a href="/help/studio/">Studio</a></li></ul></li><li class="nav-group"><span class="nav-head">Instruments</span><ul><li><a href="/help/astrid/">ASTRID · Synth</a></li><li><a href="/help/petra/">PETRA · Rhythm</a></li><li><a href="/help/olive/">OLIVE · Bass</a></li><li><a href="/help/nyx/">NYX · Sampler</a></li><li><a href="/help/lucy/">LUCY · Audio</a></li></ul></li><li class="nav-group"><span class="nav-head">Modules</span><ul><li><a href="/help/calliope/">CALLIOPE · Generator</a></li><li><a href="/help/vane/">VANE · Arp</a></li><li><a href="/help/lupa/">LUPA · Looper</a></li><li><a href="/help/olga/" aria-current="page">OLGA · LFO</a></li><li><a href="/help/layers/">Layers</a></li><li><a href="/help/aria/">ARIA · Situation</a></li></ul></li><li class="nav-group"><span class="nav-head">Reference</span><ul><li><a href="/help/effects/">Effects</a></li><li><a href="/help/glossary/">Glossary</a></li><li><a href="/help/troubleshooting/">Troubleshooting</a></li></ul></li></ul></nav>
+<main id="main">
+<details class="pages-phone"><summary>All help pages</summary><ul><li class="nav-group"><span class="nav-head">Start</span><ul><li><a href="/help/">Help home</a></li><li><a href="/help/studio/">Studio</a></li></ul></li><li class="nav-group"><span class="nav-head">Instruments</span><ul><li><a href="/help/astrid/">ASTRID · Synth</a></li><li><a href="/help/petra/">PETRA · Rhythm</a></li><li><a href="/help/olive/">OLIVE · Bass</a></li><li><a href="/help/nyx/">NYX · Sampler</a></li><li><a href="/help/lucy/">LUCY · Audio</a></li></ul></li><li class="nav-group"><span class="nav-head">Modules</span><ul><li><a href="/help/calliope/">CALLIOPE · Generator</a></li><li><a href="/help/vane/">VANE · Arp</a></li><li><a href="/help/lupa/">LUPA · Looper</a></li><li><a href="/help/olga/" aria-current="page">OLGA · LFO</a></li><li><a href="/help/layers/">Layers</a></li><li><a href="/help/aria/">ARIA · Situation</a></li></ul></li><li class="nav-group"><span class="nav-head">Reference</span><ul><li><a href="/help/effects/">Effects</a></li><li><a href="/help/glossary/">Glossary</a></li><li><a href="/help/troubleshooting/">Troubleshooting</a></li></ul></li></ul></details>
+<ol class="crumbs" aria-label="Breadcrumbs"><li><a href="/">TRIKI</a></li><li><a href="/help/">Help</a></li><li aria-current="page">OLGA · LFO</li></ol>
+<h1>OLGA <span class="kind">/ LFO</span></h1>
+<p class="lede">OLGA holds the Studio's four Global LFOs. Set them once; every instrument in the Studio can pick them in its Modulation rows, always in phase.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#overview">What it is for</a></li><li><a href="#lfo">Each LFO</a></li><li><a href="#using">Using a Global LFO</a></li></ol></nav>
+<h2 id="overview">What it is for<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>Slow, shared movement. When ASTRID's filter, NYX's start point and a VANE lane all follow Global LFO 2, they move together. OLGA makes no sound. Add it from the Mix's Add list (LFO); there is one per Studio. Its own page (<a href="/lfo/">/lfo/</a>) shows the LFOs, but they live in the Studio.</p>
+
+<h2 id="lfo">Each LFO<a class="anchor" href="#lfo" aria-label="Link to this section">#</a></h2>
+<dl class="controls">
+<dt>Waveform</dt><dd>Sine, Triangle, Saw up, Saw down, Square, Random S&amp;H (a new random value each cycle, held) or Random smooth (random, gliding).</dd>
+<dt>Rate · Hz or Sync</dt><dd><span class="ui">Hz</span> runs free of the tempo. <span class="ui">Sync</span> sets one cycle per 1/16 up to 16 bars, locked to the bar on Play.<span class="range">Hz: 0.01 to 20 Hz · Sync: 1/16 to 16 bars</span></dd>
+<dt>Grid · sample and hold</dt><dd>Samples the output and holds it on a grid from 1 bar to 1/16 triplets, as ASTRID's LFO grid does. Off is continuous. Grids step while stopped too.</dd>
+<dt>Now · Range</dt><dd>The value now, and the range it swings through.</dd>
+<dt>Amount</dt><dd>How far it swings, for every instrument.<span class="range">default 100%</span></dd>
+<dt>Offset</dt><dd>Where it swings around.<span class="range">default 0%</span></dd>
+<dt>Used by</dt><dd>Every Modulation row that picks this LFO, so nothing moves without you knowing why.</dd>
+</dl>
+<p>The four start as: LFO 1 Sine at 0.25 Hz, LFO 2 Triangle over 4 bars, LFO 3 Random S&amp;H at 1.20 Hz, LFO 4 Random smooth over 16 bars.</p>
+
+<h2 id="using">Using a Global LFO<a class="anchor" href="#using" aria-label="Link to this section">#</a></h2>
+<p>In an instrument's Modulation row, choose <span class="ui">Global LFO 1</span> to <span class="ui">4</span> as the Source. Rows list them with their settings, for example <span class="ui">Global LFO 2 · Triangle 4 bars</span>. They are offered in <a href="/help/astrid/#modulation">ASTRID</a>, <a href="/help/olive/#modulation">OLIVE</a>, <a href="/help/nyx/#modulation">NYX</a> and <a href="/help/vane/#modulation">VANE</a>.</p>
+<p>The LFOs are saved with the Studio. <kbd>Ctrl+Shift+5</kbd> shows OLGA.</p>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="/help/lupa/"><span>Previous</span>LUPA · Looper</a><a class="next" href="/help/layers/"><span>Next</span>Layers</a></nav>
+</main>
+</div>
+<footer class="foot">
+<p>TRIKI · a NetComposer project by Peter Semmelhack. This help is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="/">netcomposer.art</a> · <a href="/studio/">Studio</a> · <a href="https://github.com/netcomposer-art/netcomposer.art/issues">Report a problem with this help</a></p>
+</footer>
+</body>
+</html>

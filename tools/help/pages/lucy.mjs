@@ -1,0 +1,87 @@
+export default {
+  slug: "lucy",
+  nav: "LUCY · Audio",
+  title: 'LUCY <span class="kind">/ Audio</span>',
+  description:
+    "LUCY, TRIKI's audio looper: record a few bars from your mic, your computer's sound or the Studio's master, loop them in time, edit takes, send them to NYX, and the EQ and Compressor.",
+  lede: "LUCY records a few bars from your mic, from your computer's sound, or from the Studio's master, and loops them in time with the clock.",
+  body: `
+<h2 id="overview">What it is for</h2>
+<p>Vocals, guitar, field recordings, a phrase from another app, or a bounce of the whole Studio. A take is 1, 2, 4 or 8 bars and loops in time. Takes stay in this browser. You can download one as a WAV, or send it to a <a href="/help/nyx/">NYX</a> pad to chop and play.</p>
+<p>The page has <a href="#transport">Transport</a> (01), <a href="#input">Input</a> (02), <a href="#takes">Takes</a> (03) and <a href="#hacks">Hacks</a> (04). In the header:</p>
+<dl class="controls">
+<dt>Master</dt><dd>LUCY's output level: the loop and the monitored mic together. 0% is silent.</dd>
+<dt>Save</dt><dd>Downloads the selected take's region (between its markers) as a WAV.</dd>
+<dt>Load</dt><dd>Brings in an audio file as a new take, fitted to 1, 2, 4 or 8 bars at the current tempo. Longer than 8 bars is trimmed.</dd>
+<dt>Panic</dt><dd>Stops it all: cancels a take, stops the loop, turns Monitor off and clears effect tails. Play brings the loop back.</dd>
+</dl>
+
+<h2 id="transport">Transport</h2>
+<dl class="controls">
+<dt>Play</dt><dd>Starts or stops the selected take's region looping in time. In the Studio, Stop sits LUCY out while the others play on, and Play brings it back on the next bar.</dd>
+<dt>Record</dt><dd>Records the chosen bars from the next bar line: the mic at once, the master once the music plays. While LUPA jams it reads <span class="ui">Record voice pass</span> and records LUPA's next loop as a pass.</dd>
+<dt>Mic threshold</dt><dd>How loud the mic must get for a voice pass to be kept: the mark on the meter. A loop quieter than this the whole way leaves nothing. Drag the mark left if your voice doesn't reach it.<span class="range">default −45 dB</span></dd>
+<dt>Bars</dt><dd>How many bars Record captures. The new take loops at that length.<span class="range">1 · 2 · 4 · 8 bars</span></dd>
+<dt>Count-in</dt><dd>Counts 4 or 8 beats before a take starts, so you come in on time. Off starts on the next bar line.</dd>
+<dt>Count-in cue</dt><dd>How the count reaches you: a click on each beat, the number in big type (here and over every Studio tab), or both.</dd>
+<dt>Click</dt><dd>The Studio's metronome while a take records, so you play to the beat. It never reaches the take.</dd>
+</dl>
+
+<h2 id="input">Input</h2>
+<dl class="controls">
+<dt>Record from</dt><dd><span class="ui">Input</span>: your mic, an audio interface or a virtual cable. <span class="ui">Computer audio</span>: a browser tab's sound or the whole computer's. <span class="ui">Master</span> (in the Studio): the whole Studio mix, taken inside the page.</dd>
+<dt>Allow the mic</dt><dd>The browser asks once. LUCY needs the mic to record and calibrate, and to show your inputs by name; then an Input menu appears.</dd>
+<dt>Input</dt><dd>Which input LUCY records from. Your computer's own setting is left alone, and each LUCY remembers its own. If it is unplugged, LUCY falls back to the default and says so.</dd>
+<dt>Level</dt><dd>How loud your input is right now. Keep it below the top so takes don't distort.</dd>
+<dt>Monitor</dt><dd>Lets you hear your input through LUCY as you play. Off by default. Use headphones: on speakers it can feed back, and LUCY turns it off if it does.</dd>
+</dl>
+<h3 id="computer-audio">Computer audio</h3>
+<p>Choose Computer audio and LUCY opens the browser's picker. For a tab, choose it and turn on <span class="ui">Also share tab audio</span>. For another app or a DAW, choose <span class="ui">Entire screen</span> and turn on <span class="ui">Also share system audio</span>. Only the sound is kept. A tab's sound works in Chrome; the whole computer's sound needs Chrome 141 or later on macOS 14.2 or later. Safari can't share sound.</p>
+<p>Nobody here knows who owns a tab's or another app's sound, so those takes are marked <span class="ui">Unknown rights</span>, and so is any NYX pad they're sent to. Check the licence before you release anything with them.</p>
+<h3 id="timing">Timing</h3>
+<p>There is a delay between sound leaving the computer and coming back in through the mic. LUCY allows for it, so what you play on the beat lands on the beat.</p>
+<dl class="controls">
+<dt>Round trip</dt><dd>The delay from LUCY's output back to its input; takes are shifted by it. Until you Calibrate it is the browser's estimate.</dd>
+<dt>Calibrate</dt><dd>Plays four clicks and listens for them to measure the round trip. Use speakers, not headphones, and keep quiet for two seconds.</dd>
+<dt>Nudge</dt><dd>Fine-tunes the timing on top of the round trip. Raise it if takes sound late, lower it if they sound early.<span class="range">−10 to +10 ms</span></dd>
+</dl>
+
+<h2 id="takes">Takes</h2>
+<p>Everything you record or load, kept in this browser, newest first. The outlined card is the one Record and Play act on: click a card to select it.</p>
+<dl class="controls">
+<dt>Name</dt><dd>Double-click to rename (Enter saves, Escape cancels).</dd>
+<dt>Waveform and markers</dt><dd>The take with its bar lines and beats. Only the part between Start and End plays. Drag a marker (Alt or Option skips the snap), use the arrow keys, or double-click it to put it back.</dd>
+<dt>Snap</dt><dd>What the markers snap to: a bar, a beat, an eighth or a sixteenth at the take's tempo, or off. Snapped, the loop is whole beats, so it sits in time.</dd>
+<dt>Timing ◀ ▶</dt><dd>Plays the take a millisecond earlier or later (ten with Shift). Double-click the value for 0. The recording is never changed.</dd>
+<dt>Normalize</dt><dd>On, the take plays at TRIKI's level, so a quiet one fits the mix; it never pushes a peak past −3 dBFS. Off, it plays as recorded. The audio itself never changes.</dd>
+<dt>Facts</dt><dd>Where it came from (Mic, Master, Computer audio or File), its bars, seconds, the tempo it was recorded at, mono or stereo, sample rate, and when. At another tempo a take plays faster or slower, and its pitch follows.</dd>
+<dt>⋯</dt><dd>Download as WAV, or Delete (Undo in the message brings it back).</dd>
+</dl>
+<p>Click a waveform to open the take large: drag Start and End (with <kbd>⌘</kbd> or <kbd>Ctrl</kbd> to place them freely, <kbd>Shift</kbd> with the arrows to move a bar), set Snap, Normalize and Timing, Reset, and Play the loop.</p>
+<h3 id="send">Send to the Sampler</h3>
+<p><span class="ui">Send</span> copies the take's region, as it plays, onto a NYX pad: the next empty pad, or one you choose, with an optional name. A region of a bar or more is fitted to whole bars. If the pad has a sample, NYX asks first, and Undo in NYX puts it back. With no NYX in the Studio, Send adds one and puts the take on its pad 1. The take stays in LUCY.</p>
+
+<h2 id="hacks">Hacks</h2>
+<p>Effects on everything LUCY plays, the takes and the monitored mic: EQ, then Compressor. Both start off.</p>
+<dl class="controls">
+<dt>EQ</dt><dd>Five bands on a graph: drag a dot up or down to boost or cut, sideways to move it, scroll for narrower or wider; double-click resets it. Low below about 150 Hz, High above about 6 kHz, and a movable Mid (200 Hz to 5 kHz); More adds the low-mid and high-mid bands.</dd>
+<dt>Compressor</dt><dd>Threshold, Ratio, Attack, Release, Makeup, with the In / GR / Out gauge.</dd>
+</dl>
+<p>See <a href="/help/effects/#eq">EQ</a> and <a href="/help/effects/#compressor">Compressor</a>.</p>
+
+<h2 id="studio">In the Studio and on its own page</h2>
+<ul>
+<li><strong>In the Studio</strong>, LUCY can record the Master and plays into its own Mix channel. It comes in with the Studio's Play but has its own Play and Stop.</li>
+<li><strong>With LUPA</strong>, LUCY records voice passes: LUPA's <span class="ui">+ Voice</span>, or LUCY's Record while LUPA jams, records the next whole loop from LUCY's mic. See <a href="/help/lupa/#voice">LUPA</a>.</li>
+<li><strong>On its own page</strong> (<a href="/lucy/">/lucy/</a>), LUCY records the mic or Computer audio at its own tempo.</li>
+<li>LUCY takes no notes: MIDI keyboards and CALLIOPE don't play it.</li>
+</ul>
+
+<h2 id="tips">Tips</h2>
+<ul>
+<li>Calibrate once on each computer, with speakers. Then use headphones while you record.</li>
+<li>Wireless headphones add delay. For overdubs, wired headphones keep takes tight (see <a href="/help/troubleshooting/#latency">Latency</a>).</li>
+<li>Record 4 bars of the Master, send it to NYX, and chop it.</li>
+</ul>
+`,
+};
