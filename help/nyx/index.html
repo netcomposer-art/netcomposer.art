@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYX / Sampler — TRIKI Help</title>
+<meta name="description" content="NYX, TRIKI's sampler: sixteen pads and a step grid, the Library, Grab and Take, the region editor, Fit, Chop to pads and breaks, step locks, Instrument mode and the Hacks.">
+<link rel="canonical" href="https://netcomposer.art/help/nyx/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<link rel="stylesheet" href="/nc-ui/nc-ui.css">
+<link rel="stylesheet" href="/help/help.css">
+</head>
+<body class="help">
+<a class="skip" href="#main">Skip to the text</a>
+<header class="bar">
+<a class="brand" href="/help/">TRIKI <span class="sep">/</span> Help</a>
+<a class="open" href="/studio/">Open the Studio</a>
+</header>
+<div class="frame">
+<nav class="side" aria-label="Help pages"><ul><li class="nav-group"><span class="nav-head">Start</span><ul><li><a href="/help/">Help home</a></li><li><a href="/help/studio/">Studio</a></li></ul></li><li class="nav-group"><span class="nav-head">Instruments</span><ul><li><a href="/help/astrid/">ASTRID · Synth</a></li><li><a href="/help/petra/">PETRA · Rhythm</a></li><li><a href="/help/olive/">OLIVE · Bass</a></li><li><a href="/help/nyx/" aria-current="page">NYX · Sampler</a></li><li><a href="/help/lucy/">LUCY · Audio</a></li></ul></li><li class="nav-group"><span class="nav-head">Modules</span><ul><li><a href="/help/calliope/">CALLIOPE · Generator</a></li><li><a href="/help/vane/">VANE · Arp</a></li><li><a href="/help/lupa/">LUPA · Looper</a></li><li><a href="/help/olga/">OLGA · LFO</a></li><li><a href="/help/layers/">Layers</a></li><li><a href="/help/aria/">ARIA · Situation</a></li></ul></li><li class="nav-group"><span class="nav-head">Reference</span><ul><li><a href="/help/effects/">Effects</a></li><li><a href="/help/glossary/">Glossary</a></li><li><a href="/help/troubleshooting/">Troubleshooting</a></li></ul></li></ul></nav>
+<main id="main">
+<details class="pages-phone"><summary>All help pages</summary><ul><li class="nav-group"><span class="nav-head">Start</span><ul><li><a href="/help/">Help home</a></li><li><a href="/help/studio/">Studio</a></li></ul></li><li class="nav-group"><span class="nav-head">Instruments</span><ul><li><a href="/help/astrid/">ASTRID · Synth</a></li><li><a href="/help/petra/">PETRA · Rhythm</a></li><li><a href="/help/olive/">OLIVE · Bass</a></li><li><a href="/help/nyx/" aria-current="page">NYX · Sampler</a></li><li><a href="/help/lucy/">LUCY · Audio</a></li></ul></li><li class="nav-group"><span class="nav-head">Modules</span><ul><li><a href="/help/calliope/">CALLIOPE · Generator</a></li><li><a href="/help/vane/">VANE · Arp</a></li><li><a href="/help/lupa/">LUPA · Looper</a></li><li><a href="/help/olga/">OLGA · LFO</a></li><li><a href="/help/layers/">Layers</a></li><li><a href="/help/aria/">ARIA · Situation</a></li></ul></li><li class="nav-group"><span class="nav-head">Reference</span><ul><li><a href="/help/effects/">Effects</a></li><li><a href="/help/glossary/">Glossary</a></li><li><a href="/help/troubleshooting/">Troubleshooting</a></li></ul></li></ul></details>
+<ol class="crumbs" aria-label="Breadcrumbs"><li><a href="/">TRIKI</a></li><li><a href="/help/">Help</a></li><li aria-current="page">NYX · Sampler</li></ol>
+<h1>NYX <span class="kind">/ Sampler</span></h1>
+<p class="lede">NYX is TRIKI's sampler: sixteen pads under a 16-step grid. Load your own sounds or find them in the Library, grab bars from the Studio, chop loops and breaks, or play a sampled instrument from the keys.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#overview">What it is for</a></li><li><a href="#transport">Transport</a></li><li><a href="#pattern">Pattern</a></li><li><a href="#pads">Pads</a></li><li><a href="#library">Library</a></li><li><a href="#params">Params: the selected pad</a></li><li><a href="#chop">Chop to pads, and breaks</a></li><li><a href="#instrument">Instrument mode</a></li><li><a href="#modulation">Modulation</a></li><li><a href="#hacks">Hacks</a></li><li><a href="#studio">In the Studio and on its own page</a></li><li><a href="#tips">Tips</a></li></ol></nav>
+<h2 id="overview">What it is for<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>Drums from samples, chopped loops, one-shots, vocal stabs and sampled instruments. A new NYX starts empty: load a sound onto a pad, then switch on steps in its lane.</p>
+<p>The page has <a href="#transport">Transport</a> (01), <a href="#pattern">Pattern</a> (02) with the <a href="#pads">pads</a> under it, <a href="#params">Params</a> for the selected pad, and <a href="#hacks">Hacks</a>. In the header:</p>
+<dl class="controls">
+<dt>Pads · Instrument</dt><dd>Pads plays the kit. Instrument plays one sampled instrument from a scale grid and the keys. NYX keeps both. See <a href="#instrument">Instrument mode</a>.</dd>
+<dt>Master</dt><dd>The volume of everything NYX plays, after the Hacks.</dd>
+<dt>Save</dt><dd>Downloads the pattern as a file: pads, steps, Hacks and the ten slots. The samples themselves stay in this browser.</dd>
+<dt>Load</dt><dd>Opens a saved pattern file, or puts an audio file onto the selected pad.</dd>
+<dt>Panic</dt><dd>Silences every voice and effect tail at once. NYX then sits out until you press Play.</dd>
+</dl>
+
+<h2 id="transport">Transport<a class="anchor" href="#transport" aria-label="Link to this section">#</a></h2>
+<dl class="controls">
+<dt>Play</dt><dd>Starts and stops NYX. In the Studio, Stop sits NYX out while the others play on, and Play brings it back on the next bar.</dd>
+<dt>Hold to play</dt><dd>Effects you play live: hold a button and NYX's sound changes until you let go. Nothing is saved. <span class="ui">1/16</span> and <span class="ui">1/8</span> repeat the last sixteenth or eighth like a stutter; <span class="ui">Rev</span> plays what NYX just played backwards; <span class="ui">Half</span> plays on at half speed, an octave lower; <span class="ui">Stop</span> slows to a halt like a tape machine switched off.</dd>
+<dt>Tempo · Swing</dt><dd>On NYX's own page. In the Studio every instrument shares the Studio's clock.</dd>
+<dt>Status</dt><dd>What NYX is doing: stopped, playing, sitting out, or waiting to join on the next bar.</dd>
+<dt>Presets</dt><dd>Ten slots, each a memory of the whole kit and pattern. Tap to recall; Shift-click or long-press to store; Option-click to clear. Keys <kbd>1</kbd> to <kbd>0</kbd> recall a slot.</dd>
+</dl>
+
+<h2 id="pattern">Pattern<a class="anchor" href="#pattern" aria-label="Link to this section">#</a></h2>
+<p>One lane per pad: a step that is on plays that lane's pad. Tap a lane's name to hear its pad.</p>
+<dl class="controls">
+<dt>Note · Accent</dt><dd>The step tool. A tap turns a step on or off, or makes it an accent (played louder). Shift-click accents with either tool.</dd>
+<dt>Fill</dt><dd>Hold for a fill: steps set to play Only in Fill come in, and Not in Fill steps drop out, until you let go.</dd>
+<dt>Clear</dt><dd>Turns every step off and resets lane lengths, mutes, solos and step locks. The pads keep their sounds. Undo brings it back.</dd>
+<dt>M · S</dt><dd>Mute and solo a lane.</dd>
+<dt>Length</dt><dd>Drag a lane's end to set how many steps it plays before it starts over. Lanes of different lengths drift against each other.</dd>
+</dl>
+<h3 id="locks">Step locks<a class="anchor" href="#locks" aria-label="Link to this section">#</a></h3>
+<p>Long-press a step for settings that change only that step:</p>
+<dl class="controls">
+<dt>Velocity</dt><dd>How loud this step plays, before any accent.</dd>
+<dt>Chance</dt><dd>The odds it plays each time round. 100% always.</dd>
+<dt>Slice</dt><dd>Which slice it plays. <span class="ui">In order</span> plays the slice that matches the step's place, so a chopped beat plays back as it was.</dd>
+<dt>Pitch</dt><dd>Moves this step up or down in semitones, on top of the pad's Tune.</dd>
+<dt>Condition</dt><dd>When this step plays: always, only on some passes through the lane, only with Fill held or not, or only if the lane's last conditional step did or didn't.</dd>
+<dt>Reverse</dt><dd>The pad's own way, or the other way round.</dd>
+</dl>
+
+<h2 id="pads">Pads<a class="anchor" href="#pads" aria-label="Link to this section">#</a></h2>
+<p>The sixteen sounds. Keys <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> play pads 1 to 8; with <kbd>Shift</kbd>, 9 to 16. From a MIDI keyboard, C3 to D♯4 play pads 1 to 16.</p>
+<ul>
+<li><strong>Tap</strong> a pad to play it. While it plays, <span class="ui">■</span> stops it; <kbd>Esc</kbd> stops every pad.</li>
+<li><strong>Load</strong>: tap an empty pad, or drop an audio file on it. An empty pad looks striped, with a dashed edge.</li>
+<li><strong>Double-click</strong> a name to rename. <strong>Long-press</strong> or right-click to load or remove. <kbd>Delete</kbd> removes. <strong>Drag</strong> to swap two pads.</li>
+<li>A letter badge shows the pad's <strong>choke group</strong>: pads with the same letter cut each other off, like open and closed hats.</li>
+</ul>
+
+<h2 id="library">Library<a class="anchor" href="#library" aria-label="Link to this section">#</a></h2>
+<p>Openly licensed sounds, each checked by a person, found by plain words. Press <span class="ui">Library</span> to open it.</p>
+<dl class="controls">
+<dt>Search</dt><dd>Plain words: a role (kick, snare, hat, clap, tom, perc, cymbal, fx) and a sound (punchy, tight, dark, bright, long, soft). Add <em>kit</em> for a whole kit.</dd>
+<dt>Sources</dt><dd>The shelf on musicmatter.art; <span class="ui">My samples</span>, a local folder of yours that NYX only reads and never uploads; or both together.</dd>
+<dt>Play · Load</dt><dd>Play hears a sound at the level it will have on a pad. Load puts it on the selected pad, named after it and with its credit; the steps stay. Undo brings the old sound back.</dd>
+<dt>Build kit</dt><dd>Fills pads 1 to 8 with a kit for your words (kick, snare, clap, hats, tom, perc, fx). The pattern stays; one Undo puts all eight back.</dd>
+<dt>Credits</dt><dd>Every Library sound on the pads: who made it, its licence and its source. Saved patterns, slots and Studio Scenes keep these credits. CC0 needs no credit (NYX credits it anyway); BY needs credit; BY-SA needs credit and the same licence on what you make.</dd>
+</dl>
+<p>The Library needs the internet. My samples works offline.</p>
+
+<h2 id="params">Params: the selected pad<a class="anchor" href="#params" aria-label="Link to this section">#</a></h2>
+<p>Everything about the selected pad. Folded, each group's line shows its settings.</p>
+<h3 id="region">Region<a class="anchor" href="#region" aria-label="Link to this section">#</a></h3>
+<dl class="controls">
+<dt>Waveform</dt><dd>The part between Start and End is what plays; lines mark slices; a cursor follows playback. Click it to open the large region editor.</dd>
+<dt>Mode</dt><dd><span class="ui">One-shot</span> plays on until the end or the lane's next hit (good for drums). <span class="ui">Gate</span> plays only as long as its step or key, then fades by Decay (good for chopping long sounds). <span class="ui">Loop</span> plays round and round until the pad plays again or the music stops.</dd>
+<dt>Direction</dt><dd>Forwards, backwards, or forwards then back.</dd>
+<dt>Start · End</dt><dd>Where the pad starts and stops in the sample.</dd>
+<dt>Slices · Chop</dt><dd>Cuts the played part into 2 to 16 pieces; each step plays the next piece. Chop cuts at equal spacing or where the hits start. Off plays the whole part every time.</dd>
+<dt>Retrigger</dt><dd><span class="ui">Cut</span>: each hit starts the sound again. <span class="ui">Let it finish</span>: hits while it still plays are skipped (they show striped).</dd>
+</dl>
+<h3 id="region-editor">The region editor<a class="anchor" href="#region-editor" aria-label="Link to this section">#</a></h3>
+<p>The large view of the pad's sample. Click the waveform to play from Start; Ctrl-click plays from the clicked point. Drag Start and End (arrow keys nudge them).</p>
+<ul>
+<li><strong>Length</strong>: Free (wherever End is), or a note value or bars at the tempo, so End follows Start.</li>
+<li><strong>Hits</strong>: how many hits NYX finds in the sound. Start and End snap to them. <span class="ui">To a hit</span> ends the pad just before the next hit; <span class="ui">Land on hits</span> makes Start jump from hit to hit.</li>
+<li><strong>Loop</strong> (Loop mode): <span class="ui">Start to End</span> loops the whole region. <span class="ui">Sustain</span> plays to Loop end once, loops between Loop start and Loop end while held, then plays on to End. <strong>Let go</strong>: play on to End, or fade out over Decay. <strong>Crossfade</strong> (12 ms by default) and <strong>Snap</strong> to zero crossings keep the seam smooth.</li>
+<li><strong>Start and Length modulation</strong>: NYX's own LFO, a Global LFO, or one of ARIA's signals can move Start or the length while you play. A move lands on the next hit.</li>
+<li><strong>Reset</strong> puts the whole sample back, Free length, nothing moving.</li>
+</ul>
+<h3 id="tune-shape">Tune &amp; shape<a class="anchor" href="#tune-shape" aria-label="Link to this section">#</a></h3>
+<dl class="controls">
+<dt>Tune · Fine</dt><dd>Pitch in semitones (up to two octaves either way) and cents. Higher also plays faster, like a record, unless the pad is fitted with Keep pitch on.</dd>
+<dt>Fit</dt><dd>Makes the pad last exactly this many bars at the tempo, and keeps it in time when the tempo changes. <strong>Keep pitch</strong> on stretches without changing the pitch; off, it speeds up or slows down like a record. Far past ×0.75 to ×1.5 the sound may smear.</dd>
+<dt>Auto-fit</dt><dd>On: a loop that arrives with its tempo (from My samples, the Picker, or a name like <code>Loop_100_Am</code>) is fitted to its bars with Keep pitch. One-shots never are.</dd>
+<dt>Attack · Decay</dt><dd>How each hit fades in and dies away. Decay all the way up is Hold: no fade.</dd>
+<dt>Cutoff · Resonance</dt><dd>One filter knob: left of centre cuts the highs, right of centre cuts the lows; centre leaves the pad open.</dd>
+</dl>
+<h3 id="output">Output<a class="anchor" href="#output" aria-label="Link to this section">#</a></h3>
+<dl class="controls">
+<dt>Level</dt><dd>How loud this pad plays, in dB. 0 dB is the house level; double-click to go back to it.</dd>
+<dt>Normalize</dt><dd>On, the pad plays at the Library's level, so a quiet file fits the kit. Grabs and Takes are at mix level already.</dd>
+<dt>Pan</dt><dd>Left or right. C is the centre.</dd>
+<dt>Choke</dt><dd>Pads in the same group cut each other off. None lets it ring.</dd>
+<dt>Clear pad</dt><dd>Removes this pad's sample and settings; its steps stay. Undo brings it back.</dd>
+</dl>
+<h3 id="grab">Grab and Take<a class="anchor" href="#grab" aria-label="Link to this section">#</a></h3>
+<p>Brings sound from the Studio onto the selected pad.</p>
+<dl class="controls">
+<dt>From</dt><dd>The master mix, or one instrument's channel.</dd>
+<dt>Grab</dt><dd>Copies the bars that just played, cut on the bar lines (the music must be playing). One bar is cut into 16 slices with every step on; longer grabs are sliced at the hits. It asks before replacing a pad that has a sound.</dd>
+<dt>Take</dt><dd>Records the source onto the pad in whole bars until you press again, up to four minutes. Takes of up to 8 bars loop.</dd>
+<dt>Undo</dt><dd>Puts back what a Grab, Take, sent take, Library load or Build kit replaced. <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd> does the same.</dd>
+</dl>
+<p>LUCY can also send a take to a NYX pad (see <a href="/help/lucy/#send">LUCY</a>).</p>
+
+<h2 id="chop">Chop to pads, and breaks<a class="anchor" href="#chop" aria-label="Link to this section">#</a></h2>
+<p><strong>Chop to pads</strong> cuts the selected pad's sound into up to 16 slices, one per pad, to play by hand or rearrange in the pattern.</p>
+<dl class="controls">
+<dt>Mode</dt><dd>Where the hits start (each slice is one hit), Even (16, 8 or 4 equal parts) or Beats (every beat, eighth or sixteenth at the sound's tempo). Sensitivity finds quieter or only the strongest hits.</dd>
+<dt>First pad · Count</dt><dd>The pad the first slice goes on, and the most slices to make.</dd>
+<dt>Play back</dt><dd>Writes steps that play the slices in order, so the pattern sounds like the original.</dd>
+<dt>More</dt><dd>The tempo used, Choke (a new slice stops the last) and Snap to hits.</dd>
+<dt>Clean edges</dt><dd>Re-cuts the slices at the quiet point before each hit, so a slice played alone doesn't click.</dd>
+</dl>
+<p>A <strong>break</strong> chopped to pads gets its own panel. Each slice is sorted as kick, snare, hat or other (tap a tag to change it). <span class="ui">Pattern</span> rolls a new rhythm from the same hits, kicks near the downbeats and snares on the backbeats; Amount morphs from the break as played (0) to all new (100); Keep protects the kick on 1, the snares on 2 and 4, or all of bar 1. <span class="ui">FX</span> puts stutter, reverse, pitch, stretch or gate on some hits. Everything works while stopped: a roll plays the two bars once so you hear it. The panel also sets Crunch, first in the Hacks, for an old sampler's grit.</p>
+
+<h2 id="instrument">Instrument mode<a class="anchor" href="#instrument" aria-label="Link to this section">#</a></h2>
+<p>Play one sampled instrument, like a piano or an oboe, from a scale grid on the pads and from the keys.</p>
+<dl class="controls">
+<dt>Load</dt><dd>Loads a folder of note samples, or one with an <code>.sfz</code> file. You check the key map and the detail, then load.</dd>
+<dt>Velocity</dt><dd>How hard the computer keys play, 1 to 127. <kbd>C</kbd> and <kbd>V</kbd> step one dynamic softer or louder (ppp to fff). Pads can play louder the higher you hit them, or all at the keys' velocity.</dd>
+<dt>Layers</dt><dd>How many of the instrument's velocity layers are loaded. More layers sound more natural and use more memory.</dd>
+<dt>Stages · Identity</dt><dd>Load up to four instruments as stages. Identity moves between them, crossfading the two either side; a Modulation row can move it.</dd>
+<dt>Edit loops</dt><dd>Each sample's sustain loop and crossfade, so the seam is smooth while a key is held.</dd>
+</dl>
+<p>NYX doesn't keep the instrument's files after a reload; it asks for the folder again when you need more layers.</p>
+
+<h2 id="modulation">Modulation<a class="anchor" href="#modulation" aria-label="Link to this section">#</a></h2>
+<p>Three rows that move NYX's sounds from the Studio's <a href="/help/olga/">Global LFOs</a> or <a href="/help/aria/">ARIA</a>, for the whole NYX.</p>
+
+<h2 id="hacks">Hacks<a class="anchor" href="#hacks" aria-label="Link to this section">#</a></h2>
+<p>Effects on everything NYX plays, in order: Crunch, Filter, Drive, Compressor. They are saved with the pattern and its slots, and each has its own switch.</p>
+<dl class="controls">
+<dt>Crunch</dt><dd>An old sampler's converter: <strong>Rate</strong> from 44.1 kHz (clean) down to 4 kHz with no filter, so highs fold back down as grit; <strong>Bits</strong> from 16 (clean) down to 4 (12 is the SP-1200). More: <strong>Steps</strong> Hard or Smooth.</dd>
+<dt>Filter</dt><dd>Low pass, High pass or Band pass, with Cutoff and Resonance.</dd>
+<dt>Drive</dt><dd>Drive, Output, Mix; More: Curve (Smooth or Acid), Tone, Bias.</dd>
+<dt>Compressor</dt><dd>Threshold, Ratio, Attack, Release, Makeup, with the In / GR / Out gauge.</dd>
+</dl>
+<p>See the <a href="/help/effects/#crunch">Effects</a> page for each control.</p>
+
+<h2 id="studio">In the Studio and on its own page<a class="anchor" href="#studio" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Where the audio lives:</strong> samples stay in this browser. Save files and Scenes carry the pattern and settings, not the audio.</li>
+<li><strong>With CALLIOPE</strong>, your pattern keeps its hits and pads set to follow take the chord's root (within six semitones of the sample's own note). Drum pads stay at their own pitch. <span class="ui">Take the pitch back</span> stops it.</li>
+<li><strong>LUPA</strong> records what you play on NYX's pads and replays it.</li>
+<li><strong>Offline</strong>, the Library and the Picker wait for the internet; your loaded pads and My samples play.</li>
+</ul>
+
+<h2 id="tips">Tips<a class="anchor" href="#tips" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Grab one bar of the master, then roll Pattern on it for instant variations of your own groove.</li>
+<li>Set a long pad to Gate and chop it with Slices for stabs that follow the grid.</li>
+<li>Give open and closed hats the same choke group.</li>
+</ul>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="/help/olive/"><span>Previous</span>OLIVE · Bass</a><a class="next" href="/help/lucy/"><span>Next</span>LUCY · Audio</a></nav>
+</main>
+</div>
+<footer class="foot">
+<p>TRIKI · a NetComposer project by Peter Semmelhack. This help is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="/">netcomposer.art</a> · <a href="/studio/">Studio</a> · <a href="https://github.com/netcomposer-art/netcomposer.art/issues">Report a problem with this help</a></p>
+</footer>
+</body>
+</html>
