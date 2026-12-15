@@ -506,6 +506,7 @@
       "key-white": "#FBFBFB",
       "key-black": "#242424",
       "key-hint-on-dark": "#F5F5F5",
+      "key-on": "#1A6193",
       "key-held-base": "#FFFFFF",
       "keybed-height": "64px",
       "curve-label-font": "monospace",
@@ -569,6 +570,7 @@
       "key-white": "var(--nc-synth-key-white)",
       "key-black": "var(--nc-synth-key-black)",
       "key-hint-on-dark": "var(--nc-synth-key-hint-on-dark)",
+      "key-on": "var(--nc-synth-key-on)",
       "key-held-base": "var(--nc-synth-key-held-base)",
       "keybed-height": "var(--nc-synth-keybed-height)",
       "curve-label-font": "var(--nc-synth-curve-label-font)",
@@ -632,6 +634,7 @@
       "key-white": "color.ivory",
       "key-black": "semantic.text",
       "key-hint-on-dark": "color.paper",
+      "key-on": "color.accent-pad",
       "key-held-base": "color.white",
       "keybed-height": null,
       "curve-label-font": "font-family.mono-generic",
@@ -1604,6 +1607,7 @@
           "key-white": "#FBFBFB",
           "key-black": "#242424",
           "key-hint-on-dark": "#F5F5F5",
+          "key-on": "#1A6193",
           "key-held-base": "#FFFFFF",
           "keybed-height": "64px",
           "curve-label-font": "monospace",
@@ -2018,6 +2022,7 @@
           "key-white": "#CFCECD",
           "key-black": "#0F0E0D",
           "key-hint-on-dark": "#E8E7E6",
+          "key-on": "#4B91C3",
           "key-held-base": "#FFFFFF",
           "keybed-height": "64px",
           "curve-label-font": "monospace",
@@ -2208,6 +2213,9 @@
           "velocity-fill": "#5C5C5C"
         },
         "component": {
+          "synth": {
+            "key-on": "#5C5C5C"
+          },
           "meaning": {
             "intimacy": "#2E2E2E",
             "highlight": "rgba(46,46,46,0.07)"
@@ -2347,7 +2355,8 @@
         "component": {
           "synth": {
             "key-white": "#CECECE",
-            "key-hint-on-dark": "#E7E7E7"
+            "key-hint-on-dark": "#E7E7E7",
+            "key-on": "#8A8A8A"
           },
           "meaning": {
             "area-1": "#202020",
@@ -2525,7 +2534,8 @@
           "synth": {
             "key-white": "#FCFBF9",
             "key-black": "#272320",
-            "key-hint-on-dark": "#F7F5F3"
+            "key-hint-on-dark": "#F7F5F3",
+            "key-on": "#864A2D"
           },
           "meaning": {
             "area-1": "#F4F2F0",
@@ -2696,7 +2706,8 @@
         "component": {
           "synth": {
             "key-white": "#D3CDC9",
-            "key-hint-on-dark": "#EAE6E4"
+            "key-hint-on-dark": "#EAE6E4",
+            "key-on": "#B17C5A"
           },
           "meaning": {
             "area-1": "#241F1B",
@@ -2874,7 +2885,8 @@
           "synth": {
             "key-white": "#FAFBFD",
             "key-black": "#212529",
-            "key-hint-on-dark": "#F3F5F8"
+            "key-hint-on-dark": "#F3F5F8",
+            "key-on": "#24618D"
           },
           "meaning": {
             "area-1": "#F0F2F5",
@@ -3045,7 +3057,8 @@
         "component": {
           "synth": {
             "key-white": "#C9CFD6",
-            "key-hint-on-dark": "#E3E8ED"
+            "key-hint-on-dark": "#E3E8ED",
+            "key-on": "#658EB3"
           },
           "meaning": {
             "area-1": "#1B2128",
@@ -3223,7 +3236,8 @@
           "synth": {
             "key-white": "#F9FBFC",
             "key-black": "#1E2627",
-            "key-hint-on-dark": "#F2F6F7"
+            "key-hint-on-dark": "#F2F6F7",
+            "key-on": "#006877"
           },
           "meaning": {
             "area-1": "#EFF3F4",
@@ -3394,7 +3408,8 @@
         "component": {
           "synth": {
             "key-white": "#C7D0D2",
-            "key-hint-on-dark": "#E2E9EA"
+            "key-hint-on-dark": "#E2E9EA",
+            "key-on": "#3799A9"
           },
           "meaning": {
             "area-1": "#192224",

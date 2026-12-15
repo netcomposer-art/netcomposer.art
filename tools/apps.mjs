@@ -1,28 +1,34 @@
 // The three instruments netcomposer.art serves next to /create/, and the Studio that plays them on one page (one
 // origin, so NC Sync's BroadcastChannel reaches all of them and the Studio can load them in same-origin iframes).
 // Shared by tools/pull-app.mjs, tools/serve-local.mjs and tests/apps.test.mjs.
+// Every app's source is one folder (`dir`) of the triki monorepo (netcomposer-art/triki, since 2026-12-15);
+// `build` runs in that folder and `out` is relative to it.
 export const APPS = {
   synth: {
     name: "ASTRID",
-    repo: "netcomposer-art/astrid",
+    repo: "netcomposer-art/triki",
+    dir: "apps/astrid",
     build: ["node", "artifacts/netcomposer-synth/build-site.mjs"],
     out: "artifacts/netcomposer-synth/dist/site",
   },
   rhythm: {
     name: "PETRA Rhythm",
-    repo: "netcomposer-art/petra",
+    repo: "netcomposer-art/triki",
+    dir: "apps/petra",
     build: ["node", "scripts/build-site.mjs"],
     out: "apps/rhythm/dist",
   },
   bass: {
     name: "OLIVE Bass",
-    repo: "netcomposer-art/olive",
+    repo: "netcomposer-art/triki",
+    dir: "apps/olive",
     build: ["node", "scripts/build-site.mjs"],
     out: "apps/bass/dist",
   },
   studio: {
     name: "TRIKI Studio",
-    repo: "netcomposer-art/nc-studio",
+    repo: "netcomposer-art/triki",
+    dir: "apps/studio",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
     // The Studio loads the instruments in iframes from their own paths.
@@ -30,20 +36,23 @@ export const APPS = {
   },
   lucy: {
     name: "LUCY Audio",
-    repo: "netcomposer-art/lucy",
+    repo: "netcomposer-art/triki",
+    dir: "apps/lucy",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
   nyx: {
     name: "NYX Sampler",
-    repo: "netcomposer-art/nyx",
+    repo: "netcomposer-art/triki",
+    dir: "apps/nyx",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
   // The Studio's note generator (no sound of its own): it plays the instruments over the Studio's notes bus.
   calliope: {
     name: "CALLIOPE Generator",
-    repo: "netcomposer-art/calliope",
+    repo: "netcomposer-art/triki",
+    dir: "apps/calliope",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
@@ -51,7 +60,8 @@ export const APPS = {
   // instrument over the Studio's notes bus (Peter, 2026-12-01). Only when the player adds it.
   vane: {
     name: "VANE Arp",
-    repo: "netcomposer-art/vane",
+    repo: "netcomposer-art/triki",
+    dir: "apps/vane",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
@@ -59,7 +69,8 @@ export const APPS = {
   // (Peter, 2026-12-02). Only when the player adds it.
   lfo: {
     name: "OLGA LFO",
-    repo: "netcomposer-art/olga",
+    repo: "netcomposer-art/triki",
+    dir: "apps/olga",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
@@ -67,7 +78,8 @@ export const APPS = {
   // own octave, semitones, keys and level (Peter, 2026-12-04). Only when the player adds it.
   layers: {
     name: "Layers",
-    repo: "netcomposer-art/layers",
+    repo: "netcomposer-art/triki",
+    dir: "apps/layers",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
@@ -75,7 +87,8 @@ export const APPS = {
   // instruments, over the Studio's situation bus (Peter, 2026-11-06).
   aria: {
     name: "ARIA Situation",
-    repo: "netcomposer-art/aria",
+    repo: "netcomposer-art/triki",
+    dir: "apps/aria",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
@@ -83,11 +96,17 @@ export const APPS = {
   // back over the Studio's notes bus (Peter, 2026-11-10). Only when the player adds it.
   looper: {
     name: "LUPA Looper",
-    repo: "netcomposer-art/lupa",
+    repo: "netcomposer-art/triki",
+    dir: "apps/lupa",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
 };
+
+/** The monorepo every app and nc-ui is built from. */
+export const MONOREPO = "netcomposer-art/triki";
+/** nc-ui's folder in it. */
+export const UI_DIR = "packages/nc-ui";
 
 /** nc-ui, served once at /nc-ui/ and linked by every app (tools/pull-ui.mjs). */
 export const UI_BASE = "/nc-ui/";

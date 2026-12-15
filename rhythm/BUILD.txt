@@ -1,6 +1,7 @@
 app: PETRA Rhythm
-repo: netcomposer-art/petra
-commit: bceeb434635d4beeb3f68e57896850f129d94356
-built: 2026-12-14T03:38:22.108Z
+repo: netcomposer-art/triki
+path: apps/petra
+commit: 65ec997b61cccb9f0a52bfcb219d66e5a3eb1bd0
+built: 2026-12-15T18:25:37.471Z
 base: /rhythm/
 pages: main

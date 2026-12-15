@@ -1,5 +1,6 @@
 app: OLIVE Bass
-repo: netcomposer-art/olive
-commit: d5939d467e64d239c6ef1d2048a4d792f3717cde
-built: 2026-12-11T14:07:12.130Z
+repo: netcomposer-art/triki
+path: apps/olive
+commit: 65ec997b61cccb9f0a52bfcb219d66e5a3eb1bd0
+built: 2026-12-15T18:25:40.907Z
 base: /bass/

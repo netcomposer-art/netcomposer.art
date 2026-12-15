@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { APPS, UI_FILES, checkAppFolder } from "../tools/apps.mjs";
+import { APPS, MONOREPO, UI_DIR, UI_FILES, checkAppFolder } from "../tools/apps.mjs";
 import { OFFLINE_DIRS, SNIPPET, SNIPPET_PAGES, updateOffline, withSnippet } from "../tools/offline.mjs";
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,6 +24,17 @@ for (const key of Object.keys(APPS)) {
     assert.deepEqual(checkAppFolder(files, key, (f) => readFileSync(join(dir, f), "utf8")), []);
   });
 }
+
+test("every app and nc-ui build from one folder of the triki monorepo", () => {
+  assert.equal(MONOREPO, "netcomposer-art/triki");
+  assert.equal(UI_DIR, "packages/nc-ui");
+  const dirs = Object.values(APPS).map((a) => a.dir);
+  for (const [key, app] of Object.entries(APPS)) {
+    assert.equal(app.repo, MONOREPO, key);
+    assert.match(app.dir, /^apps\/[a-z]+$/, key);
+  }
+  assert.equal(new Set(dirs).size, dirs.length, "one folder per app");
+});
 
 test("checkAppFolder catches wrong base, source maps, dirty builds and missing files", () => {
   const ok = {
