@@ -51,13 +51,23 @@ export default {
 <dl class="controls">
 <dt>Name</dt><dd>Double-click to rename (Enter saves, Escape cancels).</dd>
 <dt>Waveform and markers</dt><dd>The take with its bar lines and beats. Only the part between Start and End plays. Drag a marker (Alt or Option skips the snap), use the arrow keys, or double-click it to put it back.</dd>
-<dt>Snap</dt><dd>What the markers snap to: a bar, a beat, an eighth or a sixteenth at the take's tempo, or off. Snapped, the loop is whole beats, so it sits in time.</dd>
+<dt>Snap</dt><dd>What the markers snap to: off; <span class="ui">Zero</span>, the nearest point where the wave crosses zero going up, so the loop joins without a click; or a bar, a beat, an eighth or a sixteenth at the take's tempo, so the loop is whole beats and sits in time.</dd>
 <dt>Timing ◀ ▶</dt><dd>Plays the take a millisecond earlier or later (ten with Shift). Double-click the value for 0. The recording is never changed.</dd>
 <dt>Normalize</dt><dd>On, the take plays at TRIKI's level, so a quiet one fits the mix; it never pushes a peak past −3 dBFS. Off, it plays as recorded. The audio itself never changes.</dd>
 <dt>Facts</dt><dd>Where it came from (Mic, Master, Computer audio or File), its bars, seconds, the tempo it was recorded at, mono or stereo, sample rate, and when. At another tempo a take plays faster or slower, and its pitch follows.</dd>
 <dt>⋯</dt><dd>Download as WAV, or Delete (Undo in the message brings it back).</dd>
 </dl>
 <p>Click a waveform to open the take large: drag Start and End (with <kbd>⌘</kbd> or <kbd>Ctrl</kbd> to place them freely, <kbd>Shift</kbd> with the arrows to move a bar), set Snap, Normalize and Timing, Reset, and Play the loop.</p>
+<h3 id="zero">Zero snap</h3>
+<p>With Snap at <span class="ui">Zero</span>, Start and End go where you put them, then move to the nearest zero crossing (within 10 ms). Both sit where the wave rises through zero, so the end of the loop meets its start smoothly: no click at the join. The arrow keys step from crossing to crossing; <kbd>Shift</kbd> still moves a bar.</p>
+<h3 id="snippets">Snippets</h3>
+<p>In the take opened large, <span class="ui">Snippets</span> keeps up to ten Start–End pairs, so you can try a few cuts before you send one to <a href="/help/nyx/">NYX</a>. They are kept with the take, after a reload and in the Studio's Presets.</p>
+<dl class="controls">
+<dt>+</dt><dd>Saves Start and End in the first free slot. With all ten saved nothing is overwritten: free a slot first.</dd>
+<dt>1 to 0</dt><dd>Click a number (or press its key) and Start and End jump there. While the loop plays, it switches when the loop ends, so it stays in time; click again to switch at once.</dd>
+<dt>Shift and Option</dt><dd><kbd>Shift</kbd>-click saves Start and End over a slot; <kbd>Option</kbd>-click (<kbd>Alt</kbd>) clears it. Clicking an empty slot saves there.</dd>
+</dl>
+<p>The numbers over the waveform show where each snippet is. Send to NYX sends whatever Start and End are set, so recall a snippet, play it, then send it.</p>
 <h3 id="load-files">Loading audio files</h3>
 <p>Click <span class="ui">Load file</span> above the takes, or drag audio files from your computer onto LUCY and drop them anywhere on the page. On a phone or tablet, tap the empty area to choose a file. Up to 8 files at a time; each becomes a take marked <span class="ui">File</span>, kept in this browser.</p>
 <dl class="controls">
