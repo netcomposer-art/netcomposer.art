@@ -30,7 +30,7 @@
 <dl class="controls">
 <dt>Master</dt><dd>LUCY's output level: the loop and the monitored mic together. 0% is silent.</dd>
 <dt>Save</dt><dd>Downloads the selected take's region (between its markers) as a WAV.</dd>
-<dt>Load</dt><dd>Brings in an audio file as a new take, fitted to 1, 2, 4 or 8 bars at the current tempo. Longer than 8 bars is trimmed.</dd>
+<dt>Load</dt><dd>Brings in audio files as new takes, fitted to the bar grid. You can also drop files on the page. See <a href="#load-files">Loading audio files</a>.</dd>
 <dt>Panic</dt><dd>Stops it all: cancels a take, stops the loop, turns Monitor off and clears effect tails. Play brings the loop back.</dd>
 </dl>
 
@@ -76,6 +76,13 @@
 <dt>⋯</dt><dd>Download as WAV, or Delete (Undo in the message brings it back).</dd>
 </dl>
 <p>Click a waveform to open the take large: drag Start and End (with <kbd>⌘</kbd> or <kbd>Ctrl</kbd> to place them freely, <kbd>Shift</kbd> with the arrows to move a bar), set Snap, Normalize and Timing, Reset, and Play the loop.</p>
+<h3 id="load-files">Loading audio files<a class="anchor" href="#load-files" aria-label="Link to this section">#</a></h3>
+<p>Click <span class="ui">Load file</span> above the takes, or drag audio files from your computer onto LUCY and drop them anywhere on the page. On a phone or tablet, tap the empty area to choose a file. Up to 8 files at a time; each becomes a take marked <span class="ui">File</span>, kept in this browser.</p>
+<dl class="controls">
+<dt>Formats</dt><dd>WAV, AIFF, FLAC, MP3, M4A, AAC, OGG and WebM, as far as your browser can decode them. A file it can't read is named in the message and skipped.</dd>
+<dt>Tempo</dt><dd>If the file's name carries a tempo (like <span class="ui">beat 92bpm.wav</span>, or a number between 40 and 240), LUCY uses it; otherwise the Studio's tempo, or 120 BPM on its own.</dd>
+<dt>Fitting</dt><dd>The take keeps 1, 2, 4 or 8 bars; longer files are cut at 8. Start and End are set to the nearest whole bar, so it loops in time; move them like any take's.</dd>
+</dl>
 <h3 id="send">Send to the Sampler<a class="anchor" href="#send" aria-label="Link to this section">#</a></h3>
 <p><span class="ui">Send</span> copies the take's region, as it plays, onto a NYX pad: the next empty pad, or one you choose, with an optional name. A region of a bar or more is fitted to whole bars. If the pad has a sample, NYX asks first, and Undo in NYX puts it back. With no NYX in the Studio, Send adds one and puts the take on its pad 1. The take stays in LUCY.</p>
 

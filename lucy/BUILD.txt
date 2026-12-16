@@ -1,6 +1,6 @@
 app: LUCY Recorder
 repo: netcomposer-art/triki
 path: apps/lucy
-commit: 65ec997b61cccb9f0a52bfcb219d66e5a3eb1bd0
-built: 2026-12-15T18:25:56.017Z
+commit: b55e80a559299ecc6f4ccc17be432b9ee9d32e95
+built: 2026-12-16T01:35:50.909Z
 base: /lucy/
