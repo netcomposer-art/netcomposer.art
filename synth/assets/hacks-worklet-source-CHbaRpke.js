@@ -1,6 +1,10 @@
 const n=`var FS=29761,PI=3.141592653589793,HALFPI=1.5707963267948966,TWOPI=6.283185307179586,Q=0.7071067811865476,CEILING=0.8912509381337456,MASTER=0.8,BW=0.9995;
 var NC_NONE=[];
 var NC_IO=new Float64Array(2);
+var NC_CLK=new Float64Array(8);
+NC_CLK[2]=2/sampleRate;
+NC_CLK[5]=120;
+var NC_LFO=new Float64Array(33);
 function ncFlush(x) {
     return (x > -1e-15 && x < 1e-15) ? 0 : x;
   }
@@ -1191,6 +1195,7 @@ function ncRender(chain, inL, inR, outL, outR) {
       if (st) st.immediate = chain.immediate;
     }
     for (i = 0; i < n; i++) {
+      NC_CLK[4] = NC_CLK[3] + i;
       var xL = inL ? inL[i] : 0;
       var xR = inR ? inR[i] : xL;
       if (xL !== xL || xL === Infinity || xL === -Infinity) xL = 0;
@@ -1669,6 +1674,139 @@ function asDriveBiasStep(st, io, out) {
     out[0] = trim * ((1 - m) * xL + m * a);
     out[1] = trim * ((1 - m) * xR + m * b);
   }
+function asPanCreate(sr) {
+    var st = { type: 'panner', sr: sr, A: new Float64Array(33), C: null, G: null,
+      bypass: 1, bypassT: 1, kFast: ncCoef(0.02, sr), kSlow: ncCoef(0.08, sr), immediate: false };
+    // The worklet's shared clock and Global LFOs (rt-patches.js prelude); a build without them gets its own, still.
+    st.C = typeof NC_CLK !== 'undefined' ? NC_CLK : new Float64Array(8);
+    st.G = typeof NC_LFO !== 'undefined' ? NC_LFO : new Float64Array(33);
+    if (typeof NC_CLK === 'undefined') { st.C[2] = 2 / sr; st.C[5] = 120; }
+    var A = st.A;
+    A[2] = 0.1; A[4] = 0.6; A[7] = 0.02; A[29] = sr;
+    A[16] = 1; A[19] = 1; A[20] = 1; A[23] = 1; A[25] = 1;
+    A[13] = 1 - Math.exp(-48 / (A[7] * sr));
+    A[15] = 1 - Math.exp(-48 / (0.02 * sr));
+    return st;
+  }
+function asPanApply(st, p, snap) {
+    var A = st.A, sr = A[29], x;
+    x = p.source == null ? A[0] : Math.round(+p.source);
+    A[0] = x >= 0 && x <= 4 ? x : x === x ? -1 : A[0];
+    x = p.shape == null ? A[1] : Math.round(+p.shape);
+    A[1] = x >= 0 && x <= 3 ? x : A[1];
+    A[2] = asClamp(p.rate_hz, A[2], 0.01, 10);
+    A[3] = asClamp(p.sync_beats, A[3], 0, 128);
+    A[4] = asClamp(p.depth, A[4], 0, 1);
+    A[5] = asClamp(p.centre, A[5], -1, 1);
+    A[6] = asClamp(p.phase, A[6], 0, 1);
+    A[7] = asClamp(p.smooth_s, A[7], 0.001, 0.5);
+    A[13] = 1 - Math.exp(-48 / (A[7] * sr));
+    x = p.stereo == null ? A[8] : +p.stereo;
+    A[8] = x >= 0.5 ? 1 : 0;
+    if (snap) A[24] = 0;
+  }
+function asPanRnd(A, lfo) {
+    var h = (Math.imul(lfo + 1, 0x9e3779b1) ^ Math.imul(Math.floor(A[31]) | 0, 0x85ebca6b)) >>> 0;
+    h = Math.imul(h ^ (h >>> 16), 0x7feb352d) >>> 0;
+    h = Math.imul(h ^ (h >>> 15), 0x846ca68b) >>> 0;
+    h = (h ^ (h >>> 16)) >>> 0;
+    A[32] = (h / 0xffffffff) * 2 - 1;
+  }
+function asPanWave(A, C, G) {
+    var src = A[0], frame = A[27], beat = C[0] + (frame - C[1]) * C[2], c, p, a, b, t;
+    if (src >= 1) {
+      if (G[0] !== 1) { A[28] = 0; return; } // no Global LFOs here (no Studio): held at Centre
+      var o = 1 + 8 * (src - 1), lfo = src - 1, seconds = frame / A[29], grid = G[o + 4], wave = G[o];
+      if (grid > 0) {
+        var start = Math.floor(beat / grid + 1e-9) * grid;
+        seconds -= ((beat - start) * 60) / Math.max(1, A[30]);
+        beat = start;
+      }
+      c = G[o + 1] >= 0.5 ? beat / G[o + 3] : seconds * G[o + 2];
+      p = c - Math.floor(c);
+      if (wave === 0) a = Math.sin(2 * Math.PI * p);
+      else if (wave === 1) a = p < 0.25 ? 4 * p : p < 0.75 ? 2 - 4 * p : 4 * p - 4;
+      else if (wave === 2) a = 2 * p - 1;
+      else if (wave === 3) a = 1 - 2 * p;
+      else if (wave === 4) a = p < 0.5 ? 1 : -1;
+      else if (wave === 5) { A[31] = c; asPanRnd(A, lfo); a = A[32]; }
+      else {
+        A[31] = c; asPanRnd(A, lfo); a = A[32];
+        A[31] = Math.floor(c) + 1; asPanRnd(A, lfo); b = A[32];
+        t = p * p * (3 - 2 * p);
+        a = a + (b - a) * t;
+      }
+      a = G[o + 6] + G[o + 5] * a;
+      A[28] = a < -1 ? -1 : a > 1 ? 1 : a;
+      return;
+    }
+    if (src < 0) { A[28] = 0; return; } // a source this build doesn't know: held at Centre
+    c = A[3] > 0 ? beat / A[3] + A[6] : A[9] + A[6];
+    p = c - Math.floor(c);
+    if (A[1] === 0) a = Math.sin(2 * Math.PI * p);
+    else if (A[1] === 1) a = p < 0.25 ? 4 * p : p < 0.75 ? 2 - 4 * p : 4 * p - 4;
+    else if (A[1] === 2) { a = 3 * Math.sin(2 * Math.PI * p); a = a < -1 ? -1 : a > 1 ? 1 : a; }
+    else {
+      A[31] = c; asPanRnd(A, 4); a = A[32];
+      A[31] = Math.floor(c) + 1; asPanRnd(A, 4); b = A[32];
+      t = p * p * (3 - 2 * p);
+      a = a + (b - a) * t;
+    }
+    A[28] = a;
+  }
+function asPanPoint(A, C, G) {
+    asPanWave(A, C, G);
+    var t = A[5] + A[4] * A[28];
+    t = t < -1 ? -1 : t > 1 ? 1 : t;
+    A[26] = t;
+    var m = A[8];
+    if (A[24] === 0) { A[11] = t; A[12] = t; A[14] = m; }
+    else {
+      var k = A[13];
+      A[11] += (t - A[11]) * k;
+      A[12] += (A[11] - A[12]) * k;
+      if (Math.abs(t - A[11]) < 1e-9) A[11] = t;
+      if (A[11] === t && Math.abs(t - A[12]) < 1e-9) A[12] = t;
+      A[14] += (m - A[14]) * A[15];
+      if (Math.abs(m - A[14]) < 1e-6) A[14] = m;
+    }
+    // the own LFO moves on 16 samples
+    var ph = A[9] + 16 * A[2] / A[29];
+    A[9] = ph >= 1 ? ph - Math.floor(ph) : ph;
+    A[20] = A[16]; A[21] = A[17]; A[22] = A[18]; A[23] = A[19];
+    var q = A[12], gL = 1, gR = 1, w = 1;
+    if (q !== 0) {
+      var th = (q + 1) * 0.7853981633974483;
+      gL = 1.4142135623730951 * Math.cos(th);
+      gR = 1.4142135623730951 * Math.sin(th);
+      w = Math.cos(q * 1.5707963267948966);
+    }
+    var b = A[14];
+    if (b === 0) { A[16] = (gL + w) * 0.5; A[17] = (gL - w) * 0.5; A[18] = (gR - w) * 0.5; A[19] = (gR + w) * 0.5; }
+    else if (b === 1) { A[16] = gL; A[17] = 0; A[18] = 0; A[19] = gR; }
+    else {
+      A[16] = (gL + w) * 0.5 + (gL - (gL + w) * 0.5) * b;
+      A[17] = (gL - w) * 0.5 - (gL - w) * 0.5 * b;
+      A[18] = (gR - w) * 0.5 - (gR - w) * 0.5 * b;
+      A[19] = (gR + w) * 0.5 + (gR - (gR + w) * 0.5) * b;
+    }
+    A[25] = A[16] === 1 && A[17] === 0 && A[18] === 0 && A[19] === 1 && A[20] === 1 && A[21] === 0 && A[22] === 0 && A[23] === 1 ? 1 : 0;
+    A[24] = 1;
+    A[10] = 0;
+  }
+function asPannerStep(st, io, out) {
+    var xL = io[0], xR = io[1];
+    var A = st.A;
+    if (A[10] >= 16 || A[24] === 0) { A[27] = st.C[4]; A[30] = st.C[5]; asPanPoint(A, st.C, st.G); }
+    var j = A[10] + 1;
+    A[10] = j;
+    if (A[25] === 1) { out[0] = xL; out[1] = xR; return; }
+    var f = j * 0.0625;
+    var a = A[20] + (A[16] - A[20]) * f, b = A[21] + (A[17] - A[21]) * f;
+    var c = A[22] + (A[18] - A[22]) * f, d = A[23] + (A[19] - A[23]) * f;
+    out[0] = a * xL + b * xR;
+    out[1] = c * xL + d * xR;
+  }
 function ncWidgetCreate(type, sr) {
     var st;
     if (type === 'flanger') st = asFlangerCreate(sr);
@@ -1678,6 +1816,7 @@ function ncWidgetCreate(type, sr) {
     else if (type === 'ensemble') st = asEnsembleCreate(sr);
     else if (type === 'hall') st = asHallCreate(sr);
     else if (type === 'choir') st = asChoirCreate(sr);
+    else if (type === 'panner') st = asPanCreate(sr);
     else st = ncVendorWidgetCreate(type, sr);
     // Level taps (the Hacks cards' meters): mt 1 while the page meters this hack; pi / po its input and output
     // sample peaks since the processor last read them. Set here, so every state has them from the start.
@@ -1695,6 +1834,7 @@ function ncWidgetApply(st, p, snap, bypass, auto) {
     else if (st.type === 'ensemble') asEnsembleApply(st, p, snap);
     else if (st.type === 'hall') asHallApply(st, p, snap);
     else if (st.type === 'choir') asChoirApply(st, p, snap);
+    else if (st.type === 'panner') asPanApply(st, p, snap);
     ncVendorWidgetApply(st, p, snap, bypass, auto);
     if (st.type === 'delay') asDelayLRApply(st, p, snap);
     else if (st.type === 'drive') asDriveBiasApply(st, p, snap);
@@ -1744,6 +1884,24 @@ function ncWidgetStep(st, io, out) {
           out[1] = dgb * xR + wgb * out[1];
         }
       }
+    } else if (st.type === 'panner') {
+      // The Panner: the same bypass as the others; fully off (and staying off) it sleeps: the input as it is.
+      var kq = st.immediate ? 1 : st.kFast;
+      st.bypass += (st.bypassT - st.bypass) * kq;
+      var bq = st.bypass;
+      if (st.bypassT === 0 && bq <= 0.001) { out[0] = xL; out[1] = xR; }
+      else {
+        (NC_IO[0] = xL, NC_IO[1] = xR, asPannerStep(st, NC_IO, out));
+        if (bq < 0.999) {
+          if (bq <= 0.001) { out[0] = xL; out[1] = xR; }
+          else {
+            var dgq = Math.cos(bq * HALFPI);
+            var wgq = Math.sin(bq * HALFPI);
+            out[0] = dgq * xL + wgq * out[0];
+            out[1] = dgq * xR + wgq * out[1];
+          }
+        }
+      }
     } else if (!asIsMod(st.type)) (NC_IO[0] = xL, NC_IO[1] = xR, ncVendorWidgetStep(st, NC_IO, out));
     else {
       var k = st.immediate ? 1 : st.kFast;
@@ -1776,6 +1934,8 @@ function ncWidgetStep(st, io, out) {
       if (a > st.po) st.po = a;
       // A compressor's gain reduction (dB) for its gauge (Peter, 2026-11-27), while it is switched on.
       if (st.type === 'compressor' && st.bypass > 0.5 && st.gr > (st.pg || 0)) st.pg = st.gr;
+      // A Panner's position for its dot, as position + 2 (1..3), so its report never reads as silence.
+      else if (st.type === 'panner') st.pg = st.A[12] + 2;
     }
   }
 // One AudioWorklet for the whole hack stack. DSP functions are prepended by engine.js.
@@ -1812,6 +1972,7 @@ class NCHackProcessor extends AudioWorkletProcessor {
     this.mBuf = new Float32Array(30);
     this.mMsg = { lv: this.mBuf, ids: NC_NONE, n: 0 };
     this.mQuiet = false;
+    this.frame = typeof currentFrame === 'number' ? currentFrame : 0;
     var self = this;
     this.port.onmessage = function (e) { self.onMsg(e.data || {}); };
     this.port.postMessage({ ready: 1, sr: sampleRate, clock: this.clock });
@@ -1846,6 +2007,8 @@ class NCHackProcessor extends AudioWorkletProcessor {
     else if (msg.op === 'clear') ncChainClear(chain);
     else if (msg.op === 'cpu') { this.cpuOn = !!msg.on; this.cpuSum = 0; this.cpuMax = 0; this.cpuN = 0; this.warm = 8; }
     else if (msg.op === 'meter') { this.mOn = msg.on === true; this.mN = 0; this.mQuiet = false; for (var mk in this.chain.box) this.chain.box[mk].mt = this.mOn ? 1 : 0; }
+    else if (msg.op === 'beat') { var bf = +msg.bpm, bb = +msg.beat, bt = +msg.time; if (bf >= 20 && bf <= 400 && bb === bb && bt === bt) { NC_CLK[0] = bb; NC_CLK[1] = Math.round(bt * sampleRate); NC_CLK[5] = bf; NC_CLK[2] = bf / (60 * sampleRate); } }
+    else if (msg.op === 'lfos') { var ld = msg.d, li, lv; NC_LFO.fill(0); if (ld && ld.length >= 33) for (li = 0; li < 33; li++) { lv = +ld[li]; NC_LFO[li] = lv === lv ? lv : 0; } }
     else if (msg.op === 'scope') { this.grOn = !!msg.on; this.grMin = 1; this.grN = 0; }
     if (msg.ack) this.port.postMessage({ ack: msg.ack });
   }
@@ -1883,6 +2046,8 @@ class NCHackProcessor extends AudioWorkletProcessor {
         this.tracks[ti].step = stepU;
       }
     }
+    NC_CLK[3] = typeof currentFrame === 'number' ? currentFrame : this.frame;
+    this.frame = NC_CLK[3] + outL.length;
     ncMixRender(this.tracks, this.chain, inputs, outL, outR);
     if (this.mOn && (this.mN += outL.length) >= this.mEvery) this.meterReport();
     if (this.grOn) {

@@ -6,7 +6,7 @@ export default {
   nav: "Effects",
   title: "Effects (Hacks)",
   description:
-    "Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor and Width, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.",
+    "Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width and Panner, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.",
   lede: "TRIKI calls its effects Hacks. Every instrument and the Mix use the same effects, so a Delay sounds the same wherever you add it.",
   body: `
 <h2 id="where">Where effects live</h2>
@@ -18,7 +18,7 @@ export default {
 <tr><td><a href="/help/olive/#hacks">OLIVE</a> Hacks</td><td>Drive, Delay.</td></tr>
 <tr><td><a href="/help/nyx/#hacks">NYX</a> Hacks</td><td>Crunch, Filter, Drive, Compressor, in that order.</td></tr>
 <tr><td><a href="/help/lucy/#hacks">LUCY</a> Hacks</td><td>EQ, Compressor.</td></tr>
-<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width.</td></tr>
+<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width, Panner.</td></tr>
 <tr><td><a href="#sends">Mix sends</a></td><td>A · Reverb and B · Delay, shared by every channel.</td></tr>
 </tbody>
 </table>
@@ -166,6 +166,20 @@ ${fx([
 ${fx([
   ["Width", "100% is unchanged; less narrows toward mono; more widens.", "0 to 200%"],
   ["Balance", "Moves the whole sound left or right.", "L 100 to R 100"],
+])}
+
+<h2 id="panner">Panner</h2>
+<p>Moves the sound between left and right on its own: slowly and deeply, for a sound that drifts across the room, or quickly, for a ping-pong. A dot on the line shows where it is now. In ASTRID's Hacks and in the Studio's Mix inserts.</p>
+${fx([
+  ["From", "What moves it: its own LFO, or one of the Studio's Global LFOs (in step with every instrument).", "Own LFO, Global LFO 1 to 4"],
+  ["Shape", "How it moves from side to side. Hover a picture for its name.", "Sine, Triangle, Square smoothed, Random smooth"],
+  ["Rate", "How fast it moves (its own LFO).", "0.01 to 10 Hz · default 0.10 Hz"],
+  ["Sync", "Locks one trip to a note length or up to 32 bars, on the beat. Off: Rate sets it.", "Off, 1/16 to 32 bars"],
+  ["Depth", "How far it swings each way from Centre. 0% holds it still.", "0 to 100% · default 60%"],
+  ["Centre", "Where it swings around.", "L 100 to R 100"],
+  ["Phase (More)", "Where in its trip it starts. Two Panners 180° apart move opposite ways.", "0 to 360°"],
+  ["Smooth (More)", "How gently it glides to each new place.", "1 to 500 ms · default 20 ms"],
+  ["Stereo in (More)", "For stereo sounds: Move carries the whole image across; Balance fades the far side.", "Move, Balance"],
 ])}
 
 <h2 id="astrid-only">ASTRID only: Juno chorus and Choir</h2>

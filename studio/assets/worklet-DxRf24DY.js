@@ -99,10 +99,10 @@ var L_PRE = 0, L_IN = 1, L_AP1 = 5, L_D1 = 7, L_AP2 = 9, L_D2 = 11, N_LINES = 13
 var PLATE_IG = [0.75, 0.75, 0.625, 0.625];
 
 /** Unit type codes (the engine's numbers for the catalog's types). */
-var UNIT = { drive: 0, delay: 1, plate: 2, eq: 3, compressor: 4, width: 5, flanger: 6, chorus: 7, phaser: 8, lowpass: 9, highpass: 10, bandpass: 11, hall: 12, ensemble: 13, gate: 14, crunch: 15 };
-var UNIT_TYPES = ['drive', 'delay', 'plate', 'eq', 'compressor', 'width', 'flanger', 'chorus', 'phaser', 'lowpass', 'highpass', 'bandpass', 'hall', 'ensemble', 'gate', 'crunch'];
+var UNIT = { drive: 0, delay: 1, plate: 2, eq: 3, compressor: 4, width: 5, flanger: 6, chorus: 7, phaser: 8, lowpass: 9, highpass: 10, bandpass: 11, hall: 12, ensemble: 13, gate: 14, crunch: 15, panner: 16 };
+var UNIT_TYPES = ['drive', 'delay', 'plate', 'eq', 'compressor', 'width', 'flanger', 'chorus', 'phaser', 'lowpass', 'highpass', 'bandpass', 'hall', 'ensemble', 'gate', 'crunch', 'panner'];
 /** Params per unit (k = 0 is the on flag). */
-var UNIT_NPARAMS = [9, 13, 6, 14, 6, 3, 5, 5, 6, 2, 3, 4, 9, 7, 16, 4];
+var UNIT_NPARAMS = [9, 13, 6, 14, 6, 3, 5, 5, 6, 2, 3, 4, 9, 7, 16, 4, 10];
 
 /** ctl() ops. Results are small integers (1 = true), never doubles. */
 var OP_NONE = 0, OP_CLEAR = 1, OP_FADE_BEGIN = 2, OP_FADE_WORK = 3, OP_FADE_DONE = 4, OP_FADE_IDLE = 5,
@@ -127,6 +127,9 @@ function createFxEnv(sampleRate, opts) {
     // transport is stopped (free-running), and lines up when the host sends a beat (Play).
     B: new Float64Array(8),
     FC: new Float64Array(3), // clear({fadeMs}): 0 phase (0 off, 1 fading out, 2 clearing, 3 fading in), 1 wet gain, 2 step
+    // The Studio's Global LFOs (the Panner's From): 0 given (1) or not, then 8 values per LFO from 1 + 8 n: wave
+    // (nc-notes LFO_WAVES order), sync (1) or Hz, Hz, sync beats, grid beats (0 off), amount, offset (encodeGlobalLfos).
+    L: new Float64Array(33),
     mod: null
   };
   E.T[0] = 120;
@@ -365,6 +368,29 @@ function noRetarget(snap) { return snap; }
 // when it was made (typed-array copies: no double is materialised) and clears its buffers, inside ctl(), which
 // the per-block work keeps optimised.
 
+/**
+ * A delay unit's target in samples from beats and tempo (hacks.ts: +delayS(beats, tempo).toFixed(4)), into DL[2] (and
+ * DL[1] when snapping), then its offset. snap -1: compute only (into DL[30]), which the engines call every block to
+ * keep this hot. The slot engine's (E.slots): module level, not one closure per unit, since with a delay in several boxes
+ * each unit's own closure was optimised on its own (or not at all), and an unoptimised one boxes every double it
+ * touches (2026-12-16: the add / reorder gate once the catalog had 17 types). The arithmetic is retargetOwn's.
+ */
+function delayRetarget(E, DL, dn, snap, offset) {
+  var sr = E.sr, maxDelay = E.maxDelay;
+  // Free time skips ASTRID's 0.1 ms rounding: Bass's d = division * 60 / bpm * sr, in that order.
+  var bpm = E.T[0], free = DL[12] > 0, s = (free ? DL[12] : DL[9]) * 60 / (bpm > 0 ? bpm : 120);
+  if (s > maxDelay) s = maxDelay;
+  if (!free) s = Math.round(s * 1e4) / 1e4;
+  if (!(s > 0)) s = 0;
+  if (s > maxDelay) s = maxDelay;
+  var smp = s * sr;
+  if (smp < 1) smp = 1;
+  if (smp > dn - 4) smp = dn - 4;
+  if (snap === -1) { DL[30] = smp; return; }
+  DL[2] = smp;
+  if (snap) DL[1] = smp;
+  offset(snap);
+}
 // ---------------------------------------------------------------------------------------------------------------
 // Delay (ncDelay*: one stereo tap, linear interpolation, equal-power wet/dry) plus Bass's tone, low cut, Send mode,
 // send and Free time. k: 0 on, 1 beats (tempo-synced), 2 feedback 0-0.9, 3 mix 0-1, 4 tone (t = dial / 99, > 1 = off),
@@ -397,9 +423,11 @@ function unitDelay(E) {
   }
   function filtersOn() { return DL[18] <= 1 || DL[21] > 0 || DL[22] !== 0 || DL[26] !== 0 || DL[27] !== 0; }
   function clear() { ctl(1, 0); }
-  /** Delay target in samples from beats and tempo (hacks.ts: +delayS(beats, tempo).toFixed(4)). snap -1: compute
-   * only (into DL[30]), which the engines call every block to keep this hot. */
-  function retarget(snap) {
+  // In the slot engine (E.slots) retarget is the shared delayRetarget above: one function for every delay unit, so it
+  // is optimised once, and this passes only objects and small integers, which never box. The fixed chain has one delay
+  // and keeps its own copy (the same arithmetic, in the same order: astrid-parity and astrid-catalog-parity hold both).
+  var retarget = E.slots ? function (snap) { delayRetarget(E, DL, dn, snap, offsetTarget); } : retargetOwn;
+  function retargetOwn(snap) {
     // Free time skips ASTRID's 0.1 ms rounding: Bass's d = division * 60 / bpm * sr, in that order.
     var bpm = E.T[0], free = DL[12] > 0, s = (free ? DL[12] : DL[9]) * 60 / (bpm > 0 ? bpm : 120);
     if (s > maxDelay) s = maxDelay;
@@ -2082,6 +2110,167 @@ function unitCrunch(E) {
   return unitBase(15, step, set, clear, [A], settleAll);
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Panner (Peter, 2026-12-16; the mockups approved): a bit-identical port of ASTRID's (lib/synth-audio/src/hacks-astrid/
+// mod.js asPan*: the same state layout P, the same arithmetic in the same order), held to ASTRID's samples by
+// test/panner-parity.test.mjs. It moves the sound between left and right, from its own LFO or a Global LFO (E.L).
+// p = Centre + Depth x wave, held to -1..1, equal-power (theta = (p + 1) pi / 4). Move (mid/side, the default):
+// L = sqrt2 cos(theta) M + w S, R = sqrt2 sin(theta) M - w S, w = cos(p pi / 2): the whole image travels. Balance:
+// L = sqrt2 cos(theta) L, R = sqrt2 sin(theta) R. Every 16 samples the wave goes through two one-poles (Smooth / 3
+// each) and the gains glide to the new point over the next 16: no clicks. At p = 0 the input passes untouched, bit for
+// bit. Zero latency; always sleeps when fully bypassed. k: 0 on, 1 source (0 own LFO, 1-4 Global LFO 1-4, -1 a later
+// source this build can't play: held at Centre), 2 shape (0 sine, 1 triangle, 2 square smoothed, 3 random smooth),
+// 3 rate Hz, 4 sync beats (0 off), 5 depth 0-1, 6 centre -1..1, 7 phase (cycles), 8 smooth s, 9 stereo (0 move, 1 balance).
+// P (ASTRID's A): 0 source, 1 shape, 2 rate, 3 sync, 4 depth, 5 centre, 6 phase, 7 smooth, 8 stereo, 9 own LFO phase,
+// 10 samples since the last point, 11-12 the poles (12: the position), 13 their coefficient, 14 the move/balance blend,
+// 15 its coefficient, 16-19 the gains (L = a L + b R, R = c L + d R), 20-23 the gains before, 24 started, 25 passing
+// through, 26 the target, 27 the frame (in), 28 the wave (out), 29 sample rate, 30 bpm, 31 a cycle (in), 32 random (out).
+// The position goes out as the meter's third value, + 2 (1..3), so a Panner's report never reads as silence.
+/** nc-notes lfoRandom for LFO `lfo` and cycle P[31], into P[32] (ASTRID's asPanRnd). */
+function panRnd(A, lfo) {
+  var h = (Math.imul(lfo + 1, 0x9e3779b1) ^ Math.imul(Math.floor(A[31]) | 0, 0x85ebca6b)) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x7feb352d) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x846ca68b) >>> 0;
+  h = (h ^ (h >>> 16)) >>> 0;
+  A[32] = (h / 0xffffffff) * 2 - 1;
+}
+/** The wave (-1..1) at frame A[27], into A[28]: the own LFO, or a Global LFO as nc-notes lfoValue (ASTRID's asPanWave). */
+function panWave(A, C, G) {
+  var src = A[0], frame = A[27], beat = C[0] + (frame - C[1]) * C[2], c, p, a, b, t;
+  if (src >= 1) {
+    if (G[0] !== 1) { A[28] = 0; return; } // no Global LFOs here (no Studio): held at Centre
+    var o = 1 + 8 * (src - 1), lfo = src - 1, seconds = frame / A[29], grid = G[o + 4], wave = G[o];
+    if (grid > 0) {
+      var start = Math.floor(beat / grid + 1e-9) * grid;
+      seconds -= ((beat - start) * 60) / Math.max(1, A[30]);
+      beat = start;
+    }
+    c = G[o + 1] >= 0.5 ? beat / G[o + 3] : seconds * G[o + 2];
+    p = c - Math.floor(c);
+    if (wave === 0) a = Math.sin(2 * Math.PI * p);
+    else if (wave === 1) a = p < 0.25 ? 4 * p : p < 0.75 ? 2 - 4 * p : 4 * p - 4;
+    else if (wave === 2) a = 2 * p - 1;
+    else if (wave === 3) a = 1 - 2 * p;
+    else if (wave === 4) a = p < 0.5 ? 1 : -1;
+    else if (wave === 5) { A[31] = c; panRnd(A, lfo); a = A[32]; }
+    else {
+      A[31] = c; panRnd(A, lfo); a = A[32];
+      A[31] = Math.floor(c) + 1; panRnd(A, lfo); b = A[32];
+      t = p * p * (3 - 2 * p);
+      a = a + (b - a) * t;
+    }
+    a = G[o + 6] + G[o + 5] * a;
+    A[28] = a < -1 ? -1 : a > 1 ? 1 : a;
+    return;
+  }
+  if (src < 0) { A[28] = 0; return; } // a source this build doesn't know: held at Centre
+  c = A[3] > 0 ? beat / A[3] + A[6] : A[9] + A[6];
+  p = c - Math.floor(c);
+  if (A[1] === 0) a = Math.sin(2 * Math.PI * p);
+  else if (A[1] === 1) a = p < 0.25 ? 4 * p : p < 0.75 ? 2 - 4 * p : 4 * p - 4;
+  else if (A[1] === 2) { a = 3 * Math.sin(2 * Math.PI * p); a = a < -1 ? -1 : a > 1 ? 1 : a; }
+  else {
+    A[31] = c; panRnd(A, 4); a = A[32];
+    A[31] = Math.floor(c) + 1; panRnd(A, 4); b = A[32];
+    t = p * p * (3 - 2 * p);
+    a = a + (b - a) * t;
+  }
+  A[28] = a;
+}
+/** A point (every 16 samples): the wave, the two poles, the move/balance blend, the gains to glide to (asPanPoint). */
+function panPoint(A, C, G) {
+  panWave(A, C, G);
+  var t = A[5] + A[4] * A[28];
+  t = t < -1 ? -1 : t > 1 ? 1 : t;
+  A[26] = t;
+  var m = A[8];
+  if (A[24] === 0) { A[11] = t; A[12] = t; A[14] = m; }
+  else {
+    var k = A[13];
+    A[11] += (t - A[11]) * k;
+    A[12] += (A[11] - A[12]) * k;
+    if (Math.abs(t - A[11]) < 1e-9) A[11] = t;
+    if (A[11] === t && Math.abs(t - A[12]) < 1e-9) A[12] = t;
+    A[14] += (m - A[14]) * A[15];
+    if (Math.abs(m - A[14]) < 1e-6) A[14] = m;
+  }
+  // the own LFO moves on 16 samples
+  var ph = A[9] + 16 * A[2] / A[29];
+  A[9] = ph >= 1 ? ph - Math.floor(ph) : ph;
+  A[20] = A[16]; A[21] = A[17]; A[22] = A[18]; A[23] = A[19];
+  var q = A[12], gL = 1, gR = 1, w = 1;
+  if (q !== 0) {
+    var th = (q + 1) * 0.7853981633974483;
+    gL = 1.4142135623730951 * Math.cos(th);
+    gR = 1.4142135623730951 * Math.sin(th);
+    w = Math.cos(q * 1.5707963267948966);
+  }
+  var b = A[14];
+  if (b === 0) { A[16] = (gL + w) * 0.5; A[17] = (gL - w) * 0.5; A[18] = (gR - w) * 0.5; A[19] = (gR + w) * 0.5; }
+  else if (b === 1) { A[16] = gL; A[17] = 0; A[18] = 0; A[19] = gR; }
+  else {
+    A[16] = (gL + w) * 0.5 + (gL - (gL + w) * 0.5) * b;
+    A[17] = (gL - w) * 0.5 - (gL - w) * 0.5 * b;
+    A[18] = (gR - w) * 0.5 - (gR - w) * 0.5 * b;
+    A[19] = (gR + w) * 0.5 + (gR - (gR + w) * 0.5) * b;
+  }
+  A[25] = A[16] === 1 && A[17] === 0 && A[18] === 0 && A[19] === 1 && A[20] === 1 && A[21] === 0 && A[22] === 0 && A[23] === 1 ? 1 : 0;
+  A[24] = 1;
+  A[10] = 0;
+}
+function unitPanner(E) {
+  var sr = E.sr, IO = E.IO, D = new Float64Array(2), B = E.B, T = E.T, G = E.L;
+  var O = new Float64Array(3); // 0 on, 1 onT, 2 slept
+  var P = new Float64Array(33), GR = new Float64Array(1);
+  function init() {
+    O.fill(0); P.fill(0);
+    P[2] = 0.1; P[4] = 0.6; P[7] = 0.02; P[29] = sr;
+    P[16] = 1; P[19] = 1; P[20] = 1; P[23] = 1; P[25] = 1;
+    P[13] = 1 - Math.exp(-48 / (P[7] * sr));
+    P[15] = 1 - Math.exp(-48 / (0.02 * sr));
+  }
+  init();
+  function set(k, snap) {
+    var x;
+    if (k === 0) { x = E.V[0] ? 1 : 0; E.V[0] = x; O[2] = 0; O[1] = x; if (snap) O[0] = x; return true; }
+    switch (k) {
+      case 1: x = E.V[0]; if (x !== x) return false; x = Math.round(x); P[0] = x >= 0 && x <= 4 ? x : -1; E.V[0] = P[0]; break;
+      case 2: x = E.V[0]; if (x !== x) return false; x = Math.round(x); if (x < 0 || x > 3) return false; P[1] = x; E.V[0] = x; break;
+      case 3: if (!(E.V[1] = 0.01, E.V[2] = 10, take(E))) return false; P[2] = E.V[0]; break;
+      case 4: if (!(E.V[1] = 0, E.V[2] = 128, take(E))) return false; P[3] = E.V[0]; break;
+      case 5: if (!(E.V[1] = 0, E.V[2] = 1, take(E))) return false; P[4] = E.V[0]; break;
+      case 6: if (!(E.V[1] = -1, E.V[2] = 1, take(E))) return false; P[5] = E.V[0]; break;
+      case 7: if (!(E.V[1] = 0, E.V[2] = 1, take(E))) return false; P[6] = E.V[0]; break;
+      case 8: if (!(E.V[1] = 0.001, E.V[2] = 0.5, take(E))) return false; P[7] = E.V[0]; P[13] = 1 - Math.exp(-48 / (P[7] * sr)); break;
+      case 9: x = E.V[0]; if (x !== x) return false; x = x >= 0.5 ? 1 : 0; P[8] = x; E.V[0] = x; break;
+      default: return false;
+    }
+    if (snap) P[24] = 0;
+    return true;
+  }
+  function settleAll() { settle(O, 0); }
+  function step(i) {
+    D[0] = IO[0]; D[1] = IO[1];
+    O[0] += (O[1] - O[0]) * E.kFast;
+    if (O[1] === 0 && O[0] <= 0.001) { O[2] = 1; GR[0] = P[12] + 2; return; } // fully off: asleep, the input as it is
+    if (P[10] >= 16 || P[24] === 0) { P[27] = B[3] + i; P[30] = T[0]; panPoint(P, B, G); }
+    var j = P[10] + 1;
+    P[10] = j;
+    if (P[25] !== 1) {
+      var xL = D[0], xR = D[1], f = j * 0.0625;
+      var a = P[20] + (P[16] - P[20]) * f, b = P[21] + (P[17] - P[21]) * f;
+      var c = P[22] + (P[18] - P[22]) * f, d = P[23] + (P[19] - P[23]) * f;
+      IO[0] = a * xL + b * xR;
+      IO[1] = c * xL + d * xR;
+    }
+    GR[0] = P[12] + 2;
+    finish(IO, D, O);
+  }
+  var u = unitBase(16, step, set, noop, [O, P], settleAll);
+  u.gr = GR;
+  return u;
+}
+
 /** A new unit of type code t (UNIT) on env E. Allocates: call on the control path only. */
 function createUnit(E, t) {
   switch (t) {
@@ -2101,6 +2290,7 @@ function createUnit(E, t) {
     case 13: return unitEnsemble(E);
     case 14: return unitGate(E);
     case 15: return unitCrunch(E);
+    case 16: return unitPanner(E);
   }
   return null;
 }
@@ -2497,8 +2687,8 @@ function createFxDsp(sampleRate, opts) {
 //     it reads the clock once every 4096 loop turns, so a plugin's ordinary loops cost a decrement each.
 // Every buffer is made when the unit is made (on the control path); run() allocates nothing.
 
-/** Plugin unit type codes start here (after the 16 built-in units, UNIT_TYPES). */
-var PLUGIN_BASE = 16;
+/** Plugin unit type codes start here (after the 17 built-in units, UNIT_TYPES). */
+var PLUGIN_BASE = 17;
 /** The most frames a plugin's process() is given at once. */
 var PLUGIN_BLOCK = 128;
 /** Params a plugin may have (the chain's 16 per box, less the on flag). */
@@ -2708,7 +2898,7 @@ var EV_BEAT = -3;     // the beat clock's line-up (Gate): beat v at the event's 
 var EV_FREE = -4;     // the beat clock runs free from the event's frame (the transport stopped)
 var EV_BAR = -5;      // beats per bar (1/8T restarts each bar)
 var MAXK = 16;        // params per box in the event index (b * MAXK + k)
-var NTYPES = 16;
+var NTYPES = 17;
 var MAX_SLOTS = 8;
 var METER_STRIDE = 4; // takeMeter(): uid, input, output, gain reduction per effect
 
@@ -2720,6 +2910,7 @@ var METER_STRIDE = 4; // takeMeter(): uid, input, output, gain reduction per eff
 function createFxChainDsp(sampleRate, opts) {
   var o = opts || {};
   var E = createFxEnv(sampleRate, o);
+  E.slots = true; // units made for this engine may share their code across boxes (units.js delayRetarget)
   var sr = E.sr, IO = E.IO, T = E.T, FC = E.FC;
   var N = o.slots > 0 ? (o.slots < MAX_SLOTS ? Math.floor(o.slots) : MAX_SLOTS) : 3;
   var NB = 2 * N + 2;
@@ -3104,6 +3295,16 @@ function createFxChainDsp(sampleRate, opts) {
     freeRun: function (frame) { return schedule(EV_FREE, 0, frame, 0); },
     /** Beats per bar (default 4): 1/8T restarts the pattern every bar. */
     setBar: function (beats, frame) { return schedule(EV_BAR, beats, frame, 0); },
+    /**
+     * The Studio's Global LFOs for a Panner's From (33 numbers, encodeGlobalLfos; null: none, so a Panner on one holds
+     * at its Centre). Control path: copied in place, from the next block. Every instrument computes them the same way.
+     */
+    setLfos: function (d) {
+      var L = E.L, i, v;
+      L.fill(0);
+      if (d && d.length >= 33) for (i = 0; i < 33; i++) { v = +d[i]; L[i] = v === v ? v : 0; }
+      return true;
+    },
     /** The beat clock (E.B: anchor beat, anchor frame, beats per frame, ..., locked, changes, beats per bar). */
     clock: E.B,
     getTempo: function () { return T[0]; },
@@ -3233,6 +3434,8 @@ class NcFxProcessor extends AudioWorkletProcessor {
       case 'beat': d.setBeat(m.beat, frame); break;
       case 'free': d.freeRun(frame); break;
       case 'bar': d.setBar(m.beats, frame); break;
+      // The Studio's Global LFOs (a Panner's From): 33 numbers, or null.
+      case 'lfos': if (this.slots) d.setLfos(m.d); break;
       case 'clear': d.clear(frame, m.fadeMs); break;
       // Slot chain: add an effect (its params follow as snapped 'ps'), set one param, the order to play.
       case 'add':
