@@ -84,7 +84,7 @@ export default {
 <dt>Sends</dt>
 <dd>Shows or hides the two send effects, A · Reverb and B · Delay. It is outlined while a channel sends to them. They keep sounding either way.</dd>
 <dt>Fader</dt>
-<dd>The master level, 0 dB by default. A safety limiter after it keeps the mix from clipping hard; it is not a brick wall.</dd>
+<dd>The master level, 0 dB by default. A safety limiter after it keeps every peak, including those between samples, at or below −1 dBTP, the ceiling streaming services ask for. Below that it changes nothing.</dd>
 <dt>+ Meters</dt>
 <dd>Adds analog-style VU meters for the finished mix beside the master: left on top, right below. 0 VU is −18 dBFS RMS; the red is louder than that. They can fold to two thin bars, or be hidden again.</dd>
 </dl>
