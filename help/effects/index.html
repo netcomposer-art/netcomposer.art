@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Effects (Hacks) — TRIKI Help</title>
-<meta name="description" content="Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor and Width, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.">
+<meta name="description" content="Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width and Panner, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.">
 <link rel="canonical" href="https://netcomposer.art/help/effects/">
 <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
 <link rel="stylesheet" href="/nc-ui/nc-ui.css">
@@ -23,7 +23,7 @@
 <ol class="crumbs" aria-label="Breadcrumbs"><li><a href="/">TRIKI</a></li><li><a href="/help/">Help</a></li><li aria-current="page">Effects</li></ol>
 <h1>Effects (Hacks)</h1>
 <p class="lede">TRIKI calls its effects Hacks. Every instrument and the Mix use the same effects, so a Delay sounds the same wherever you add it.</p>
-<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#where">Where effects live</a></li><li><a href="#card">Every effect card</a></li><li><a href="#delay">Delay</a></li><li><a href="#reverb">Reverb</a></li><li><a href="#hall">Hall</a></li><li><a href="#ensemble">Ensemble</a></li><li><a href="#gate">Gate</a></li><li><a href="#crunch">Crunch</a></li><li><a href="#flanger">Flanger</a></li><li><a href="#chorus">Chorus</a></li><li><a href="#phaser">Phaser</a></li><li><a href="#eq">EQ</a></li><li><a href="#drive">Drive</a></li><li><a href="#compressor">Compressor</a></li><li><a href="#width">Width</a></li><li><a href="#astrid-only">ASTRID only: Juno chorus and Choir</a></li><li><a href="#filter">Filter (PETRA and NYX)</a></li><li><a href="#mix-inserts">Mix inserts</a></li><li><a href="#sends">Sends</a></li></ol></nav>
+<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#where">Where effects live</a></li><li><a href="#card">Every effect card</a></li><li><a href="#delay">Delay</a></li><li><a href="#reverb">Reverb</a></li><li><a href="#hall">Hall</a></li><li><a href="#ensemble">Ensemble</a></li><li><a href="#gate">Gate</a></li><li><a href="#crunch">Crunch</a></li><li><a href="#flanger">Flanger</a></li><li><a href="#chorus">Chorus</a></li><li><a href="#phaser">Phaser</a></li><li><a href="#eq">EQ</a></li><li><a href="#drive">Drive</a></li><li><a href="#compressor">Compressor</a></li><li><a href="#width">Width</a></li><li><a href="#panner">Panner</a></li><li><a href="#astrid-only">ASTRID only: Juno chorus and Choir</a></li><li><a href="#filter">Filter (PETRA and NYX)</a></li><li><a href="#mix-inserts">Mix inserts</a></li><li><a href="#sends">Sends</a></li></ol></nav>
 <h2 id="where">Where effects live<a class="anchor" href="#where" aria-label="Link to this section">#</a></h2>
 <table>
 <thead><tr><th>Where</th><th>Effects</th></tr></thead>
@@ -33,7 +33,7 @@
 <tr><td><a href="/help/olive/#hacks">OLIVE</a> Hacks</td><td>Drive, Delay.</td></tr>
 <tr><td><a href="/help/nyx/#hacks">NYX</a> Hacks</td><td>Crunch, Filter, Drive, Compressor, in that order.</td></tr>
 <tr><td><a href="/help/lucy/#hacks">LUCY</a> Hacks</td><td>EQ, Compressor.</td></tr>
-<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width.</td></tr>
+<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width, Panner.</td></tr>
 <tr><td><a href="#sends">Mix sends</a></td><td>A · Reverb and B · Delay, shared by every channel.</td></tr>
 </tbody>
 </table>
@@ -99,6 +99,10 @@
 <h2 id="width">Width<a class="anchor" href="#width" aria-label="Link to this section">#</a></h2>
 <p>Makes the stereo image narrower or wider, and moves it. A mono sound has no sides, so width leaves it as it is.</p>
 <dl class="controls"><dt>Width</dt><dd>100% is unchanged; less narrows toward mono; more widens.<span class="range">0 to 200%</span></dd><dt>Balance</dt><dd>Moves the whole sound left or right.<span class="range">L 100 to R 100</span></dd></dl>
+
+<h2 id="panner">Panner<a class="anchor" href="#panner" aria-label="Link to this section">#</a></h2>
+<p>Moves the sound between left and right on its own: slowly and deeply, for a sound that drifts across the room, or quickly, for a ping-pong. A dot on the line shows where it is now. In ASTRID's Hacks and in the Studio's Mix inserts.</p>
+<dl class="controls"><dt>From</dt><dd>What moves it: its own LFO, or one of the Studio's Global LFOs (in step with every instrument).<span class="range">Own LFO, Global LFO 1 to 4</span></dd><dt>Shape</dt><dd>How it moves from side to side. Hover a picture for its name.<span class="range">Sine, Triangle, Square smoothed, Random smooth</span></dd><dt>Rate</dt><dd>How fast it moves (its own LFO).<span class="range">0.01 to 10 Hz · default 0.10 Hz</span></dd><dt>Sync</dt><dd>Locks one trip to a note length or up to 32 bars, on the beat. Off: Rate sets it.<span class="range">Off, 1/16 to 32 bars</span></dd><dt>Depth</dt><dd>How far it swings each way from Centre. 0% holds it still.<span class="range">0 to 100% · default 60%</span></dd><dt>Centre</dt><dd>Where it swings around.<span class="range">L 100 to R 100</span></dd><dt>Phase (More)</dt><dd>Where in its trip it starts. Two Panners 180° apart move opposite ways.<span class="range">0 to 360°</span></dd><dt>Smooth (More)</dt><dd>How gently it glides to each new place.<span class="range">1 to 500 ms · default 20 ms</span></dd><dt>Stereo in (More)</dt><dd>For stereo sounds: Move carries the whole image across; Balance fades the far side.<span class="range">Move, Balance</span></dd></dl>
 
 <h2 id="astrid-only">ASTRID only: Juno chorus and Choir<a class="anchor" href="#astrid-only" aria-label="Link to this section">#</a></h2>
 <dl class="controls"><dt>Juno chorus</dt><dd>The classic Juno-60 chorus: two slowly swept delays, one per side. <strong>Mode</strong>: I and II are slow, lush sweeps; I + II is a fast shimmer. <strong>Hiss</strong>: the faint noise of the original circuit.</dd><dt>Choir</dt><dd>Vowel formants over the sound: saws become a choir. <strong>Vowel</strong>: Ah, Oh or Oo. Less Mix blends the plain sound back in.</dd></dl>
