@@ -68,6 +68,9 @@ export default {
 <dt>Shift and Option</dt><dd><kbd>Shift</kbd>-click saves Start and End over a slot; <kbd>Option</kbd>-click (<kbd>Alt</kbd>) clears it. Clicking an empty slot saves there.</dd>
 </dl>
 <p>The numbers over the waveform show where each snippet is. Send to NYX sends whatever Start and End are set, so recall a snippet, play it, then send it.</p>
+<h3 id="undo">Undo for Start and End</h3>
+<p>Try Start and End as many ways as you like: <span class="ui">Undo</span> puts the last move back, and <span class="ui">Redo</span> puts it forward again. In the take opened large they sit at the foot; hover Undo and a dashed line shows where the marker goes back to. On a take's card, a quiet Undo shows next to ⋯ while there is something to undo. <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) is Undo and <kbd>Shift</kbd> with it is Redo.</p>
+<p>One step is a whole drag, one arrow press (held or not), Home or End, a double-click, Reset, or a snippet recall. Undoing a recall that is waiting for the loop's end cancels it. Each take remembers its last 50 steps until you reload the page or load a Scene.</p>
 <h3 id="load-files">Loading audio files</h3>
 <p>Click <span class="ui">Load file</span> above the takes, or drag audio files from your computer onto LUCY and drop them anywhere on the page. On a phone or tablet, tap the empty area to choose a file. Up to 8 files at a time; each becomes a take marked <span class="ui">File</span>, kept in this browser.</p>
 <dl class="controls">
