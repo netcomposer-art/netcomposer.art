@@ -145,7 +145,7 @@
 <li><strong>ARIA's sources</strong>: Ground Energy, and your phone's Tilt X, Tilt Y, Shake and Heading. They need ARIA in the Studio.</li>
 </ul></dd>
 <dt>Destination</dt>
-<dd>What it moves. VCO: Pitch, Balance, Width, Detune, Sub level, Spread. VCF: Cutoff, Resonance. VCA: Attack, Decay, Sustain, Release, Level.</dd>
+<dd>What it moves. VCO: Pitch, Balance, Width, Detune, Sub level, Spread. VCF: Cutoff, Resonance (and, with Paths at Two, Cutoff 2 and Resonance 2). VCA: Attack, Decay, Sustain, Release, Level.</dd>
 <dt>Amount</dt>
 <dd>How much the source moves the setting, and which way. Negative turns it down instead of up.</dd>
 </dl>
@@ -173,6 +173,9 @@
 <h3 id="filter-envelope">Filter envelope<a class="anchor" href="#filter-envelope" aria-label="Link to this section">#</a></h3>
 <p>Choose <span class="ui">Envelope</span> under Type to see and set how the cutoff moves over each note: <strong>Attack</strong> (how long it takes to rise), <strong>Decay</strong> (to fall to Sustain), <strong>Sustain</strong> (where it rests while the key is held), <strong>Release</strong> (how long it takes to return after you let go), <strong>Amount</strong> (how far it moves the cutoff, in octaves; 0 is off, negative closes it) and <strong>Velocity</strong> (how much playing harder increases the movement).</p>
 
+<h3 id="paths">Paths: One or Two<a class="anchor" href="#paths" aria-label="Link to this section">#</a></h3>
+<p><span class="ui">Paths</span>, at the top of the VCF, sets how the oscillators reach the filter and the amplifier. <span class="ui">One</span> is the classic route: OSC 1, OSC 2 and the Sub share one filter and one amp. <span class="ui">Two</span> gives OSC 2 its own: OSC 1 and the Sub go through path 1, OSC 2 through path 2, each with its own filter type, model, cutoff, resonance, drive, filter envelope and amp envelope. A pluck and a pad in one sound, or a low pass on one oscillator and a band pass on the other.</p>
+<p>In Two, the VCF and VCA show <span class="ui">OSC 1</span> and <span class="ui">OSC 2</span> tabs that switch together; the other path's curve is drawn as a grey line. The first switch to Two copies path 1 into path 2, so the sound barely changes until you move something. Modulation to Cutoff and Resonance moves both paths; <span class="ui">Cutoff 2</span> and <span class="ui">Resonance 2</span> move path 2 alone. Two uses more of the computer: path 2 counts as one more oscillator in the voice limit. Sounds saved before Paths existed play as One.</p>
 <h2 id="vca">VCA: the amplifier<a class="anchor" href="#vca" aria-label="Link to this section">#</a></h2>
 <p>How loud each note is over time, from key down to fade out. The curve above the sliders draws it.</p>
 <dl class="controls">
