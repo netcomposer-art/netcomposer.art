@@ -7,7 +7,7 @@ export default {
   lede: "LUCY records a few bars from your mic, from your computer's sound, or from the Studio's master, and loops them in time with the clock.",
   body: `
 <h2 id="overview">What it is for</h2>
-<p>Vocals, guitar, field recordings, a phrase from another app, or a bounce of the whole Studio. A take is 1, 2, 4 or 8 bars and loops in time. Takes stay in this browser. You can download one as a WAV, or send it to a <a href="/help/nyx/">NYX</a> pad to chop and play.</p>
+<p>Vocals, guitar, field recordings, a phrase from another app, or a bounce of the whole Studio. A recorded take is 1, 2, 4 or 8 bars; a loaded file keeps its whole length, up to 64 bars. Every take loops in time. Takes stay in this browser. You can download one as a WAV, or send it to a <a href="/help/nyx/">NYX</a> pad to chop and play.</p>
 <p>The page has <a href="#transport">Transport</a> (01), <a href="#input">Input</a> (02), <a href="#takes">Takes</a> (03) and <a href="#hacks">Hacks</a> (04). In the header:</p>
 <dl class="controls">
 <dt>Master</dt><dd>LUCY's output level: the loop and the monitored mic together. 0% is silent.</dd>
@@ -76,7 +76,7 @@ export default {
 <dl class="controls">
 <dt>Formats</dt><dd>WAV, AIFF, FLAC, MP3, M4A, AAC, OGG and WebM, as far as your browser can decode them. A file it can't read is named in the message and skipped.</dd>
 <dt>Tempo</dt><dd>If the file's name carries a tempo (like <span class="ui">beat 92bpm.wav</span>, or a number between 40 and 240), LUCY uses it; otherwise the Studio's tempo, or 120 BPM on its own.</dd>
-<dt>Fitting</dt><dd>The take keeps 1, 2, 4 or 8 bars; longer files are cut at 8. Start and End are set to the nearest whole bar, so it loops in time; move them like any take's.</dd>
+<dt>Fitting</dt><dd>The take keeps the whole file, padded to the next whole bar: a 30 s file at 120 BPM is a 15-bar take. Files longer than 64 bars are cut at 64, and the line under Takes says so; a very large file gets a short warning, since it uses that much of this browser's storage and memory. End is set to the nearest whole bar, so it loops in time; move Start and End like any take's.</dd>
 </dl>
 <h3 id="send">Send to the Sampler</h3>
 <p><span class="ui">Send</span> copies the take's region, as it plays, onto a NYX pad: the next empty pad, or one you choose, with an optional name. A region of a bar or more is fitted to whole bars. If the pad has a sample, NYX asks first, and Undo in NYX puts it back. With no NYX in the Studio, Send adds one and puts the take on its pad 1. The take stays in LUCY.</p>
