@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Effects (Hacks) — TRIKI Help</title>
-<meta name="description" content="Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width and Panner, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.">
+<meta name="description" content="Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width, Panner and Filter, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.">
 <link rel="canonical" href="https://netcomposer.art/help/effects/">
 <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
 <link rel="stylesheet" href="/nc-ui/nc-ui.css">
@@ -23,7 +23,7 @@
 <ol class="crumbs" aria-label="Breadcrumbs"><li><a href="/">TRIKI</a></li><li><a href="/help/">Help</a></li><li aria-current="page">Effects</li></ol>
 <h1>Effects (Hacks)</h1>
 <p class="lede">TRIKI calls its effects Hacks. Every instrument and the Mix use the same effects, so a Delay sounds the same wherever you add it.</p>
-<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#where">Where effects live</a></li><li><a href="#card">Every effect card</a></li><li><a href="#delay">Delay</a></li><li><a href="#reverb">Reverb</a></li><li><a href="#hall">Hall</a></li><li><a href="#ensemble">Ensemble</a></li><li><a href="#gate">Gate</a></li><li><a href="#crunch">Crunch</a></li><li><a href="#flanger">Flanger</a></li><li><a href="#chorus">Chorus</a></li><li><a href="#phaser">Phaser</a></li><li><a href="#eq">EQ</a></li><li><a href="#drive">Drive</a></li><li><a href="#compressor">Compressor</a></li><li><a href="#width">Width</a></li><li><a href="#panner">Panner</a></li><li><a href="#astrid-only">ASTRID only: Juno chorus and Choir</a></li><li><a href="#filter">Filter (PETRA and NYX)</a></li><li><a href="#mix-inserts">Mix inserts</a></li><li><a href="#sends">Sends</a></li></ol></nav>
+<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#where">Where effects live</a></li><li><a href="#card">Every effect card</a></li><li><a href="#delay">Delay</a></li><li><a href="#reverb">Reverb</a></li><li><a href="#hall">Hall</a></li><li><a href="#ensemble">Ensemble</a></li><li><a href="#gate">Gate</a></li><li><a href="#crunch">Crunch</a></li><li><a href="#flanger">Flanger</a></li><li><a href="#chorus">Chorus</a></li><li><a href="#phaser">Phaser</a></li><li><a href="#eq">EQ</a></li><li><a href="#drive">Drive</a></li><li><a href="#compressor">Compressor</a></li><li><a href="#width">Width</a></li><li><a href="#filter-fx">Filter</a></li><li><a href="#panner">Panner</a></li><li><a href="#astrid-only">ASTRID only: Juno chorus and Choir</a></li><li><a href="#filter">Filter (PETRA and NYX)</a></li><li><a href="#mix-inserts">Mix inserts</a></li><li><a href="#sends">Sends</a></li></ol></nav>
 <h2 id="where">Where effects live<a class="anchor" href="#where" aria-label="Link to this section">#</a></h2>
 <table>
 <thead><tr><th>Where</th><th>Effects</th></tr></thead>
@@ -33,7 +33,7 @@
 <tr><td><a href="/help/olive/#hacks">OLIVE</a> Hacks</td><td>Drive, Delay.</td></tr>
 <tr><td><a href="/help/nyx/#hacks">NYX</a> Hacks</td><td>Crunch, Filter, Drive, Compressor, in that order.</td></tr>
 <tr><td><a href="/help/lucy/#hacks">LUCY</a> Hacks</td><td>EQ, Compressor.</td></tr>
-<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Chorus, Compressor, Crunch, Delay, Drive, Ensemble, EQ, Flanger, Gate, Hall, Panner, Phaser, Reverb, Width (in the Add menu's alphabetical order).</td></tr>
+<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Chorus, Compressor, Crunch, Delay, Drive, Ensemble, EQ, Filter, Flanger, Gate, Hall, Panner, Phaser, Reverb, Width (in the Add menu's alphabetical order).</td></tr>
 <tr><td><a href="#sends">Mix sends</a></td><td>A · Reverb and B · Delay, shared by every channel.</td></tr>
 </tbody>
 </table>
@@ -99,6 +99,11 @@
 <h2 id="width">Width<a class="anchor" href="#width" aria-label="Link to this section">#</a></h2>
 <p>Makes the stereo image narrower or wider, and moves it. A mono sound has no sides, so width leaves it as it is.</p>
 <dl class="controls"><dt>Width</dt><dd>100% is unchanged; less narrows toward mono; more widens.<span class="range">0 to 200%</span></dd><dt>Balance</dt><dd>Moves the whole sound left or right.<span class="range">L 100 to R 100</span></dd></dl>
+
+<h2 id="filter-fx">Filter<a class="anchor" href="#filter-fx" aria-label="Link to this section">#</a></h2>
+<p>ASTRID's VCF filters, on the whole sound: low pass, high pass or band pass, in the same four models. Its cutoff can stay where you put it or move on its own, slowly for a sound that opens and closes over bars, or fast for a wobble. A small curve shows the filter; when it moves, a dot rides the curve. In ASTRID's Hacks and in the Studio's Mix inserts. (PETRA's and NYX's fixed Filter is a simpler one, unchanged.)</p>
+<dl class="controls"><dt>Type</dt><dd>Low pass, high pass or band pass. Hover a picture for its name.<span class="range">default low pass</span></dd><dt>Cutoff</dt><dd>Where the filter starts working (Centre on band pass).<span class="range">20 Hz to 20 kHz · default 2 kHz</span></dd><dt>Resonance</dt><dd>A peak at the cutoff. High settings ring.<span class="range">0.1 to 20 · default 1.0</span></dd><dt>Model</dt><dd>Clean (the plain filter), Ladder, SVF or Punch: the VCF's characters, the same sound.<span class="range">default Ladder</span></dd><dt>From</dt><dd>What moves the cutoff: nothing, its own LFO, or one of the Studio's Global LFOs (in step with every instrument).<span class="range">None, Own LFO, Global LFO 1 to 4</span></dd><dt>Shape, Rate, Sync</dt><dd>How its own LFO moves (shown when From is Own LFO).<span class="range">0.01 to 10 Hz, or Sync to a note length up to 32 bars</span></dd><dt>Depth</dt><dd>How far the cutoff swings each way.<span class="range">0 to 4 octaves · default 1</span></dd><dt>Drive (More)</dt><dd>Pushes the sound into the filter's saturation for grit. Not on Clean.<span class="range">0 to 100%</span></dd><dt>Morph (More)</dt><dd>SVF only: turns low pass through a notch to high pass.<span class="range">0 to 100%</span></dd><dt>Mix (More)</dt><dd>How much filtered sound against the original.<span class="range">0 to 100% · default 100%</span></dd></dl>
+<p>A Ladder at high Resonance comes out louder than the dry sound, as in the VCF: turn the next stage down a little if it jumps.</p>
 
 <h2 id="panner">Panner<a class="anchor" href="#panner" aria-label="Link to this section">#</a></h2>
 <p>Moves the sound between left and right on its own: slowly and deeply, for a sound that drifts across the room, or quickly, for a ping-pong. A dot on the line shows where it is now. In ASTRID's Hacks and in the Studio's Mix inserts.</p>

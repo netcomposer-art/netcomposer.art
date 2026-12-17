@@ -3036,6 +3036,18 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
   text-overflow: ellipsis;
 }
 .nc-note[data-nc-tone="danger"] { color: var(--nc-ui-danger); }
+/* In an FX card that scrolls (a tall one, the Filter's on its own LFO), a note keeps its line instead of shrinking away. */
+.nc-ui-fx > .nc-note { flex-shrink: 0; }
+/* A curve that needs no name on screen (`bare`, the Filter's): the label stays for screen readers, the curve takes the row. */
+.nc-field[data-nc-bare] > .nc-label {
+  position: absolute;
+  width: var(--nc-ui-hairline);
+  height: var(--nc-ui-hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nc-field[data-nc-bare] > .nc-label + .nc-canvas { min-width: 100%; }
 .nc-knob {
   width: var(--nc-ui-knob-size);
   height: var(--nc-ui-knob-size);

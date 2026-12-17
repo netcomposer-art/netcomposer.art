@@ -169,7 +169,7 @@ export default {
 </dl>
 
 <h2 id="hacks">Hacks</h2>
-<p>Effects after the synth, in the order you stack them, up to four. <span class="ui">Add a hack</span> offers, in alphabetical order, Choir, Chorus, Compressor, Delay, Drive, Ensemble, EQ, Flanger, Hall, Juno chorus, <a href="/help/effects/#panner">Panner</a> (moves the sound left and right, from its own LFO or a Global LFO), Phaser, Reverb and Width. Each card has On, move up and down (<span class="ui">⋮⋮</span>), × to remove, a level meter (in and out), and More for the settings most sounds leave alone. A limiter at −1 dB is fixed last. Every effect and control is on the <a href="/help/effects/">Effects</a> page.</p>
+<p>Effects after the synth, in the order you stack them, up to four. <span class="ui">Add a hack</span> offers, in alphabetical order, Choir, Chorus, Compressor, Delay, Drive, Ensemble, EQ, <a href="/help/effects/#filter-fx">Filter</a> (the VCF's filters on the whole sound, still or moving), Flanger, Hall, Juno chorus, <a href="/help/effects/#panner">Panner</a> (moves the sound left and right, from its own LFO or a Global LFO), Phaser, Reverb and Width. Each card has On, move up and down (<span class="ui">⋮⋮</span>), × to remove, a level meter (in and out), and More for the settings most sounds leave alone. A limiter at −1 dB is fixed last. Every effect and control is on the <a href="/help/effects/">Effects</a> page.</p>
 <p>Double-click any slider to reset it.</p>
 
 <h2 id="studio">In the Studio and on its own page</h2>
