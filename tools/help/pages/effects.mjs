@@ -6,7 +6,7 @@ export default {
   nav: "Effects",
   title: "Effects (Hacks)",
   description:
-    "Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width and Panner, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.",
+    "Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width, Panner and Filter, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.",
   lede: "TRIKI calls its effects Hacks. Every instrument and the Mix use the same effects, so a Delay sounds the same wherever you add it.",
   body: `
 <h2 id="where">Where effects live</h2>
@@ -18,7 +18,7 @@ export default {
 <tr><td><a href="/help/olive/#hacks">OLIVE</a> Hacks</td><td>Drive, Delay.</td></tr>
 <tr><td><a href="/help/nyx/#hacks">NYX</a> Hacks</td><td>Crunch, Filter, Drive, Compressor, in that order.</td></tr>
 <tr><td><a href="/help/lucy/#hacks">LUCY</a> Hacks</td><td>EQ, Compressor.</td></tr>
-<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Chorus, Compressor, Crunch, Delay, Drive, Ensemble, EQ, Flanger, Gate, Hall, Panner, Phaser, Reverb, Width (in the Add menu's alphabetical order).</td></tr>
+<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Chorus, Compressor, Crunch, Delay, Drive, Ensemble, EQ, Filter, Flanger, Gate, Hall, Panner, Phaser, Reverb, Width (in the Add menu's alphabetical order).</td></tr>
 <tr><td><a href="#sends">Mix sends</a></td><td>A · Reverb and B · Delay, shared by every channel.</td></tr>
 </tbody>
 </table>
@@ -167,6 +167,22 @@ ${fx([
   ["Width", "100% is unchanged; less narrows toward mono; more widens.", "0 to 200%"],
   ["Balance", "Moves the whole sound left or right.", "L 100 to R 100"],
 ])}
+
+<h2 id="filter-fx">Filter</h2>
+<p>ASTRID's VCF filters, on the whole sound: low pass, high pass or band pass, in the same four models. Its cutoff can stay where you put it or move on its own, slowly for a sound that opens and closes over bars, or fast for a wobble. A small curve shows the filter; when it moves, a dot rides the curve. In ASTRID's Hacks and in the Studio's Mix inserts. (PETRA's and NYX's fixed Filter is a simpler one, unchanged.)</p>
+${fx([
+  ["Type", "Low pass, high pass or band pass. Hover a picture for its name.", "default low pass"],
+  ["Cutoff", "Where the filter starts working (Centre on band pass).", "20 Hz to 20 kHz · default 2 kHz"],
+  ["Resonance", "A peak at the cutoff. High settings ring.", "0.1 to 20 · default 1.0"],
+  ["Model", "Clean (the plain filter), Ladder, SVF or Punch: the VCF's characters, the same sound.", "default Ladder"],
+  ["From", "What moves the cutoff: nothing, its own LFO, or one of the Studio's Global LFOs (in step with every instrument).", "None, Own LFO, Global LFO 1 to 4"],
+  ["Shape, Rate, Sync", "How its own LFO moves (shown when From is Own LFO).", "0.01 to 10 Hz, or Sync to a note length up to 32 bars"],
+  ["Depth", "How far the cutoff swings each way.", "0 to 4 octaves · default 1"],
+  ["Drive (More)", "Pushes the sound into the filter's saturation for grit. Not on Clean.", "0 to 100%"],
+  ["Morph (More)", "SVF only: turns low pass through a notch to high pass.", "0 to 100%"],
+  ["Mix (More)", "How much filtered sound against the original.", "0 to 100% · default 100%"],
+])}
+<p>A Ladder at high Resonance comes out louder than the dry sound, as in the VCF: turn the next stage down a little if it jumps.</p>
 
 <h2 id="panner">Panner</h2>
 <p>Moves the sound between left and right on its own: slowly and deeply, for a sound that drifts across the room, or quickly, for a ping-pong. A dot on the line shows where it is now. In ASTRID's Hacks and in the Studio's Mix inserts.</p>

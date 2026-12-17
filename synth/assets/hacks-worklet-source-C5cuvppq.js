@@ -1807,6 +1807,223 @@ function asPannerStep(st, io, out) {
     out[0] = a * xL + b * xR;
     out[1] = c * xL + d * xR;
   }
+function asFiltCreate(sr) {
+    var st = { type: 'filter', sr: sr, A: new Float64Array(104), C: null, G: null,
+      bypass: 1, bypassT: 1, kFast: ncCoef(0.02, sr), kSlow: ncCoef(0.08, sr), immediate: false };
+    st.C = typeof NC_CLK !== 'undefined' ? NC_CLK : new Float64Array(8);
+    st.G = typeof NC_LFO !== 'undefined' ? NC_LFO : new Float64Array(33);
+    if (typeof NC_CLK === 'undefined') { st.C[2] = 2 / sr; st.C[5] = 120; }
+    var A = st.A;
+    A[0] = -1; A[2] = 0.1; A[4] = 1; A[12] = 2000; A[13] = Math.log2(2000); A[14] = A[13]; A[15] = 1; A[16] = 1;
+    A[21] = 1; A[22] = 1; A[23] = 1; A[25] = 1; A[26] = 2000; A[29] = sr;
+    A[33] = 1 - Math.exp(-16 / (0.02 * sr));
+    A[39] = 1 - Math.exp(-16 / (0.002 * sr));
+    A[35] = Math.round(0.01 * sr);
+    A[40] = 1; A[42] = -1; A[72] = 1; A[74] = -1;
+    return st;
+  }
+function asFiltApply(st, p, snap) {
+    var A = st.A, x;
+    x = p.source == null ? A[0] : Math.round(+p.source);
+    A[0] = x >= 0 && x <= 4 ? x : x === x ? -1 : A[0];
+    x = p.shape == null ? A[1] : Math.round(+p.shape);
+    A[1] = x >= 0 && x <= 3 ? x : A[1];
+    A[2] = asClamp(p.rate_hz, A[2], 0.01, 10);
+    A[3] = asClamp(p.sync_beats, A[3], 0, 128);
+    A[4] = asClamp(p.depth_oct, A[4], 0, 4);
+    x = asClamp(p.cutoff_hz, A[12], 20, 20000);
+    if (x !== A[12]) { A[12] = x; A[13] = Math.log2(x); }
+    A[15] = asClamp(p.resonance, A[15], 0.1, 20);
+    A[17] = asClamp(p.drive, A[17], 0, 100);
+    A[19] = asClamp(p.morph, A[19], 0, 1);
+    A[21] = asClamp(p.mix, A[21], 0, 1);
+    x = p.type == null ? A[24] : Math.round(+p.type);
+    A[24] = x >= 0 && x <= 2 ? x : A[24];
+    x = p.model == null ? A[25] : Math.round(+p.model);
+    A[25] = x >= 0 && x <= 3 ? x : A[25];
+    if (snap) { A[11] = 0; A[34] = 0; }
+  }
+function asFiltClearSet(A, O) {
+    for (var i = O + 14; i < O + 22; i++) A[i] = 0;
+    A[O + 2] = -1;
+  }
+function asFiltCoef(A, O) {
+    var sr = A[29], model = A[O], mode = A[O + 1], cutoff = A[26], resonance = A[16];
+    if (model === 0) {
+      // Chromium's BiquadDSPKernel and Biquad::SetLowpassParams / SetHighpassParams (Q in dB) / SetBandpassParams.
+      var fq = cutoff / (sr / 2), b0 = 0, b1 = 0, b2 = 0, a0 = 1, a1 = 0, a2 = 0, th, al, cw, be;
+      fq = fq < 0 ? 0 : fq > 1 ? 1 : fq;
+      if (mode === 2) {
+        if (fq > 0 && fq < 1) {
+          var q = resonance > 0 ? resonance : 0;
+          if (q > 0) { th = 3.141592653589793 * fq; al = Math.sin(th) / (2 * q); cw = Math.cos(th); b0 = al; b2 = -al; a0 = 1 + al; a1 = -2 * cw; a2 = 1 - al; }
+          else b0 = 1;
+        }
+      } else if (fq === 1) b0 = mode === 0 ? 1 : 0;
+      else if (fq > 0) {
+        var res = Math.pow(10, 0.05 * resonance);
+        th = 3.141592653589793 * fq; al = Math.sin(th) / (2 * res); cw = Math.cos(th);
+        be = mode === 0 ? (1 - cw) / 2 : (1 + cw) / 2;
+        b0 = be; b1 = mode === 0 ? 2 * be : -2 * be; b2 = be; a0 = 1 + al; a1 = -2 * cw; a2 = 1 - al;
+      } else b0 = mode === 0 ? 0 : 1;
+      var ia = 1 / a0;
+      A[O + 22] = b0 * ia; A[O + 23] = b1 * ia; A[O + 24] = b2 * ia; A[O + 25] = a1 * ia; A[O + 26] = a2 * ia;
+      // resonanceTrim('clean', type, q): the peak is Q dB; none up to 6 dB, then 0.4 dB per dB.
+      A[O + 13] = mode !== 2 && resonance > 6 ? Math.pow(10, -(resonance - 6) * 0.4 / 20) : 1;
+      return;
+    }
+    // AnalogFilterCore.process, before its loop.
+    var f = cutoff > 5 ? cutoff : 5;
+    if (f > sr * .45) f = sr * .45;
+    if (!(f === f)) f = 1000;
+    var g1 = Math.tan(Math.PI * f / sr);
+    var r = resonance > 0 ? (resonance < 24 ? resonance : 24) : 0;
+    var shape = (1 - Math.pow(10, -r / 20)) / .9;
+    var drive = A[18], d = drive > 0 ? (drive < 100 ? drive : 100) : 0;
+    var boost = Math.pow(10, d * .24 / 20);
+    var k1, base;
+    if (model === 2) { k1 = 1 / (.7071 * Math.pow(10, r / 20)); base = .5; }
+    else if (model === 1) { k1 = 4.2 * shape; base = 1; }
+    else { k1 = 3.5 * shape; base = .6; }
+    A[O + 8] = base * boost; A[O + 9] = model === 2 ? Math.pow(boost, -.45) : 1;
+    if (A[O + 2] < 0) { A[O + 2] = g1; A[O + 3] = k1; }
+    var g0 = A[O + 2], k0 = A[O + 3];
+    A[O + 4] = g0; A[O + 5] = (g1 - g0) / 16; A[O + 6] = k0; A[O + 7] = (k1 - k0) / 16;
+    A[O + 10] = model === 3 ? 1 / (1.5 * base) : 1 / base;
+    var morph = A[20], m = mode === 1 ? 1 - (morph > 0 ? (morph < 1 ? morph : 1) : 0) : (morph > 0 ? (morph < 1 ? morph : 1) : 0);
+    A[O + 11] = m < .5 ? 1 : 2 - 2 * m; A[O + 12] = m < .5 ? 2 * m : 1;
+    A[O + 2] = g1; A[O + 3] = k1;
+    // resonanceTrim(model, type, q): Ladder, Punch and band pass are exempt; the SVF's peak is about Q - 3 dB.
+    A[O + 13] = model === 2 && mode !== 2 && resonance - 3 > 6 ? Math.pow(10, -(resonance - 3 - 6) * 0.4 / 20) : 1;
+  }
+function asFiltPoint(A, C, G) {
+    var w = 0;
+    if (A[0] >= 0 && A[4] > 0) { asPanWave(A, C, G); w = A[28]; }
+    var sw = A[4] * w;
+    A[7] = A[13] + sw;
+    if (A[11] === 0) { A[14] = A[13]; A[8] = sw; A[16] = A[15]; A[18] = A[17]; A[20] = A[19]; A[22] = A[21]; A[23] = A[21]; }
+    else {
+      var k = A[33];
+      A[14] += (A[13] - A[14]) * k;
+      if (Math.abs(A[13] - A[14]) < 1e-9) A[14] = A[13];
+      A[8] += (sw - A[8]) * A[39];
+      if (Math.abs(sw - A[8]) < 1e-9) A[8] = sw;
+      A[16] += (A[15] - A[16]) * k;
+      if (Math.abs(A[15] - A[16]) < 1e-9) A[16] = A[15];
+      A[18] += (A[17] - A[18]) * k;
+      if (Math.abs(A[17] - A[18]) < 1e-9) A[18] = A[17];
+      A[20] += (A[19] - A[20]) * k;
+      if (Math.abs(A[19] - A[20]) < 1e-9) A[20] = A[19];
+      A[23] = A[22];
+      A[22] += (A[21] - A[22]) * k;
+      if (Math.abs(A[21] - A[22]) < 1e-6) A[22] = A[21];
+    }
+    // the own LFO moves on 16 samples (as the Panner's)
+    var ph = A[9] + 16 * A[2] / A[29];
+    A[9] = ph >= 1 ? ph - Math.floor(ph) : ph;
+    // still (no wave, the glide done): the cutoff exactly as set, so the core sees the VCF's number
+    var f = A[14] === A[13] && A[8] === 0 ? A[12] : Math.pow(2, A[14] + A[8]);
+    A[26] = f < 20 ? 20 : f > 20000 ? 20000 : f;
+    var O = A[36] === 0 ? 40 : 72, P = O === 40 ? 72 : 40;
+    if (A[34] <= 0 && (A[O] !== A[25] || A[O + 1] !== A[24])) {
+      if (A[11] === 0) { A[O] = A[25]; A[O + 1] = A[24]; asFiltClearSet(A, O); }
+      else { A[P] = A[25]; A[P + 1] = A[24]; asFiltClearSet(A, P); A[36] = 1 - A[36]; A[34] = A[35]; P = O; O = 112 - O; }
+    }
+    asFiltCoef(A, O);
+    if (A[34] > 0) asFiltCoef(A, P);
+    A[11] = 1;
+    A[10] = 0;
+  }
+function asFiltTick(A, O, S, j) {
+    var x = A[5], model = A[O], mode = A[O + 1], y = 0;
+    var s1 = A[S], s2 = A[S + 1], s3 = A[S + 2], s4 = A[S + 3];
+    if (model === 0) {
+      // Chromium's Biquad::Process: float in, float out, double coefficients and states.
+      x = Math.fround(x);
+      y = Math.fround(A[O + 22] * x + A[O + 23] * s1 + A[O + 24] * s2 - A[O + 25] * s3 - A[O + 26] * s4);
+      A[S] = x; A[S + 1] = s1; A[S + 2] = y; A[S + 3] = s3;
+      A[5] = y * A[O + 13];
+      return;
+    }
+    // AnalogFilterCore.process, its loop body (i + 1 = j).
+    var g = A[O + 4] + A[O + 5] * j, k = A[O + 6] + A[O + 7] * j;
+    var pre = A[O + 8], inv = A[O + 10];
+    if (model === 2) {
+      var v0 = x * pre;
+      v0 = v0 < -3 ? -1 : v0 > 3 ? 1 : v0 * (27 + v0 * v0) / (27 + 9 * v0 * v0);
+      v0 *= inv;
+      var a1 = 1 / (1 + g * (g + k)), a2 = g * a1, a3 = g * a2;
+      var v3 = v0 - s2;
+      var v1 = a1 * s1 + a2 * v3, v2 = s2 + a2 * s1 + a3 * v3;
+      s1 = 2 * v1 - s1; s2 = 2 * v2 - s2;
+      var b = s1 * .25;
+      b = b < -3 ? -1 : b > 3 ? 1 : b * (27 + b * b) / (27 + 9 * b * b);
+      s1 = b * 4;
+      if (mode === 2) y = k * v1;
+      else y = A[O + 11] * v2 + A[O + 12] * (v0 - k * v1 - v2);
+    } else {
+      var G1 = g / (1 + g), H = 1 - G1;
+      var S0 = H * (G1 * (G1 * (G1 * s1 + s2) + s3) + s4);
+      var G4 = G1 * G1 * G1 * G1;
+      var xin = model === 1 ? x * (1 + .3 * k) : mode === 0 ? x * (1 + .6 * k) : x;
+      var u = (xin - k * S0) / (1 + k * G4);
+      u *= pre;
+      if (model === 1) u = u < -3 ? -1 : u > 3 ? 1 : u * (27 + u * u) / (27 + 9 * u * u);
+      else u = u < -1 ? -1 : u > 1 ? 1 : 1.5 * u - .5 * u * u * u;
+      u *= inv;
+      var v = (u - s1) * G1; var y1 = v + s1; s1 = y1 + v;
+      v = (y1 - s2) * G1; var y2 = v + s2; s2 = y2 + v;
+      v = (y2 - s3) * G1; var y3 = v + s3; s3 = y3 + v;
+      v = (y3 - s4) * G1; var y4 = v + s4; s4 = y4 + v;
+      y = mode === 0 ? y4 : mode === 1 ? u - 4 * y1 + 6 * y2 - 4 * y3 + y4 : 4 * (y2 - 2 * y3 + y4);
+      y *= model === 1 ? 2 : 1.8;
+    }
+    A[S] = s1; A[S + 1] = s2; A[S + 2] = s3; A[S + 3] = s4;
+    A[5] = Math.fround(y * A[O + 9]) * A[O + 13];
+  }
+function asFiltCheck(A, O, S) {
+    var s1 = A[S], s2 = A[S + 1], s3 = A[S + 2], s4 = A[S + 3];
+    if (A[O] === 0) {
+      // Chromium's: a silent input's tail stops short of float subnormals. And never NaN.
+      if (!(s1 * 0 === 0 && s2 * 0 === 0 && s3 * 0 === 0 && s4 * 0 === 0)) { A[S] = 0; A[S + 1] = 0; A[S + 2] = 0; A[S + 3] = 0; }
+      else if (s1 === 0 && s2 === 0 && (s3 !== 0 || s4 !== 0) && Math.abs(s3) < 1.1754943508222875e-38 && Math.abs(s4) < 1.1754943508222875e-38) { A[S + 2] = 0; A[S + 3] = 0; }
+      return;
+    }
+    if (!(s1 * 0 === 0 && s2 * 0 === 0 && s3 * 0 === 0 && s4 * 0 === 0) || Math.abs(s1) + Math.abs(s2) + Math.abs(s3) + Math.abs(s4) > 1e4) {
+      s1 = 0; s2 = 0; s3 = 0; s4 = 0;
+    }
+    if (Math.abs(s1) < 1e-20) s1 = 0; if (Math.abs(s2) < 1e-20) s2 = 0;
+    if (Math.abs(s3) < 1e-20) s3 = 0; if (Math.abs(s4) < 1e-20) s4 = 0;
+    A[S] = s1; A[S + 1] = s2; A[S + 2] = s3; A[S + 3] = s4;
+  }
+function asFilterStep(st, io, out) {
+    var xL = io[0], xR = io[1];
+    var A = st.A;
+    if (A[38] === 1) { asFiltClearSet(A, 40); asFiltClearSet(A, 72); A[11] = 0; A[34] = 0; A[37] = 0; A[38] = 0; } // woken: from silence
+    if (A[10] >= 16 || A[11] === 0) { A[27] = st.C[4]; A[30] = st.C[5]; asFiltPoint(A, st.C, st.G); }
+    var j = A[10] + 1;
+    A[10] = j;
+    var O = A[36] === 0 ? 40 : 72;
+    A[5] = xL; asFiltTick(A, O, O + 14, j); var wL = A[5];
+    A[5] = xR; asFiltTick(A, O, O + 18, j); var wR = A[5];
+    if (A[34] > 0) {
+      // the crossfade from the set that played before (smoothstep, 1 to 0)
+      var P = 112 - O;
+      A[5] = xL; asFiltTick(A, P, P + 14, j); var oL = A[5];
+      A[5] = xR; asFiltTick(A, P, P + 18, j); var oR = A[5];
+      var u = A[34] / A[35];
+      u = u * u * (3 - 2 * u);
+      wL = wL + (oL - wL) * u; wR = wR + (oR - wR) * u;
+      A[34] = A[34] - 1;
+    }
+    var i = A[37] + 1;
+    if (i >= 128) { i = 0; asFiltCheck(A, 40, 54); asFiltCheck(A, 40, 58); asFiltCheck(A, 72, 86); asFiltCheck(A, 72, 90); }
+    A[37] = i;
+    var m = A[23] + (A[22] - A[23]) * j * 0.0625;
+    if (m === 1) { out[0] = wL; out[1] = wR; return; }
+    out[0] = (1 - m) * xL + m * wL;
+    out[1] = (1 - m) * xR + m * wR;
+  }
 function ncWidgetCreate(type, sr) {
     var st;
     if (type === 'flanger') st = asFlangerCreate(sr);
@@ -1817,6 +2034,7 @@ function ncWidgetCreate(type, sr) {
     else if (type === 'hall') st = asHallCreate(sr);
     else if (type === 'choir') st = asChoirCreate(sr);
     else if (type === 'panner') st = asPanCreate(sr);
+    else if (type === 'filter') st = asFiltCreate(sr);
     else st = ncVendorWidgetCreate(type, sr);
     // Level taps (the Hacks cards' meters): mt 1 while the page meters this hack; pi / po its input and output
     // sample peaks since the processor last read them. Set here, so every state has them from the start.
@@ -1835,6 +2053,7 @@ function ncWidgetApply(st, p, snap, bypass, auto) {
     else if (st.type === 'hall') asHallApply(st, p, snap);
     else if (st.type === 'choir') asChoirApply(st, p, snap);
     else if (st.type === 'panner') asPanApply(st, p, snap);
+    else if (st.type === 'filter') asFiltApply(st, p, snap);
     ncVendorWidgetApply(st, p, snap, bypass, auto);
     if (st.type === 'delay') asDelayLRApply(st, p, snap);
     else if (st.type === 'drive') asDriveBiasApply(st, p, snap);
@@ -1849,6 +2068,7 @@ function ncClearState(st) {
       if (st.type === 'choir') st.z.fill(0);
       return;
     }
+    if (st && st.type === 'filter') { asFiltClearSet(st.A, 40); asFiltClearSet(st.A, 72); st.A[11] = 0; st.A[34] = 0; return; }
     ncVendorClearState(st);
     if (st && st.type === 'drive' && st.dc) { st.dc.fill(0); st.fB = -1; } // f was zeroed: work it out again
   }
@@ -1902,6 +2122,24 @@ function ncWidgetStep(st, io, out) {
           }
         }
       }
+    } else if (st.type === 'filter') {
+      // The Filter: the same bypass as the others; fully off (and staying off) it sleeps, and wakes from silence.
+      var kf = st.immediate ? 1 : st.kFast;
+      st.bypass += (st.bypassT - st.bypass) * kf;
+      var bf = st.bypass;
+      if (st.bypassT === 0 && bf <= 0.001) { out[0] = xL; out[1] = xR; st.A[38] = 1; }
+      else {
+        (NC_IO[0] = xL, NC_IO[1] = xR, asFilterStep(st, NC_IO, out));
+        if (bf < 0.999) {
+          if (bf <= 0.001) { out[0] = xL; out[1] = xR; }
+          else {
+            var dgf = Math.cos(bf * HALFPI);
+            var wgf = Math.sin(bf * HALFPI);
+            out[0] = dgf * xL + wgf * out[0];
+            out[1] = dgf * xR + wgf * out[1];
+          }
+        }
+      }
     } else if (!asIsMod(st.type)) (NC_IO[0] = xL, NC_IO[1] = xR, ncVendorWidgetStep(st, NC_IO, out));
     else {
       var k = st.immediate ? 1 : st.kFast;
@@ -1936,6 +2174,8 @@ function ncWidgetStep(st, io, out) {
       if (st.type === 'compressor' && st.bypass > 0.5 && st.gr > (st.pg || 0)) st.pg = st.gr;
       // A Panner's position for its dot, as position + 2 (1..3), so its report never reads as silence.
       else if (st.type === 'panner') st.pg = st.A[12] + 2;
+      // A Filter's cutoff now (Hz) for its curve's dot.
+      else if (st.type === 'filter') st.pg = st.A[26];
     }
   }
 // One AudioWorklet for the whole hack stack. DSP functions are prepended by engine.js.
