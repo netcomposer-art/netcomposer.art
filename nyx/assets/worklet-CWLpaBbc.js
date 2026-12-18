@@ -99,10 +99,10 @@ var L_PRE = 0, L_IN = 1, L_AP1 = 5, L_D1 = 7, L_AP2 = 9, L_D2 = 11, N_LINES = 13
 var PLATE_IG = [0.75, 0.75, 0.625, 0.625];
 
 /** Unit type codes (the engine's numbers for the catalog's types). */
-var UNIT = { drive: 0, delay: 1, plate: 2, eq: 3, compressor: 4, width: 5, flanger: 6, chorus: 7, phaser: 8, lowpass: 9, highpass: 10, bandpass: 11, hall: 12, ensemble: 13, gate: 14, crunch: 15 };
-var UNIT_TYPES = ['drive', 'delay', 'plate', 'eq', 'compressor', 'width', 'flanger', 'chorus', 'phaser', 'lowpass', 'highpass', 'bandpass', 'hall', 'ensemble', 'gate', 'crunch'];
+var UNIT = { drive: 0, delay: 1, plate: 2, eq: 3, compressor: 4, width: 5, flanger: 6, chorus: 7, phaser: 8, lowpass: 9, highpass: 10, bandpass: 11, hall: 12, ensemble: 13, gate: 14, crunch: 15, panner: 16, filter: 17 };
+var UNIT_TYPES = ['drive', 'delay', 'plate', 'eq', 'compressor', 'width', 'flanger', 'chorus', 'phaser', 'lowpass', 'highpass', 'bandpass', 'hall', 'ensemble', 'gate', 'crunch', 'panner', 'filter'];
 /** Params per unit (k = 0 is the on flag). */
-var UNIT_NPARAMS = [9, 13, 6, 14, 6, 3, 5, 5, 6, 2, 3, 4, 9, 7, 16, 4];
+var UNIT_NPARAMS = [9, 13, 6, 14, 6, 3, 5, 5, 6, 2, 3, 4, 9, 7, 16, 4, 10, 13];
 
 /** ctl() ops. Results are small integers (1 = true), never doubles. */
 var OP_NONE = 0, OP_CLEAR = 1, OP_FADE_BEGIN = 2, OP_FADE_WORK = 3, OP_FADE_DONE = 4, OP_FADE_IDLE = 5,
@@ -127,6 +127,9 @@ function createFxEnv(sampleRate, opts) {
     // transport is stopped (free-running), and lines up when the host sends a beat (Play).
     B: new Float64Array(8),
     FC: new Float64Array(3), // clear({fadeMs}): 0 phase (0 off, 1 fading out, 2 clearing, 3 fading in), 1 wet gain, 2 step
+    // The Studio's Global LFOs (the Panner's From): 0 given (1) or not, then 8 values per LFO from 1 + 8 n: wave
+    // (nc-notes LFO_WAVES order), sync (1) or Hz, Hz, sync beats, grid beats (0 off), amount, offset (encodeGlobalLfos).
+    L: new Float64Array(33),
     mod: null
   };
   E.T[0] = 120;
@@ -365,6 +368,29 @@ function noRetarget(snap) { return snap; }
 // when it was made (typed-array copies: no double is materialised) and clears its buffers, inside ctl(), which
 // the per-block work keeps optimised.
 
+/**
+ * A delay unit's target in samples from beats and tempo (hacks.ts: +delayS(beats, tempo).toFixed(4)), into DL[2] (and
+ * DL[1] when snapping), then its offset. snap -1: compute only (into DL[30]), which the engines call every block to
+ * keep this hot. The slot engine's (E.slots): module level, not one closure per unit, since with a delay in several boxes
+ * each unit's own closure was optimised on its own (or not at all), and an unoptimised one boxes every double it
+ * touches (2026-12-16: the add / reorder gate once the catalog had 17 types). The arithmetic is retargetOwn's.
+ */
+function delayRetarget(E, DL, dn, snap, offset) {
+  var sr = E.sr, maxDelay = E.maxDelay;
+  // Free time skips ASTRID's 0.1 ms rounding: Bass's d = division * 60 / bpm * sr, in that order.
+  var bpm = E.T[0], free = DL[12] > 0, s = (free ? DL[12] : DL[9]) * 60 / (bpm > 0 ? bpm : 120);
+  if (s > maxDelay) s = maxDelay;
+  if (!free) s = Math.round(s * 1e4) / 1e4;
+  if (!(s > 0)) s = 0;
+  if (s > maxDelay) s = maxDelay;
+  var smp = s * sr;
+  if (smp < 1) smp = 1;
+  if (smp > dn - 4) smp = dn - 4;
+  if (snap === -1) { DL[30] = smp; return; }
+  DL[2] = smp;
+  if (snap) DL[1] = smp;
+  offset(snap);
+}
 // ---------------------------------------------------------------------------------------------------------------
 // Delay (ncDelay*: one stereo tap, linear interpolation, equal-power wet/dry) plus Bass's tone, low cut, Send mode,
 // send and Free time. k: 0 on, 1 beats (tempo-synced), 2 feedback 0-0.9, 3 mix 0-1, 4 tone (t = dial / 99, > 1 = off),
@@ -397,9 +423,11 @@ function unitDelay(E) {
   }
   function filtersOn() { return DL[18] <= 1 || DL[21] > 0 || DL[22] !== 0 || DL[26] !== 0 || DL[27] !== 0; }
   function clear() { ctl(1, 0); }
-  /** Delay target in samples from beats and tempo (hacks.ts: +delayS(beats, tempo).toFixed(4)). snap -1: compute
-   * only (into DL[30]), which the engines call every block to keep this hot. */
-  function retarget(snap) {
+  // In the slot engine (E.slots) retarget is the shared delayRetarget above: one function for every delay unit, so it
+  // is optimised once, and this passes only objects and small integers, which never box. The fixed chain has one delay
+  // and keeps its own copy (the same arithmetic, in the same order: astrid-parity and astrid-catalog-parity hold both).
+  var retarget = E.slots ? function (snap) { delayRetarget(E, DL, dn, snap, offsetTarget); } : retargetOwn;
+  function retargetOwn(snap) {
     // Free time skips ASTRID's 0.1 ms rounding: Bass's d = division * 60 / bpm * sr, in that order.
     var bpm = E.T[0], free = DL[12] > 0, s = (free ? DL[12] : DL[9]) * 60 / (bpm > 0 ? bpm : 120);
     if (s > maxDelay) s = maxDelay;
@@ -2082,6 +2110,400 @@ function unitCrunch(E) {
   return unitBase(15, step, set, clear, [A], settleAll);
 }
 
+// ---------------------------------------------------------------------------------------------------------------
+// Panner (Peter, 2026-12-16; the mockups approved): a bit-identical port of ASTRID's (lib/synth-audio/src/hacks-astrid/
+// mod.js asPan*: the same state layout P, the same arithmetic in the same order), held to ASTRID's samples by
+// test/panner-parity.test.mjs. It moves the sound between left and right, from its own LFO or a Global LFO (E.L).
+// p = Centre + Depth x wave, held to -1..1, equal-power (theta = (p + 1) pi / 4). Move (mid/side, the default):
+// L = sqrt2 cos(theta) M + w S, R = sqrt2 sin(theta) M - w S, w = cos(p pi / 2): the whole image travels. Balance:
+// L = sqrt2 cos(theta) L, R = sqrt2 sin(theta) R. Every 16 samples the wave goes through two one-poles (Smooth / 3
+// each) and the gains glide to the new point over the next 16: no clicks. At p = 0 the input passes untouched, bit for
+// bit. Zero latency; always sleeps when fully bypassed. k: 0 on, 1 source (0 own LFO, 1-4 Global LFO 1-4, -1 a later
+// source this build can't play: held at Centre), 2 shape (0 sine, 1 triangle, 2 square smoothed, 3 random smooth),
+// 3 rate Hz, 4 sync beats (0 off), 5 depth 0-1, 6 centre -1..1, 7 phase (cycles), 8 smooth s, 9 stereo (0 move, 1 balance).
+// P (ASTRID's A): 0 source, 1 shape, 2 rate, 3 sync, 4 depth, 5 centre, 6 phase, 7 smooth, 8 stereo, 9 own LFO phase,
+// 10 samples since the last point, 11-12 the poles (12: the position), 13 their coefficient, 14 the move/balance blend,
+// 15 its coefficient, 16-19 the gains (L = a L + b R, R = c L + d R), 20-23 the gains before, 24 started, 25 passing
+// through, 26 the target, 27 the frame (in), 28 the wave (out), 29 sample rate, 30 bpm, 31 a cycle (in), 32 random (out).
+// The position goes out as the meter's third value, + 2 (1..3), so a Panner's report never reads as silence.
+/** nc-notes lfoRandom for LFO `lfo` and cycle P[31], into P[32] (ASTRID's asPanRnd). */
+function panRnd(A, lfo) {
+  var h = (Math.imul(lfo + 1, 0x9e3779b1) ^ Math.imul(Math.floor(A[31]) | 0, 0x85ebca6b)) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x7feb352d) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x846ca68b) >>> 0;
+  h = (h ^ (h >>> 16)) >>> 0;
+  A[32] = (h / 0xffffffff) * 2 - 1;
+}
+/** The wave (-1..1) at frame A[27], into A[28]: the own LFO, or a Global LFO as nc-notes lfoValue (ASTRID's asPanWave). */
+function panWave(A, C, G) {
+  var src = A[0], frame = A[27], beat = C[0] + (frame - C[1]) * C[2], c, p, a, b, t;
+  if (src >= 1) {
+    if (G[0] !== 1) { A[28] = 0; return; } // no Global LFOs here (no Studio): held at Centre
+    var o = 1 + 8 * (src - 1), lfo = src - 1, seconds = frame / A[29], grid = G[o + 4], wave = G[o];
+    if (grid > 0) {
+      var start = Math.floor(beat / grid + 1e-9) * grid;
+      seconds -= ((beat - start) * 60) / Math.max(1, A[30]);
+      beat = start;
+    }
+    c = G[o + 1] >= 0.5 ? beat / G[o + 3] : seconds * G[o + 2];
+    p = c - Math.floor(c);
+    if (wave === 0) a = Math.sin(2 * Math.PI * p);
+    else if (wave === 1) a = p < 0.25 ? 4 * p : p < 0.75 ? 2 - 4 * p : 4 * p - 4;
+    else if (wave === 2) a = 2 * p - 1;
+    else if (wave === 3) a = 1 - 2 * p;
+    else if (wave === 4) a = p < 0.5 ? 1 : -1;
+    else if (wave === 5) { A[31] = c; panRnd(A, lfo); a = A[32]; }
+    else {
+      A[31] = c; panRnd(A, lfo); a = A[32];
+      A[31] = Math.floor(c) + 1; panRnd(A, lfo); b = A[32];
+      t = p * p * (3 - 2 * p);
+      a = a + (b - a) * t;
+    }
+    a = G[o + 6] + G[o + 5] * a;
+    A[28] = a < -1 ? -1 : a > 1 ? 1 : a;
+    return;
+  }
+  if (src < 0) { A[28] = 0; return; } // a source this build doesn't know: held at Centre
+  c = A[3] > 0 ? beat / A[3] + A[6] : A[9] + A[6];
+  p = c - Math.floor(c);
+  if (A[1] === 0) a = Math.sin(2 * Math.PI * p);
+  else if (A[1] === 1) a = p < 0.25 ? 4 * p : p < 0.75 ? 2 - 4 * p : 4 * p - 4;
+  else if (A[1] === 2) { a = 3 * Math.sin(2 * Math.PI * p); a = a < -1 ? -1 : a > 1 ? 1 : a; }
+  else {
+    A[31] = c; panRnd(A, 4); a = A[32];
+    A[31] = Math.floor(c) + 1; panRnd(A, 4); b = A[32];
+    t = p * p * (3 - 2 * p);
+    a = a + (b - a) * t;
+  }
+  A[28] = a;
+}
+/** A point (every 16 samples): the wave, the two poles, the move/balance blend, the gains to glide to (asPanPoint). */
+function panPoint(A, C, G) {
+  panWave(A, C, G);
+  var t = A[5] + A[4] * A[28];
+  t = t < -1 ? -1 : t > 1 ? 1 : t;
+  A[26] = t;
+  var m = A[8];
+  if (A[24] === 0) { A[11] = t; A[12] = t; A[14] = m; }
+  else {
+    var k = A[13];
+    A[11] += (t - A[11]) * k;
+    A[12] += (A[11] - A[12]) * k;
+    if (Math.abs(t - A[11]) < 1e-9) A[11] = t;
+    if (A[11] === t && Math.abs(t - A[12]) < 1e-9) A[12] = t;
+    A[14] += (m - A[14]) * A[15];
+    if (Math.abs(m - A[14]) < 1e-6) A[14] = m;
+  }
+  // the own LFO moves on 16 samples
+  var ph = A[9] + 16 * A[2] / A[29];
+  A[9] = ph >= 1 ? ph - Math.floor(ph) : ph;
+  A[20] = A[16]; A[21] = A[17]; A[22] = A[18]; A[23] = A[19];
+  var q = A[12], gL = 1, gR = 1, w = 1;
+  if (q !== 0) {
+    var th = (q + 1) * 0.7853981633974483;
+    gL = 1.4142135623730951 * Math.cos(th);
+    gR = 1.4142135623730951 * Math.sin(th);
+    w = Math.cos(q * 1.5707963267948966);
+  }
+  var b = A[14];
+  if (b === 0) { A[16] = (gL + w) * 0.5; A[17] = (gL - w) * 0.5; A[18] = (gR - w) * 0.5; A[19] = (gR + w) * 0.5; }
+  else if (b === 1) { A[16] = gL; A[17] = 0; A[18] = 0; A[19] = gR; }
+  else {
+    A[16] = (gL + w) * 0.5 + (gL - (gL + w) * 0.5) * b;
+    A[17] = (gL - w) * 0.5 - (gL - w) * 0.5 * b;
+    A[18] = (gR - w) * 0.5 - (gR - w) * 0.5 * b;
+    A[19] = (gR + w) * 0.5 + (gR - (gR + w) * 0.5) * b;
+  }
+  A[25] = A[16] === 1 && A[17] === 0 && A[18] === 0 && A[19] === 1 && A[20] === 1 && A[21] === 0 && A[22] === 0 && A[23] === 1 ? 1 : 0;
+  A[24] = 1;
+  A[10] = 0;
+}
+function unitPanner(E) {
+  var sr = E.sr, IO = E.IO, D = new Float64Array(2), B = E.B, T = E.T, G = E.L;
+  var O = new Float64Array(3); // 0 on, 1 onT, 2 slept
+  var P = new Float64Array(33), GR = new Float64Array(1);
+  function init() {
+    O.fill(0); P.fill(0);
+    P[2] = 0.1; P[4] = 0.6; P[7] = 0.02; P[29] = sr;
+    P[16] = 1; P[19] = 1; P[20] = 1; P[23] = 1; P[25] = 1;
+    P[13] = 1 - Math.exp(-48 / (P[7] * sr));
+    P[15] = 1 - Math.exp(-48 / (0.02 * sr));
+  }
+  init();
+  function set(k, snap) {
+    var x;
+    if (k === 0) { x = E.V[0] ? 1 : 0; E.V[0] = x; O[2] = 0; O[1] = x; if (snap) O[0] = x; return true; }
+    switch (k) {
+      case 1: x = E.V[0]; if (x !== x) return false; x = Math.round(x); P[0] = x >= 0 && x <= 4 ? x : -1; E.V[0] = P[0]; break;
+      case 2: x = E.V[0]; if (x !== x) return false; x = Math.round(x); if (x < 0 || x > 3) return false; P[1] = x; E.V[0] = x; break;
+      case 3: if (!(E.V[1] = 0.01, E.V[2] = 10, take(E))) return false; P[2] = E.V[0]; break;
+      case 4: if (!(E.V[1] = 0, E.V[2] = 128, take(E))) return false; P[3] = E.V[0]; break;
+      case 5: if (!(E.V[1] = 0, E.V[2] = 1, take(E))) return false; P[4] = E.V[0]; break;
+      case 6: if (!(E.V[1] = -1, E.V[2] = 1, take(E))) return false; P[5] = E.V[0]; break;
+      case 7: if (!(E.V[1] = 0, E.V[2] = 1, take(E))) return false; P[6] = E.V[0]; break;
+      case 8: if (!(E.V[1] = 0.001, E.V[2] = 0.5, take(E))) return false; P[7] = E.V[0]; P[13] = 1 - Math.exp(-48 / (P[7] * sr)); break;
+      case 9: x = E.V[0]; if (x !== x) return false; x = x >= 0.5 ? 1 : 0; P[8] = x; E.V[0] = x; break;
+      default: return false;
+    }
+    if (snap) P[24] = 0;
+    return true;
+  }
+  function settleAll() { settle(O, 0); }
+  function step(i) {
+    D[0] = IO[0]; D[1] = IO[1];
+    O[0] += (O[1] - O[0]) * E.kFast;
+    if (O[1] === 0 && O[0] <= 0.001) { O[2] = 1; GR[0] = P[12] + 2; return; } // fully off: asleep, the input as it is
+    if (P[10] >= 16 || P[24] === 0) { P[27] = B[3] + i; P[30] = T[0]; panPoint(P, B, G); }
+    var j = P[10] + 1;
+    P[10] = j;
+    if (P[25] !== 1) {
+      var xL = D[0], xR = D[1], f = j * 0.0625;
+      var a = P[20] + (P[16] - P[20]) * f, b = P[21] + (P[17] - P[21]) * f;
+      var c = P[22] + (P[18] - P[22]) * f, d = P[23] + (P[19] - P[23]) * f;
+      IO[0] = a * xL + b * xR;
+      IO[1] = c * xL + d * xR;
+    }
+    GR[0] = P[12] + 2;
+    finish(IO, D, O);
+  }
+  var u = unitBase(16, step, set, noop, [O, P], settleAll);
+  u.gr = GR;
+  return u;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Filter (Peter, 2026-12-16; the mockups approved): a bit-identical port of ASTRID's (lib/synth-audio/src/hacks-astrid/
+// mod.js asFilt*: the same state layout F, the same arithmetic in the same order), held to ASTRID's samples by
+// test/filter-parity.test.mjs. The VCF's filters on the whole sound: Ladder, SVF and Punch are ASTRID's AnalogFilterCore
+// (analog-filter.ts) per sample (at still settings ASTRID's own test holds every sample to the core's); Clean is the
+// browser's biquad (Chromium's Set*Params and float loop). A point every 16 samples works out the coefficients and
+// slides them over the next 16 (the core does it once per 128-sample block); the core's end-of-block checks run every
+// 128 samples. The cutoff can move: log2(cutoff) + Depth (octaves) x the wave of its own LFO or a Global LFO (panWave,
+// the Panner's, on the same slots). Cutoff, Resonance, Drive, Morph and Mix glide (20 ms one-poles at the points), the
+// swing 2 ms. A Type or Model change crossfades over 10 ms through a second set of cores. Zero latency; always sleeps
+// when fully bypassed and wakes from silence. k: 0 on, 1 source (-1 none or a later source: still, 0 own LFO, 1-4 Global
+// LFO 1-4), 2 type (0 low, 1 high, 2 band pass), 3 model (0 Clean, 1 Ladder, 2 SVF, 3 Punch), 4 cutoff Hz, 5 resonance
+// (0.1-20), 6 drive (0-100), 7 morph 0-1, 8 mix 0-1, 9 shape, 10 rate Hz, 11 sync beats, 12 depth (octaves).
+// F (ASTRID's A): see mod.js. The cutoff now (Hz) goes out as the meter's third value, for the card's dot.
+function filtClearSet(F, O) {
+  for (var i = O + 14; i < O + 22; i++) F[i] = 0;
+  F[O + 2] = -1;
+}
+/** A set's coefficients (asFiltCoef). */
+function filtCoef(F, O) {
+  var sr = F[29], model = F[O], mode = F[O + 1], cutoff = F[26], resonance = F[16];
+  if (model === 0) {
+    var fq = cutoff / (sr / 2), b0 = 0, b1 = 0, b2 = 0, a0 = 1, a1 = 0, a2 = 0, th, al, cw, be;
+    fq = fq < 0 ? 0 : fq > 1 ? 1 : fq;
+    if (mode === 2) {
+      if (fq > 0 && fq < 1) {
+        var q = resonance > 0 ? resonance : 0;
+        if (q > 0) { th = 3.141592653589793 * fq; al = Math.sin(th) / (2 * q); cw = Math.cos(th); b0 = al; b2 = -al; a0 = 1 + al; a1 = -2 * cw; a2 = 1 - al; }
+        else b0 = 1;
+      }
+    } else if (fq === 1) b0 = mode === 0 ? 1 : 0;
+    else if (fq > 0) {
+      var res = Math.pow(10, 0.05 * resonance);
+      th = 3.141592653589793 * fq; al = Math.sin(th) / (2 * res); cw = Math.cos(th);
+      be = mode === 0 ? (1 - cw) / 2 : (1 + cw) / 2;
+      b0 = be; b1 = mode === 0 ? 2 * be : -2 * be; b2 = be; a0 = 1 + al; a1 = -2 * cw; a2 = 1 - al;
+    } else b0 = mode === 0 ? 0 : 1;
+    var ia = 1 / a0;
+    F[O + 22] = b0 * ia; F[O + 23] = b1 * ia; F[O + 24] = b2 * ia; F[O + 25] = a1 * ia; F[O + 26] = a2 * ia;
+    F[O + 13] = mode !== 2 && resonance > 6 ? Math.pow(10, -(resonance - 6) * 0.4 / 20) : 1;
+    return;
+  }
+  var f = cutoff > 5 ? cutoff : 5;
+  if (f > sr * .45) f = sr * .45;
+  if (!(f === f)) f = 1000;
+  var g1 = Math.tan(Math.PI * f / sr);
+  var r = resonance > 0 ? (resonance < 24 ? resonance : 24) : 0;
+  var shape = (1 - Math.pow(10, -r / 20)) / .9;
+  var drive = F[18], d = drive > 0 ? (drive < 100 ? drive : 100) : 0;
+  var boost = Math.pow(10, d * .24 / 20);
+  var k1, base;
+  if (model === 2) { k1 = 1 / (.7071 * Math.pow(10, r / 20)); base = .5; }
+  else if (model === 1) { k1 = 4.2 * shape; base = 1; }
+  else { k1 = 3.5 * shape; base = .6; }
+  F[O + 8] = base * boost; F[O + 9] = model === 2 ? Math.pow(boost, -.45) : 1;
+  if (F[O + 2] < 0) { F[O + 2] = g1; F[O + 3] = k1; }
+  var g0 = F[O + 2], k0 = F[O + 3];
+  F[O + 4] = g0; F[O + 5] = (g1 - g0) / 16; F[O + 6] = k0; F[O + 7] = (k1 - k0) / 16;
+  F[O + 10] = model === 3 ? 1 / (1.5 * base) : 1 / base;
+  var morph = F[20], m = mode === 1 ? 1 - (morph > 0 ? (morph < 1 ? morph : 1) : 0) : (morph > 0 ? (morph < 1 ? morph : 1) : 0);
+  F[O + 11] = m < .5 ? 1 : 2 - 2 * m; F[O + 12] = m < .5 ? 2 * m : 1;
+  F[O + 2] = g1; F[O + 3] = k1;
+  F[O + 13] = model === 2 && mode !== 2 && resonance - 3 > 6 ? Math.pow(10, -(resonance - 3 - 6) * 0.4 / 20) : 1;
+}
+/** A point (asFiltPoint): the wave, the glides, the cutoff now, a Type or Model change, the coefficients. */
+function filtPoint(F, C, G) {
+  var w = 0;
+  if (F[0] >= 0 && F[4] > 0) { panWave(F, C, G); w = F[28]; }
+  var sw = F[4] * w;
+  F[7] = F[13] + sw;
+  if (F[11] === 0) { F[14] = F[13]; F[8] = sw; F[16] = F[15]; F[18] = F[17]; F[20] = F[19]; F[22] = F[21]; F[23] = F[21]; }
+  else {
+    var k = F[33];
+    F[14] += (F[13] - F[14]) * k;
+    if (Math.abs(F[13] - F[14]) < 1e-9) F[14] = F[13];
+    F[8] += (sw - F[8]) * F[39];
+    if (Math.abs(sw - F[8]) < 1e-9) F[8] = sw;
+    F[16] += (F[15] - F[16]) * k;
+    if (Math.abs(F[15] - F[16]) < 1e-9) F[16] = F[15];
+    F[18] += (F[17] - F[18]) * k;
+    if (Math.abs(F[17] - F[18]) < 1e-9) F[18] = F[17];
+    F[20] += (F[19] - F[20]) * k;
+    if (Math.abs(F[19] - F[20]) < 1e-9) F[20] = F[19];
+    F[23] = F[22];
+    F[22] += (F[21] - F[22]) * k;
+    if (Math.abs(F[21] - F[22]) < 1e-6) F[22] = F[21];
+  }
+  var ph = F[9] + 16 * F[2] / F[29];
+  F[9] = ph >= 1 ? ph - Math.floor(ph) : ph;
+  var f = F[14] === F[13] && F[8] === 0 ? F[12] : Math.pow(2, F[14] + F[8]);
+  F[26] = f < 20 ? 20 : f > 20000 ? 20000 : f;
+  var O = F[36] === 0 ? 40 : 72, P = O === 40 ? 72 : 40;
+  if (F[34] <= 0 && (F[O] !== F[25] || F[O + 1] !== F[24])) {
+    if (F[11] === 0) { F[O] = F[25]; F[O + 1] = F[24]; filtClearSet(F, O); }
+    else { F[P] = F[25]; F[P + 1] = F[24]; filtClearSet(F, P); F[36] = 1 - F[36]; F[34] = F[35]; P = O; O = 112 - O; }
+  }
+  filtCoef(F, O);
+  if (F[34] > 0) filtCoef(F, P);
+  F[11] = 1;
+  F[10] = 0;
+}
+/** One sample (F[5]) through one side (states at S) of the set at O, j samples into the point (asFiltTick). */
+function filtTick(F, O, S, j) {
+  var x = F[5], model = F[O], mode = F[O + 1], y = 0;
+  var s1 = F[S], s2 = F[S + 1], s3 = F[S + 2], s4 = F[S + 3];
+  if (model === 0) {
+    x = Math.fround(x);
+    y = Math.fround(F[O + 22] * x + F[O + 23] * s1 + F[O + 24] * s2 - F[O + 25] * s3 - F[O + 26] * s4);
+    F[S] = x; F[S + 1] = s1; F[S + 2] = y; F[S + 3] = s3;
+    F[5] = y * F[O + 13];
+    return;
+  }
+  var g = F[O + 4] + F[O + 5] * j, k = F[O + 6] + F[O + 7] * j;
+  var pre = F[O + 8], inv = F[O + 10];
+  if (model === 2) {
+    var v0 = x * pre;
+    v0 = v0 < -3 ? -1 : v0 > 3 ? 1 : v0 * (27 + v0 * v0) / (27 + 9 * v0 * v0);
+    v0 *= inv;
+    var a1 = 1 / (1 + g * (g + k)), a2 = g * a1, a3 = g * a2;
+    var v3 = v0 - s2;
+    var v1 = a1 * s1 + a2 * v3, v2 = s2 + a2 * s1 + a3 * v3;
+    s1 = 2 * v1 - s1; s2 = 2 * v2 - s2;
+    var b = s1 * .25;
+    b = b < -3 ? -1 : b > 3 ? 1 : b * (27 + b * b) / (27 + 9 * b * b);
+    s1 = b * 4;
+    if (mode === 2) y = k * v1;
+    else y = F[O + 11] * v2 + F[O + 12] * (v0 - k * v1 - v2);
+  } else {
+    var G1 = g / (1 + g), H = 1 - G1;
+    var S0 = H * (G1 * (G1 * (G1 * s1 + s2) + s3) + s4);
+    var G4 = G1 * G1 * G1 * G1;
+    var xin = model === 1 ? x * (1 + .3 * k) : mode === 0 ? x * (1 + .6 * k) : x;
+    var u = (xin - k * S0) / (1 + k * G4);
+    u *= pre;
+    if (model === 1) u = u < -3 ? -1 : u > 3 ? 1 : u * (27 + u * u) / (27 + 9 * u * u);
+    else u = u < -1 ? -1 : u > 1 ? 1 : 1.5 * u - .5 * u * u * u;
+    u *= inv;
+    var v = (u - s1) * G1; var y1 = v + s1; s1 = y1 + v;
+    v = (y1 - s2) * G1; var y2 = v + s2; s2 = y2 + v;
+    v = (y2 - s3) * G1; var y3 = v + s3; s3 = y3 + v;
+    v = (y3 - s4) * G1; var y4 = v + s4; s4 = y4 + v;
+    y = mode === 0 ? y4 : mode === 1 ? u - 4 * y1 + 6 * y2 - 4 * y3 + y4 : 4 * (y2 - 2 * y3 + y4);
+    y *= model === 1 ? 2 : 1.8;
+  }
+  F[S] = s1; F[S + 1] = s2; F[S + 2] = s3; F[S + 3] = s4;
+  F[5] = Math.fround(y * F[O + 9]) * F[O + 13];
+}
+/** The core's end-of-block checks for one side (asFiltCheck). */
+function filtCheck(F, O, S) {
+  var s1 = F[S], s2 = F[S + 1], s3 = F[S + 2], s4 = F[S + 3];
+  if (F[O] === 0) {
+    if (!(s1 * 0 === 0 && s2 * 0 === 0 && s3 * 0 === 0 && s4 * 0 === 0)) { F[S] = 0; F[S + 1] = 0; F[S + 2] = 0; F[S + 3] = 0; }
+    else if (s1 === 0 && s2 === 0 && (s3 !== 0 || s4 !== 0) && Math.abs(s3) < 1.1754943508222875e-38 && Math.abs(s4) < 1.1754943508222875e-38) { F[S + 2] = 0; F[S + 3] = 0; }
+    return;
+  }
+  if (!(s1 * 0 === 0 && s2 * 0 === 0 && s3 * 0 === 0 && s4 * 0 === 0) || Math.abs(s1) + Math.abs(s2) + Math.abs(s3) + Math.abs(s4) > 1e4) {
+    s1 = 0; s2 = 0; s3 = 0; s4 = 0;
+  }
+  if (Math.abs(s1) < 1e-20) s1 = 0; if (Math.abs(s2) < 1e-20) s2 = 0;
+  if (Math.abs(s3) < 1e-20) s3 = 0; if (Math.abs(s4) < 1e-20) s4 = 0;
+  F[S] = s1; F[S + 1] = s2; F[S + 2] = s3; F[S + 3] = s4;
+}
+function unitFilter(E) {
+  var sr = E.sr, IO = E.IO, D = new Float64Array(2), B = E.B, T = E.T, G = E.L;
+  var O3 = new Float64Array(3); // 0 on, 1 onT, 2 slept
+  var F = new Float64Array(104), GR = new Float64Array(1);
+  function init() {
+    O3.fill(0); F.fill(0);
+    F[0] = -1; F[2] = 0.1; F[4] = 1; F[12] = 2000; F[13] = Math.log2(2000); F[14] = F[13]; F[15] = 1; F[16] = 1;
+    F[21] = 1; F[22] = 1; F[23] = 1; F[25] = 1; F[26] = 2000; F[29] = sr;
+    F[33] = 1 - Math.exp(-16 / (0.02 * sr));
+    F[39] = 1 - Math.exp(-16 / (0.002 * sr));
+    F[35] = Math.round(0.01 * sr);
+    F[40] = 1; F[42] = -1; F[72] = 1; F[74] = -1;
+  }
+  init();
+  function clear() { filtClearSet(F, 40); filtClearSet(F, 72); F[11] = 0; F[34] = 0; }
+  function set(k, snap) {
+    var x;
+    if (k === 0) { x = E.V[0] ? 1 : 0; E.V[0] = x; O3[1] = x; if (snap) O3[0] = x; return true; }
+    switch (k) {
+      case 1: x = E.V[0]; if (x !== x) return false; x = Math.round(x); F[0] = x >= 0 && x <= 4 ? x : -1; E.V[0] = F[0]; break;
+      case 2: x = E.V[0]; if (x !== x) return false; x = Math.round(x); if (x < 0 || x > 2) return false; F[24] = x; E.V[0] = x; break;
+      case 3: x = E.V[0]; if (x !== x) return false; x = Math.round(x); if (x < 0 || x > 3) return false; F[25] = x; E.V[0] = x; break;
+      case 4: if (!(E.V[1] = 20, E.V[2] = 20000, take(E))) return false; x = E.V[0]; if (x !== F[12]) { F[12] = x; F[13] = Math.log2(x); } break;
+      case 5: if (!(E.V[1] = 0.1, E.V[2] = 20, take(E))) return false; F[15] = E.V[0]; break;
+      case 6: if (!(E.V[1] = 0, E.V[2] = 100, take(E))) return false; F[17] = E.V[0]; break;
+      case 7: if (!(E.V[1] = 0, E.V[2] = 1, take(E))) return false; F[19] = E.V[0]; break;
+      case 8: if (!(E.V[1] = 0, E.V[2] = 1, take(E))) return false; F[21] = E.V[0]; break;
+      case 9: x = E.V[0]; if (x !== x) return false; x = Math.round(x); if (x < 0 || x > 3) return false; F[1] = x; E.V[0] = x; break;
+      case 10: if (!(E.V[1] = 0.01, E.V[2] = 10, take(E))) return false; F[2] = E.V[0]; break;
+      case 11: if (!(E.V[1] = 0, E.V[2] = 128, take(E))) return false; F[3] = E.V[0]; break;
+      case 12: if (!(E.V[1] = 0, E.V[2] = 4, take(E))) return false; F[4] = E.V[0]; break;
+      default: return false;
+    }
+    if (snap) { F[11] = 0; F[34] = 0; }
+    return true;
+  }
+  function settleAll() { settle(O3, 0); }
+  function step(i) {
+    D[0] = IO[0]; D[1] = IO[1];
+    O3[0] += (O3[1] - O3[0]) * E.kFast;
+    if (O3[1] === 0 && O3[0] <= 0.001) { O3[2] = 1; GR[0] = F[26]; return; } // fully off: asleep, the input as it is
+    if (O3[2] === 1) { clear(); F[37] = 0; O3[2] = 0; } // woken: from silence (ASTRID's A[38])
+    if (F[10] >= 16 || F[11] === 0) { F[27] = B[3] + i; F[30] = T[0]; filtPoint(F, B, G); }
+    var j = F[10] + 1;
+    F[10] = j;
+    var xL = D[0], xR = D[1], O = F[36] === 0 ? 40 : 72;
+    F[5] = xL; filtTick(F, O, O + 14, j); var wL = F[5];
+    F[5] = xR; filtTick(F, O, O + 18, j); var wR = F[5];
+    if (F[34] > 0) {
+      var P = 112 - O;
+      F[5] = xL; filtTick(F, P, P + 14, j); var oL = F[5];
+      F[5] = xR; filtTick(F, P, P + 18, j); var oR = F[5];
+      var u = F[34] / F[35];
+      u = u * u * (3 - 2 * u);
+      wL = wL + (oL - wL) * u; wR = wR + (oR - wR) * u;
+      F[34] = F[34] - 1;
+    }
+    var n = F[37] + 1;
+    if (n >= 128) { n = 0; filtCheck(F, 40, 54); filtCheck(F, 40, 58); filtCheck(F, 72, 86); filtCheck(F, 72, 90); }
+    F[37] = n;
+    var m = F[23] + (F[22] - F[23]) * j * 0.0625;
+    if (m === 1) { IO[0] = wL; IO[1] = wR; }
+    else { IO[0] = (1 - m) * xL + m * wL; IO[1] = (1 - m) * xR + m * wR; }
+    GR[0] = F[26];
+    finish(IO, D, O3);
+  }
+  var u = unitBase(17, step, set, clear, [O3, F], settleAll);
+  u.gr = GR;
+  return u;
+}
+
 /** A new unit of type code t (UNIT) on env E. Allocates: call on the control path only. */
 function createUnit(E, t) {
   switch (t) {
@@ -2101,6 +2523,8 @@ function createUnit(E, t) {
     case 13: return unitEnsemble(E);
     case 14: return unitGate(E);
     case 15: return unitCrunch(E);
+    case 16: return unitPanner(E);
+    case 17: return unitFilter(E);
   }
   return null;
 }
@@ -2497,8 +2921,8 @@ function createFxDsp(sampleRate, opts) {
 //     it reads the clock once every 4096 loop turns, so a plugin's ordinary loops cost a decrement each.
 // Every buffer is made when the unit is made (on the control path); run() allocates nothing.
 
-/** Plugin unit type codes start here (after the 16 built-in units, UNIT_TYPES). */
-var PLUGIN_BASE = 16;
+/** Plugin unit type codes start here (after the 18 built-in units, UNIT_TYPES). */
+var PLUGIN_BASE = 18;
 /** The most frames a plugin's process() is given at once. */
 var PLUGIN_BLOCK = 128;
 /** Params a plugin may have (the chain's 16 per box, less the on flag). */
@@ -2708,7 +3132,7 @@ var EV_BEAT = -3;     // the beat clock's line-up (Gate): beat v at the event's 
 var EV_FREE = -4;     // the beat clock runs free from the event's frame (the transport stopped)
 var EV_BAR = -5;      // beats per bar (1/8T restarts each bar)
 var MAXK = 16;        // params per box in the event index (b * MAXK + k)
-var NTYPES = 16;
+var NTYPES = 18;
 var MAX_SLOTS = 8;
 var METER_STRIDE = 4; // takeMeter(): uid, input, output, gain reduction per effect
 
@@ -2720,6 +3144,7 @@ var METER_STRIDE = 4; // takeMeter(): uid, input, output, gain reduction per eff
 function createFxChainDsp(sampleRate, opts) {
   var o = opts || {};
   var E = createFxEnv(sampleRate, o);
+  E.slots = true; // units made for this engine may share their code across boxes (units.js delayRetarget)
   var sr = E.sr, IO = E.IO, T = E.T, FC = E.FC;
   var N = o.slots > 0 ? (o.slots < MAX_SLOTS ? Math.floor(o.slots) : MAX_SLOTS) : 3;
   var NB = 2 * N + 2;
@@ -3104,6 +3529,16 @@ function createFxChainDsp(sampleRate, opts) {
     freeRun: function (frame) { return schedule(EV_FREE, 0, frame, 0); },
     /** Beats per bar (default 4): 1/8T restarts the pattern every bar. */
     setBar: function (beats, frame) { return schedule(EV_BAR, beats, frame, 0); },
+    /**
+     * The Studio's Global LFOs for a Panner's From (33 numbers, encodeGlobalLfos; null: none, so a Panner on one holds
+     * at its Centre). Control path: copied in place, from the next block. Every instrument computes them the same way.
+     */
+    setLfos: function (d) {
+      var L = E.L, i, v;
+      L.fill(0);
+      if (d && d.length >= 33) for (i = 0; i < 33; i++) { v = +d[i]; L[i] = v === v ? v : 0; }
+      return true;
+    },
     /** The beat clock (E.B: anchor beat, anchor frame, beats per frame, ..., locked, changes, beats per bar). */
     clock: E.B,
     getTempo: function () { return T[0]; },
@@ -3233,6 +3668,8 @@ class NcFxProcessor extends AudioWorkletProcessor {
       case 'beat': d.setBeat(m.beat, frame); break;
       case 'free': d.freeRun(frame); break;
       case 'bar': d.setBar(m.beats, frame); break;
+      // The Studio's Global LFOs (a Panner's From): 33 numbers, or null.
+      case 'lfos': if (this.slots) d.setLfos(m.d); break;
       case 'clear': d.clear(frame, m.fadeMs); break;
       // Slot chain: add an effect (its params follow as snapped 'ps'), set one param, the order to play.
       case 'add':
