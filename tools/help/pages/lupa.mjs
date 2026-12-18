@@ -43,7 +43,7 @@ export default {
 </dl>
 <h3 id="pass-kinds">Kinds of pass</h3>
 <ul>
-<li><strong>Note passes</strong>: what you played on ASTRID, NYX (and through Layers), or what CALLIOPE played. A newer CALLIOPE pass on the same instrument replaces the older one.</li>
+<li><strong>Note passes</strong>: what you played on ASTRID, NYX (and through LAYLA), or what CALLIOPE played. A newer CALLIOPE pass on the same instrument replaces the older one.</li>
 <li><strong>Pattern passes</strong>: an instrument's own pattern, recorded once and again when it changes. It doesn't replay while that instrument plays its pattern itself.</li>
 <li><strong>Knob passes</strong>: the knobs you moved in a lap. They move again on replay. If you grab a knob yourself, the pass lets go of it until the lap ends.</li>
 <li><strong>Voice passes</strong>: audio from LUCY's mic. See <a href="#voice">Voice passes</a>.</li>

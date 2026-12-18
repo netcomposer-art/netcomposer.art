@@ -15,7 +15,7 @@ Every app is one folder of the monorepo **netcomposer-art/triki** (private until
 | `/calliope/` | CALLIOPE Generator | `apps/calliope` | `node scripts/build-site.mjs` |
 | `/vane/` | VANE Arp | `apps/vane` | `node scripts/build-site.mjs` |
 | `/lfo/` | OLGA LFO | `apps/olga` | `node scripts/build-site.mjs` |
-| `/layers/` | Layers | `apps/layers` | `node scripts/build-site.mjs` |
+| `/layers/` | LAYLA Layers | `apps/layla` | `node scripts/build-site.mjs` |
 | `/aria/` | ARIA Situation | `apps/aria` | `node scripts/build-site.mjs` |
 | `/looper/` | LUPA Looper | `apps/lupa` | `node scripts/build-site.mjs` |
 

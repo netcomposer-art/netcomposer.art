@@ -7,7 +7,7 @@ export default {
   lede: "ASTRID is TRIKI's core synthesizer: two oscillators and a sub, a filter, an amplifier, an arp and up to four effects. It plays pads, strings, leads and bass.",
   body: `
 <h2 id="overview">What it is for</h2>
-<p>Use ASTRID for anything melodic or chordal. Play it from your computer keys or a MIDI keyboard, hold chords and let its arp run them, or let <a href="/help/calliope/">CALLIOPE</a>, <a href="/help/vane/">VANE</a> or <a href="/help/layers/">Layers</a> play it. Every control works without pressing Play.</p>
+<p>Use ASTRID for anything melodic or chordal. Play it from your computer keys or a MIDI keyboard, hold chords and let its arp run them, or let <a href="/help/calliope/">CALLIOPE</a>, <a href="/help/vane/">VANE</a> or <a href="/help/layers/">LAYLA</a> play it. Every control works without pressing Play.</p>
 <p>The page has modules, numbered as on screen: <a href="#keyboard">Keyboard</a> (01, with Presets, Place, the Arp and Output), <a href="#vco">VCO</a> (02), <a href="#vcf">VCF</a> (03), <a href="#vca">VCA</a> (04) and <a href="#hacks">Hacks</a> (05). The <span class="ui">−</span> on a module folds it to a slim bar. On a desktop the whole Keyboard column folds sideways with <span class="ui">‹</span>, so the sound-design modules sit level while a pattern plays.</p>
 <p>In the header: <span class="ui">Master</span> (the final output volume) and <span class="ui">Panic</span> (<kbd>Esc</kbd>), which stops every sounding note.</p>
 
@@ -39,7 +39,7 @@ export default {
 <dd>Save writes this sound over your preset, with an Undo to put the version before it back. On a factory or shared sound it asks for a name. Save as… keeps the sound as a new preset of yours, with a name, category and tags. The name of the loaded preset shows where <span class="ui">Your sound</span> was.</dd>
 </dl>
 <h3 id="library">The library</h3>
-<p>The same library is in every instrument that has one (ASTRID, PETRA, OLIVE, Layers):</p>
+<p>The same library is in every instrument that has one (ASTRID, PETRA, OLIVE, LAYLA):</p>
 <ul>
 <li><strong>Category</strong> and <strong>Search</strong> find a preset.</li>
 <li><strong>All · Factory · Mine · Shared</strong> show presets from one place, with counts. Mine is what you saved; Shared is what you kept from a link (marked NEW until opened).</li>
@@ -174,7 +174,7 @@ export default {
 
 <h2 id="studio">In the Studio and on its own page</h2>
 <ul>
-<li><strong>In the Studio</strong>, ASTRID follows the header's tempo and plays into its own Mix channel. The Studio's Play starts it; a fresh ASTRID has no notes of its own to play until you play it, or CALLIOPE, VANE, Layers or LUPA do.</li>
+<li><strong>In the Studio</strong>, ASTRID follows the header's tempo and plays into its own Mix channel. The Studio's Play starts it; a fresh ASTRID has no notes of its own to play until you play it, or CALLIOPE, VANE, LAYLA or LUPA do.</li>
 <li><strong>On its own page</strong> (<a href="/synth/">/synth/</a>) it has a Tempo slider and its own work, separate from the Studio's. Presets are shared between the two.</li>
 <li>LUPA records what you play on ASTRID and replays it as passes.</li>
 </ul>

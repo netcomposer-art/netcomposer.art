@@ -104,7 +104,7 @@ export default {
 <tr><td>Arp</td><td><a href="/help/vane/">VANE</a>, arp lanes</td><td>No, plays others</td></tr>
 <tr><td>Looper</td><td><a href="/help/lupa/">LUPA</a>, song looper (one per Studio)</td><td>No, replays others</td></tr>
 <tr><td>LFO</td><td><a href="/help/olga/">OLGA</a>, Global LFOs (one per Studio)</td><td>No, moves others</td></tr>
-<tr><td>Layers</td><td><a href="/help/layers/">Layers</a>, one keyboard to several instruments</td><td>No, plays others</td></tr>
+<tr><td>Layers</td><td><a href="/help/layers/">LAYLA</a>, one keyboard to several instruments</td><td>No, plays others</td></tr>
 <tr><td>Situation</td><td><a href="/help/aria/">ARIA</a>, seismometer and phone motion (one per Studio)</td><td>No, moves others</td></tr>
 </tbody>
 </table>
@@ -177,7 +177,7 @@ export default {
 <h3 id="share-scene">A whole Studio</h3>
 <p>Export the Scene from the Scenes panel and send the file. The other person imports it. The file holds settings and patterns, not audio: a NYX pad or LUCY take recorded on your computer does not travel with it.</p>
 <h3 id="share-link">One instrument's sound: links</h3>
-<p>Presets in a library (ASTRID, PETRA, OLIVE and Layers) can be shared as a link. In the instrument's Presets, open a preset's <span class="ui">⋯</span> and choose <span class="ui">Copy link</span>. ASTRID also has Share in its Presets, for the sound you have now. The link is unlisted: anyone with it can open the sound, nobody else finds it. It carries settings only, never audio.</p>
+<p>Presets in a library (ASTRID, PETRA, OLIVE and LAYLA) can be shared as a link. In the instrument's Presets, open a preset's <span class="ui">⋯</span> and choose <span class="ui">Copy link</span>. ASTRID also has Share in its Presets, for the sound you have now. The link is unlisted: anyone with it can open the sound, nobody else finds it. It carries settings only, never audio.</p>
 <p>The link opens the instrument's own page with a bar at the top:</p>
 <dl class="controls">
 <dt>Audition</dt><dd>Plays the shared sound so you can hear it.</dd>
