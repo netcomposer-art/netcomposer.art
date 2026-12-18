@@ -78,6 +78,14 @@
 <p>Click a waveform to open the take large: drag Start and End (with <kbd>⌘</kbd> or <kbd>Ctrl</kbd> to place them freely, <kbd>Shift</kbd> with the arrows to move a bar), set Snap, Normalize and Timing, Reset, and Play the loop.</p>
 <h3 id="zero">Zero snap<a class="anchor" href="#zero" aria-label="Link to this section">#</a></h3>
 <p>With Snap at <span class="ui">Zero</span>, Start and End go where you put them, then move to the nearest zero crossing (within 10 ms). Both sit where the wave rises through zero, so the end of the loop meets its start smoothly: no click at the join. The arrow keys step from crossing to crossing; <kbd>Shift</kbd> still moves a bar.</p>
+<h3 id="micro-loops">Micro-loops and drones<a class="anchor" href="#micro-loops" aria-label="Link to this section">#</a></h3>
+<p>Zoom in far enough and a loop becomes a tone. In the take opened large, zoom goes past 128× to 8k×, then <span class="ui">Samples</span>: one dot per sample. Deep in, the labels are milliseconds.</p>
+<dl class="controls">
+<dt>Start, End, Length</dt><dd>In milliseconds: type a value, or nudge with ◀ ▶ (ten with <kbd>Shift</kbd>). With Snap Off a nudge is one sample; with Zero it is the next rising zero crossing.<span class="range">shortest loop 1 ms (Off or Zero) · a 16th with the other snaps</span></dd>
+<dt>Pitch</dt><dd>Under 50 ms the loop's pitch shows: hertz, the nearest note and cents. A loop is a whole number of samples, so it lands close to a note, not always on it.</dd>
+<dt>Crossfade</dt><dd>Blends the loop's end into the audio just before Start, so the join doesn't click or dip.<span class="range">0 to 50% of the loop</span></dd>
+<dt>Drone</dt><dd>A loop shorter than a 16th runs free as a drone: it ignores the bar and the tempo and plays at its own pitch. Longer loops stay in time with the song. Download and Send to NYX write about two seconds of the drone, so NYX gets a playable note.</dd>
+</dl>
 <h3 id="snippets">Snippets<a class="anchor" href="#snippets" aria-label="Link to this section">#</a></h3>
 <p>In the take opened large, <span class="ui">Snippets</span> keeps up to ten Start–End pairs, so you can try a few cuts before you send one to <a href="/help/nyx/">NYX</a>. They are kept with the take, after a reload and in the Studio's Presets.</p>
 <dl class="controls">
