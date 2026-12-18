@@ -20,13 +20,13 @@ const terms = [
   ["keep", "Keep", "Saving the last minutes of the master as a WAV after you played it, without having pressed Rec."],
   ["lane", "Lane", "One row of a pattern (a drum in PETRA, a pad in NYX), or one arp in VANE. Lanes can have different lengths."],
   ["lap", "Lap", "One time round LUPA's loop. A lap you play into while recording becomes a pass."],
-  ["layer", "Layer", "One of up to four instruments that <a href=\"/help/layers/\">Layers</a> plays from one keyboard."],
+  ["layer", "Layer", "One of up to four instruments that <a href=\"/help/layers/\">LAYLA</a> plays from one keyboard."],
   ["library", "Library", "An instrument's collection of presets (factory, yours and shared), or NYX's shelf of openly licensed sounds."],
   ["lock", "Lock (step lock)", "A setting for one step only: velocity, chance, slice, pitch, condition, direction."],
   ["mix", "Mix", "The Studio's mixer: a strip per instrument, the master and the sends."],
-  ["module", "Module", "A Studio part that makes no sound itself: CALLIOPE, VANE, LUPA, OLGA, Layers, ARIA."],
+  ["module", "Module", "A Studio part that makes no sound itself: CALLIOPE, VANE, LUPA, OLGA, LAYLA, ARIA."],
   ["nc-sync", "NC Sync", "How TRIKI's standalone pages, open in several tabs of one browser, share one beat. One leads the clock, the others follow; Tap to join brings one in on the next bar. In the Studio there is one clock and NC Sync isn't needed."],
-  ["notes-bus", "Notes", "What CALLIOPE, VANE, Layers and LUPA send to instruments: notes on the Studio clock, sent ahead so they land exactly on time."],
+  ["notes-bus", "Notes", "What CALLIOPE, VANE, LAYLA and LUPA send to instruments: notes on the Studio clock, sent ahead so they land exactly on time."],
   ["pass", "Pass", "One recorded layer in <a href=\"/help/lupa/#passes\">LUPA</a>: notes, a pattern, knob moves or a voice. It replays every lap."],
   ["place", "Place", "Where you are on Earth, measured from Shelter Island, colouring ASTRID and VANE. It belongs to your browser, never to a song or link."],
   ["preset", "Preset", "One instrument's whole sound (and for drums and bass, its pattern), saved by name in its library. A Scene holds one per instrument."],
@@ -71,7 +71,7 @@ ${terms.map(([id, t, d]) => `<dt id="${id}">${t}</dt><dd>${d}</dd>`).join("\n")}
 <tr><td><a href="/help/vane/">VANE</a></td><td>Arp</td><td><a href="/vane/">/vane/</a></td></tr>
 <tr><td><a href="/help/lupa/">LUPA</a></td><td>Looper</td><td><a href="/looper/">/looper/</a></td></tr>
 <tr><td><a href="/help/olga/">OLGA</a></td><td>LFO (the Global LFOs)</td><td><a href="/lfo/">/lfo/</a></td></tr>
-<tr><td><a href="/help/layers/">Layers</a></td><td>One keyboard, every instrument</td><td><a href="/layers/">/layers/</a></td></tr>
+<tr><td><a href="/help/layers/">LAYLA</a></td><td>Layers (one keyboard, every instrument)</td><td><a href="/layers/">/layers/</a></td></tr>
 <tr><td><a href="/help/aria/">ARIA</a></td><td>Situation</td><td><a href="/aria/">/aria/</a></td></tr>
 </tbody>
 </table>

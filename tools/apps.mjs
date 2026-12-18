@@ -74,12 +74,13 @@ export const APPS = {
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },
-  // The Studio's Layers module (no sound of its own): one keyboard plays up to four instruments at once, each at its
-  // own octave, semitones, keys and level (Peter, 2026-12-04). Only when the player adds it.
+  // LAYLA, the Studio's Layers module (no sound of its own): one keyboard plays up to four instruments at once, each at
+  // its own octave, semitones, keys and level (Peter, 2026-12-04; named LAYLA 2026-12-15, key and /layers/ kept).
+  // Only when the player adds it.
   layers: {
-    name: "Layers",
+    name: "LAYLA Layers",
     repo: "netcomposer-art/triki",
-    dir: "apps/layers",
+    dir: "apps/layla",
     build: ["node", "scripts/build-site.mjs"],
     out: "dist",
   },

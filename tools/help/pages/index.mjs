@@ -16,7 +16,7 @@ export default {
 <title id="fig-flow-t">Modules send notes or signals to instruments; instruments play into their Mix channels; the channels meet at the master.</title>
 <text class="t-sub" x="0" y="16">Modules</text>
 <rect class="box-sub" x="0" y="28" width="150" height="34"/><text class="t" x="12" y="50">CALLIOPE · VANE</text>
-<rect class="box-sub" x="0" y="72" width="150" height="34"/><text class="t" x="12" y="94">LUPA · Layers</text>
+<rect class="box-sub" x="0" y="72" width="150" height="34"/><text class="t" x="12" y="94">LUPA · LAYLA</text>
 <rect class="box-sub" x="0" y="116" width="150" height="34"/><text class="t" x="12" y="138">ARIA · OLGA</text>
 <text class="t-sub" x="220" y="16">Instruments</text>
 <rect class="box" x="220" y="28" width="170" height="122"/>
@@ -52,7 +52,7 @@ export default {
 <li><a href="/help/vane/">VANE · Arp</a><span>Up to four arp lanes that never restart, a Drone lane and the Catcher.</span></li>
 <li><a href="/help/lupa/">LUPA · Looper</a><span>Jam in laps; every lap becomes a pass. Sections, songs, MIDI export.</span></li>
 <li><a href="/help/olga/">OLGA · LFO</a><span>Four Global LFOs that every instrument can use.</span></li>
-<li><a href="/help/layers/">Layers</a><span>One keyboard plays up to four instruments at once.</span></li>
+<li><a href="/help/layers/">LAYLA · Layers</a><span>One keyboard plays up to four instruments at once.</span></li>
 <li><a href="/help/aria/">ARIA · Situation</a><span>A live seismometer and your phone's motion as signals.</span></li>
 <li><a href="/help/effects/">Effects</a><span>Every Hack and Mix insert, and what each control does.</span></li>
 <li><a href="/help/glossary/">Glossary</a><span>The words TRIKI uses, in one place.</span></li>

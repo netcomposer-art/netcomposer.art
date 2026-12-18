@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Copies a built app into this site: synth/ (ASTRID), rhythm/ (Rhythm), bass/ (Bass), studio/ (Studio), lucy/ (LUCY),
-// nyx/ (NYX), calliope/ (CALLIOPE, the Studio's note generator), vane/ (VANE, the Studio's arp module), lfo/ (the Studio's Global LFOs), layers/ (the Studio's Layers module), aria/ (ARIA, the Studio's Situation module), looper/
+// nyx/ (NYX), calliope/ (CALLIOPE, the Studio's note generator), vane/ (VANE, the Studio's arp module), lfo/ (the Studio's Global LFOs), layers/ (LAYLA, the Studio's Layers module), aria/ (ARIA, the Studio's Situation module), looper/
 // (the Studio's Looper).
 //
 //   node tools/pull-app.mjs <synth|rhythm|bass|studio|lucy|nyx|calliope|vane|lfo|layers|aria|looper> --from <path to a clone of netcomposer-art/triki at the commit to ship>

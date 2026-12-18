@@ -2954,6 +2954,46 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
 .nc-ui-switch[aria-checked="true"] { color: var(--nc-ui-text); border-bottom-color: var(--nc-ui-accent); }
 .nc-ui-switch:hover { color: var(--nc-ui-text); border-bottom-color: var(--nc-ui-text); }
 .nc-ui-switch:focus-visible { outline: var(--nc-ui-focus-width) solid var(--nc-ui-focus-ring); outline-offset: var(--nc-ui-control-gap); }
+/* A number to type or nudge (nudge-field.js; LUCY's Start, End and Length in ms): ◀ [value unit] ▶. The arrows are
+   quiet icons with small corners (no pills); the value sits on a hairline that takes the accent while it is typed in. */
+.nc-nudge { display: inline-flex; align-items: center; gap: var(--nc-ui-slot-gap); white-space: nowrap; }
+.nc-nudge-step {
+  width: calc(var(--nc-ui-control-gap) * 4);
+  height: calc(var(--nc-ui-control-gap) * 6);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nc-ui-slot-radius);
+  background: transparent;
+  color: var(--nc-ui-text-sub);
+  font-size: var(--nc-ui-readout-size-small);
+  line-height: 1;
+  cursor: pointer;
+}
+.nc-nudge-step:hover { color: var(--nc-ui-text); background: var(--nc-ui-divider); }
+.nc-nudge-step:disabled { color: var(--nc-ui-divider); background: transparent; cursor: default; }
+.nc-nudge-step:focus-visible { outline: var(--nc-ui-focus-width) solid var(--nc-ui-focus-ring); outline-offset: 0; }
+.nc-nudge-field {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--nc-ui-control-gap);
+  padding: var(--nc-ui-slot-gap) var(--nc-ui-control-gap);
+  border-bottom: var(--nc-ui-hairline) solid var(--nc-ui-divider);
+  font-family: var(--nc-ui-font-readout);
+  font-size: var(--nc-ui-readout-size);
+}
+.nc-nudge-field:focus-within { border-bottom-color: var(--nc-ui-accent); }
+.nc-nudge-input {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nc-ui-text);
+  font: inherit;
+  text-align: right;
+}
+.nc-nudge-input:focus { outline: none; }
+.nc-nudge-input:disabled { color: var(--nc-ui-text-sub); }
+.nc-nudge-unit { font-style: normal; color: var(--nc-ui-text-sub); font-size: var(--nc-ui-readout-size-small); }
 .nc-ui-switch-text { display: inline-grid; }
 .nc-ui-switch-text > span { grid-area: 1 / 1; }
 /* ON reads bold (Peter, 2026-11-01: "Hack OFF/ON. ON should be bold"). The word is always bold, shown or not, so the
@@ -3037,6 +3077,18 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
   text-overflow: ellipsis;
 }
 .nc-note[data-nc-tone="danger"] { color: var(--nc-ui-danger); }
+/* In an FX card that scrolls (a tall one, the Filter's on its own LFO), a note keeps its line instead of shrinking away. */
+.nc-ui-fx > .nc-note { flex-shrink: 0; }
+/* A curve that needs no name on screen (`bare`, the Filter's): the label stays for screen readers, the curve takes the row. */
+.nc-field[data-nc-bare] > .nc-label {
+  position: absolute;
+  width: var(--nc-ui-hairline);
+  height: var(--nc-ui-hairline);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nc-field[data-nc-bare] > .nc-label + .nc-canvas { min-width: 100%; }
 .nc-knob {
   width: var(--nc-ui-knob-size);
   height: var(--nc-ui-knob-size);

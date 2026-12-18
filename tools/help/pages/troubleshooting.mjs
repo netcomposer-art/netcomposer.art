@@ -20,7 +20,7 @@ export default {
 <p>The <a href="/help/studio/#load-meter">Load</a> meter in the header shows how busy the audio is. It appears from 60%. When it reads Busy or Overloaded:</p>
 <ul>
 <li>Remove an instrument you aren't using, or an effect. Reverb, Phaser and Drive cost the most.</li>
-<li>Fewer voices: ASTRID's Unison 4, OLIVE Deep's Stack 5 and four Layers on a chord multiply the work.</li>
+<li>Fewer voices: ASTRID's Unison 4, OLIVE Deep's Stack 5 and four LAYLA layers on a chord multiply the work.</li>
 <li>Close other heavy tabs and apps.</li>
 </ul>
 

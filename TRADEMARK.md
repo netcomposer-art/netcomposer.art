@@ -3,7 +3,7 @@
 The code of TRIKI is open source. The names are not.
 
 TRIKI and NetComposer, the instrument and module names (ASTRID, PETRA,
-OLIVE, NYX, LUCY, LUPA, CALLIOPE, VANE, ARIA, OLGA) and their logos are
+OLIVE, NYX, LUCY, LUPA, CALLIOPE, VANE, ARIA, OLGA, LAYLA) and their logos are
 trademarks of Peter Semmelhack. The software licenses (AGPL-3.0, MIT,
 CC BY-SA) do not grant any right to use them.
 

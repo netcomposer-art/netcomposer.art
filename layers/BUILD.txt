@@ -1,6 +1,6 @@
-app: Layers
+app: LAYLA Layers
 repo: netcomposer-art/triki
-path: apps/layers
-commit: 65ec997b61cccb9f0a52bfcb219d66e5a3eb1bd0
-built: 2026-12-15T18:26:21.690Z
+path: apps/layla
+commit: b98af18f73bb7c34b84e1ff32dd07ac92b6a2da9
+built: 2026-12-18T19:18:38.782Z
 base: /layers/
