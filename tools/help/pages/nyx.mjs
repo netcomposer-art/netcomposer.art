@@ -108,7 +108,7 @@ export default {
 <dt>From</dt><dd>The master mix, or one instrument's channel.</dd>
 <dt>Grab</dt><dd>Copies the bars that just played, cut on the bar lines (the music must be playing). One bar is cut into 16 slices with every step on; longer grabs are sliced at the hits. It asks before replacing a pad that has a sound.</dd>
 <dt>Take</dt><dd>Records the source onto the pad in whole bars until you press again, up to four minutes. Takes of up to 8 bars loop.</dd>
-<dt>Undo</dt><dd>Puts back what a Grab, Take, sent take, Library load or Build kit replaced. <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd> does the same.</dd>
+<dt>Undo</dt><dd>Puts back what a Grab, Take, sent take, sent snippets (all of them at once), Library load or Build kit replaced. <kbd>⌘Z</kbd> / <kbd>Ctrl+Z</kbd> does the same.</dd>
 </dl>
 <p>LUCY can also send a take to a NYX pad (see <a href="/help/lucy/#send">LUCY</a>).</p>
 
