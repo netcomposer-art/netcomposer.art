@@ -1,7 +1,7 @@
 app: PETRA Rhythm
 repo: netcomposer-art/triki
 path: apps/petra
-commit: 2133f8b8695fe37f4e20f03fefe7c1911f28a59a
-built: 2026-12-18T16:03:08.493Z
+commit: 96fdb1b28b2f5e7dde953528ff4273d9fd86c6f8
+built: 2026-12-21T23:02:31.490Z
 base: /rhythm/
 pages: main

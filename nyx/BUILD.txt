@@ -1,6 +1,6 @@
 app: NYX Sampler
 repo: netcomposer-art/triki
 path: apps/nyx
-commit: 51f612f9ea95e269683dc889d97813e5756f0df7
-built: 2026-12-21T03:17:54.607Z
+commit: 96fdb1b28b2f5e7dde953528ff4273d9fd86c6f8
+built: 2026-12-21T23:02:50.506Z
 base: /nyx/
