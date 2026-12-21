@@ -75,7 +75,7 @@ export default {
 <dt>1 to 0</dt><dd>Click a number (or press its key) and Start and End jump there. While the loop plays, it switches when the loop ends, so it stays in time; click again to switch at once.</dd>
 <dt>Shift and Option</dt><dd><kbd>Shift</kbd>-click saves Start and End over a slot; <kbd>Option</kbd>-click (<kbd>Alt</kbd>) clears it. Clicking an empty slot saves there.</dd>
 </dl>
-<p>The numbers over the waveform show where each snippet is. Send to NYX sends whatever Start and End are set, so recall a snippet, play it, then send it, or send them all at once with <a href="#send">All snippets</a>.</p>
+<p>A slot holding a snippet is filled; an empty one is dashed. The numbers over the waveform show where each snippet is. Send to NYX sends whatever Start and End are set, so recall a snippet, play it, then send it, or send them all at once with <a href="#send">All snippets</a>.</p>
 <h3 id="undo">Undo for Start and End</h3>
 <p>Try Start and End as many ways as you like: <span class="ui">Undo</span> puts the last move back, and <span class="ui">Redo</span> puts it forward again. In the take opened large they sit at the foot; hover Undo and a dashed line shows where the marker goes back to. On a take's card, a quiet Undo shows next to ⋯ while there is something to undo. <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) is Undo and <kbd>Shift</kbd> with it is Redo.</p>
 <p>One step is a whole drag, one arrow press (held or not), Home or End, a double-click, Reset, or a snippet recall. Undoing a recall that is waiting for the loop's end cancels it. Each take remembers its last 50 steps until you reload the page or load a Scene.</p>
@@ -87,7 +87,7 @@ export default {
 <dt>Fitting</dt><dd>The take keeps the whole file, padded to the next whole bar: a 30 s file at 120 BPM is a 15-bar take. Files longer than 64 bars are cut at 64, and the line under Takes says so; a very large file gets a short warning, since it uses that much of this browser's storage and memory. End is set to the nearest whole bar, so it loops in time; move Start and End like any take's.</dd>
 </dl>
 <h3 id="send">Send to the Sampler</h3>
-<p><span class="ui">Send</span> copies the take's region, as it plays, onto a NYX pad: the next empty pad, or one you choose, with an optional name. A region of a bar or more is fitted to whole bars. If the pad has a sample, NYX asks first, and Undo in NYX puts it back. With no NYX in the Studio, Send adds one and puts the take on its pad 1. The take stays in LUCY.</p>
+<p><span class="ui">Send</span> copies the take's region, as it plays, onto a NYX pad: the next empty pad, or one you choose, with an optional name. It sends what you hear: Start to End at the Studio's tempo, with Timing and the crossfade, through the Hacks. Whole bars loop on NYX's grid; any other length lands as it is. If the pad has a sample, NYX asks first, and Undo in NYX puts it back. With no NYX in the Studio, Send adds one and puts the take on its pad 1. The take stays in LUCY.</p>
 <p>In the take opened large, Send to NYX can also send <span class="ui">All snippets</span>: every saved snippet, in key order (1 to 9, then 0), each as its own region. <span class="ui">Add to empty pads</span> skips pads that hold a sound; if there isn't room it sends what fits and lists the rest. <span class="ui">Overwrite from Pad 1</span> replaces pads 1 onward. Pads are named after the take and the key (Take 1 · 4), no steps are turned on, NYX asks once before replacing, and one Undo in NYX puts every pad back.</p>
 
 <h2 id="hacks">Hacks</h2>
