@@ -72,7 +72,8 @@ export default {
 <li><strong>Click</strong> a tab to show that instrument below the Mix.</li>
 <li><strong>Drag</strong> its <span class="ui">⠿</span> to move tab and strip together, or press <kbd>Alt+←</kbd> / <kbd>Alt+→</kbd>.</li>
 <li><strong>Double-click</strong> to rename it (up to 20 characters; Enter keeps it, Escape cancels, empty goes back to the default name).</li>
-<li><strong>Right-click</strong> (touch and hold on a phone) for Shade (one of eight greys, or the default alternation), Minimize strip, Rename and Move.</li>
+<li><strong>Right-click</strong> (touch and hold on a phone) for Shade (one of eight greys, or the default alternation), Minimize strip, Rename, Duplicate and Move.</li>
+<li><strong>Duplicate</strong> (in the right-click menu) adds a copy of the channel next to it: the same sound, patterns, audio and mix. Its audio is its own copy. The copy starts unmuted and not soloed, and MIDI and the computer keys still play only the instrument shown.</li>
 <li><strong>×</strong> removes the instrument from the Studio.</li>
 </ul>
 <p>A minimized strip folds sideways to a narrow column with mute, solo and its meter; its tab shows a short name such as <span class="ui">Sa 2</span>. It keeps playing at the same level. Right-click its tab and choose Expand strip to open it again.</p>
