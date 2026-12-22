@@ -1,7 +1,7 @@
 repo: netcomposer-art/triki
 path: packages/nc-ui
-commit: 96fdb1b28b2f5e7dde953528ff4273d9fd86c6f8
+commit: 017700fa5933116d0fc961656b2f9632f02d3926
 branch: HEAD
 version: 0.2.0
-date: 2026-12-21T23:02:19.295Z
+date: 2026-12-22T02:25:07.030Z
 base: /nc-ui/
