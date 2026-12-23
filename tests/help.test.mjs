@@ -45,7 +45,7 @@ test("the anchors the Studio can deep-link to exist", () => {
     lucy: ["transport", "input", "takes", "hacks"],
     calliope: ["mode", "chord", "pads", "rhythm", "targets"],
     vane: ["lanes", "drone", "catcher", "modulation"],
-    lupa: ["jam", "setup", "passes", "voice", "sections"],
+    lupa: ["jam", "setup", "passes", "edit", "voice", "sections"],
     olga: ["lfo"],
     layers: ["layer", "presets"],
     aria: ["station", "signals", "phone"],

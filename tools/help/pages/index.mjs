@@ -50,7 +50,7 @@ export default {
 <li><a href="/help/lucy/">LUCY · Audio</a><span>Record loops from your mic, your computer or the Studio's master.</span></li>
 <li><a href="/help/calliope/">CALLIOPE · Generator</a><span>Chord pads, progressions, rhythm styles and an arp that play other instruments.</span></li>
 <li><a href="/help/vane/">VANE · Arp</a><span>Up to four arp lanes that never restart, a Drone lane and the Catcher.</span></li>
-<li><a href="/help/lupa/">LUPA · Looper</a><span>Jam in laps; every lap becomes a pass. Sections, songs, MIDI export.</span></li>
+<li><a href="/help/lupa/">LUPA · Looper</a><span>Play in laps; every lap becomes a pass you can edit. Sections, songs, MIDI export.</span></li>
 <li><a href="/help/olga/">OLGA · LFO</a><span>Four Global LFOs that every instrument can use.</span></li>
 <li><a href="/help/layers/">LAYLA · Layers</a><span>One keyboard plays up to four instruments at once.</span></li>
 <li><a href="/help/aria/">ARIA · Situation</a><span>A live seismometer and your phone's motion as signals.</span></li>

@@ -3,44 +3,44 @@ export default {
   nav: "LUPA · Looper",
   title: 'LUPA <span class="kind">/ Looper</span>',
   description:
-    "LUPA, TRIKI's song looper: jam in laps, every lap becomes a pass; Play and Record, Setup, passes, sections and the song, voice passes, merge and groups, and MIDI export.",
+    "LUPA, TRIKI's song looper: jam in laps, every lap becomes a pass; the bar across the top, passes and their editor, sections and the song, voice passes, merge and groups, and MIDI export.",
   lede: "LUPA works like a tape loop that goes round and round. You add something each time around; every lap you play into becomes a pass that replays through the same instrument.",
   body: `
 <h2 id="overview">What it is for</h2>
-<p>Building a song by playing, not by editing. Start the loop, play ASTRID, NYX or CALLIOPE, and on the next lap you hear it back while you add the next part. Mute, solo, star and undo passes as you go. Group passes into sections (Intro, Verse, Chorus) and record the order you play them in as the song.</p>
+<p>Building a song by playing. Start the loop, play ASTRID, NYX or CALLIOPE, and on the next lap you hear it back while you add the next part. Mute, solo, star and undo passes as you go, and click a pass to change what is in it. Group passes into sections (Intro, Verse, Chorus) and record the order you play them in as the song.</p>
 <p>Add LUPA from the Mix's Add list (Looper); there is one per Studio. With LUPA in the Studio, the Studio's Play can run LUPA's song: see <a href="/help/studio/#play-mode">What Play plays</a>. Everything stays in this browser.</p>
 
-<h2 id="jam">Jam: Play and Record</h2>
+<h2 id="jam">Play and Record</h2>
+<p>The bar across the top holds everything that runs the loop, and it stays there while you scroll. Hover over any part of it for a hint.</p>
 <dl class="controls">
+<dt>Start · Stop</dt><dd>Starts the loop. In Play it starts at once. In Record (an empty song always records) it uses Count-in or Wait, as set, then every lap is a pass. <kbd>Space</kbd> anywhere. Stop stops the Studio; a lap you were in is kept if it has notes.</dd>
 <dt>Play · Record</dt><dd><span class="ui">Play</span>: the loop plays and you can try things on any instrument; nothing is recorded. <span class="ui">Record</span>: every lap from the next bar 1 becomes a pass (pressed in a lap's first beat, that lap). <kbd>Shift+Space</kbd> anywhere switches to Record. Press Play to stop recording at once: the lap so far is kept.</dd>
-<dt>Start</dt><dd>Starts the loop. In Play it starts at once. In Record (an empty song always records) it uses Count-in or Wait, as set, then every lap is a pass. <kbd>Space</kbd> anywhere.</dd>
-<dt>Stop</dt><dd>Stops the Studio. A lap you were in is kept if it has notes.</dd>
-<dt>Undo · Redo</dt><dd>Undo drops this lap if it has notes, else the last pass. Redo brings back what Undo took. <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd>, anywhere.</dd>
+<dt>Bar</dt><dd>Where the loop is, for example <span class="ui">3 / 8</span>, with a thin line for the lap. The words beside it say what is happening: the section playing, a count-in, waiting, or the pass being recorded.</dd>
+<dt>Metronome</dt><dd>The metronome button turns the click on or off: filled is on, and its needle swings with the beat. The slider beside it is the click's volume (on a phone it is in Setup). The click is never in Rec, Keep or an export.<span class="range">default 50%</span></dd>
+<dt>Undo · Redo</dt><dd>Undo drops this lap if it has notes, else takes back your last edit or the last pass. Redo brings back what Undo took. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
 </dl>
-<p>The ring shows where the loop is, for example <span class="ui">3 / 8</span> and the pass being recorded.</p>
 
 <h2 id="setup">Setup</h2>
+<p>On the right of the bar. On a phone it folds to one line; tap <span class="ui">Setup</span> to open it.</p>
 <dl class="controls">
 <dt>Tempo</dt><dd>The song's tempo: the Studio's. It locks once Pass 1 exists.</dd>
 <dt>Length</dt><dd>How long one lap is. Locked once Pass 1 exists.<span class="range">1 to 32 bars · default 8</span></dd>
 <dt>Time</dt><dd>The song's time signature. Length, the click, Wait, shifting and Export MIDI follow it.<span class="range">2/4 to 9/4 · default 4/4</span></dd>
-<dt>Start</dt><dd>How a recording begins. <span class="ui">Count-in</span>: one bar of clicks, counted over every tab, then the pass. <span class="ui">Wait</span>: it waits for the first sound from any instrument, and the loop starts on that beat. In Play, Start is off and the loop starts at once. A first note played a little early (up to 150 ms, never more than a 16th) counts for the first beat.</dd>
+<dt>Recording starts</dt><dd>How a recording begins. <span class="ui">Count-in</span>: one bar of clicks, counted over every tab, then the pass. <span class="ui">No count-in</span>: at once. <span class="ui">Wait</span>: it waits for the first sound from any instrument, and the loop starts on that beat. In Play it is greyed: the loop starts at once. A first note played a little early (up to 150 ms, never more than a 16th) counts for the first beat.</dd>
 <dt>Instruments</dt><dd><span class="ui">Sit out</span>: only your passes, the click and what you play. <span class="ui">Play along</span>: every instrument's own pattern plays under the song.</dd>
-<dt>Metronome · Click</dt><dd>A click on every beat while you jam, and its volume. It is never in Rec, Keep or an export.<span class="range">default 50%</span></dd>
-<dt>Quantize · Strength</dt><dd>Moves notes onto the grid when they replay (Off, 1/4, 1/8, 1/8T, 1/16, 1/32), and how far (50, 75 or 100%). Off plays them as you played them. Passes always keep what you played.</dd>
+<dt>Quantize · Strength</dt><dd>Moves notes onto the grid when they replay (Off, 1/4, 1/8, 1/8T, 1/16, 1/32), and how far (Strength, shown when Quantize is on: 50, 75 or 100%). It is for every pass that has no Quantize of its own. Off plays them as you played them. Passes always keep what you played.</dd>
 </dl>
 
 <h2 id="passes">Passes</h2>
-<p>Each pass is a row with its instrument's tag, an activity strip and its controls. Up to 32 passes; when it is full, delete one to record.</p>
+<p>Each pass is a row: its name and instrument, a picture of what is in it, and its controls. Click it to <a href="#edit">open it</a>. Up to 32 passes; when it is full, delete one to record.</p>
 <dl class="controls">
 <dt>M · S</dt><dd>Mute or solo the pass at once. Mute wins over solo.</dd>
 <dt>Volume</dt><dd>This pass's level. Notes play softer as it goes down.</dd>
 <dt>☆</dt><dd>Star the passes you like. <span class="ui">Clear unstarred</span> deletes the rest.</dd>
-<dt>Q · Strength</dt><dd>The pass's own quantize. <span class="ui">Q · Song</span> follows the Setup; <span class="ui">Q 1/16</span> is its own grid. Notes move on replay; the pass keeps what you played.</dd>
 <dt>Repeat</dt><dd>A pass shorter than the song: <span class="ui">×N</span> repeats it to fill the song; <span class="ui">once</span> plays it once.</dd>
-<dt>Shift</dt><dd>Moves the pass a bar earlier or later, wrapping at the song's end.</dd>
 <dt>Delete</dt><dd>Deletes the pass. Undo brings it back.</dd>
 </dl>
+<p>What you set in a pass's editor shows in small words under its name: its own quantize, half or double speed, reversed, trimmed, edited.</p>
 <h3 id="pass-kinds">Kinds of pass</h3>
 <ul>
 <li><strong>Note passes</strong>: what you played on ASTRID, NYX (and through LAYLA), or what CALLIOPE played. A newer CALLIOPE pass on the same instrument replaces the older one.</li>
@@ -49,11 +49,38 @@ export default {
 <li><strong>Voice passes</strong>: audio from LUCY's mic. See <a href="#voice">Voice passes</a>.</li>
 </ul>
 <h3 id="select">Select, merge and group</h3>
-<p>Click a pass to select it; Shift-click adds more. With more than one selected:</p>
+<p><kbd>Shift</kbd>-click a pass to select it, and the next ones to add them. On a phone, tap <span class="ui">Select</span>, then the passes. <kbd>Esc</kbd> clears. With more than one selected:</p>
 <dl class="controls">
-<dt>Merge</dt><dd>Note passes of the same instrument, heard and in the same sections, become one pass that plays exactly as they did. <span class="ui">Split</span> brings them back any time later.</dd>
+<dt>Merge</dt><dd>Note passes of the same instrument, heard and in the same sections, become one pass that plays exactly as they did. <span class="ui">Split</span>, in the merged pass's editor, brings them back any time later.</dd>
 <dt>Group</dt><dd>Puts the selected passes under one name. Fold a group to save space; it plays as before. A group has its own mute, solo and level on top of each pass's own. Ungroup leaves the passes as they were.</dd>
 </dl>
+
+<h2 id="edit">Editing a pass</h2>
+<p>Click a pass and it opens large, in its instrument's colour, while the loop goes on. <span class="ui">‹ ›</span> goes to the pass before or after; <span class="ui">Done</span> or <kbd>Esc</kbd> goes back to the list. Click the name to rename the pass. Every change is one Undo, and <span class="ui">Back to as played</span> brings back the recording as it was.</p>
+<h3 id="edit-notes">Notes and drum hits</h3>
+<dl class="controls">
+<dt>Move</dt><dd>Drag a note in time or to another pitch, or a hit to another drum. Alt-drag (Option on a Mac) copies. <kbd>←</kbd> <kbd>→</kbd> move by the grid, <kbd>↑</kbd> <kbd>↓</kbd> by a semitone (with <kbd>Shift</kbd>, an octave).</dd>
+<dt>Length</dt><dd>Drag a note's right edge.</dd>
+<dt>Velocity</dt><dd>Drag the bars under the notes, or use Velocity for what is selected.</dd>
+<dt>Add · remove</dt><dd>Double-click an empty spot to add, a note to remove it. <span class="ui">Draw</span> adds with one press. <kbd>Delete</kbd> removes what is selected.</dd>
+<dt>Select</dt><dd>Click, Shift-click, drag a box, or <kbd>⌘A</kbd>.</dd>
+</dl>
+<p>While the loop is stopped, or in <span class="ui">Alone</span>, a note you click, add or move to another pitch is heard. <span class="ui">With the loop</span> plays the whole song as you edit; <span class="ui">Alone</span> plays only this pass.</p>
+<h3 id="snap-quantize">Snap or Quantize?</h3>
+<dl class="controls">
+<dt>Snap to</dt><dd>Only for your hand: what you drag or draw lands on this grid. It changes nothing you don't touch. Hold <kbd>⌘</kbd> or <kbd>Ctrl</kbd> to ignore it.</dd>
+<dt>Quantize · Strength</dt><dd>For the whole pass, as it plays: every note moves to the grid, by 50, 75 or 100%. <span class="ui">Song</span> follows Setup's Quantize; anything else is this pass's own. A dashed outline shows where you played it. Off plays it as it was.</dd>
+</dl>
+<h3 id="whole-pass">The whole pass</h3>
+<dl class="controls">
+<dt>Move</dt><dd>The pass a bar earlier or later, wrapping at the song's end.</dd>
+<dt>Timing</dt><dd>A little early or late, to push or lay back.<span class="range">−80 to 80 ms</span></dd>
+<dt>Speed</dt><dd><span class="ui">Half</span> plays the notes half as fast, so the pass takes twice as long to go round: a 4-bar pass lasts two laps. <span class="ui">Double</span> plays them twice as fast, so it plays twice each lap. A note beside the name says so while either is on. <span class="ui">Normal</span> is exactly as before. Half counts from Start, or from where a section begins. For notes and hits.</dd>
+<dt>Transpose</dt><dd>Every note up or down.<span class="range">−24 to 24 semitones</span></dd>
+<dt>Plays on</dt><dd>Which instrument plays the pass.</dd>
+</dl>
+<h3 id="edit-knobs">Knob passes</h3>
+<p>The knob's moves as a curve. Drag a point; double-click adds or removes one. <span class="ui">Between</span> says how it goes from point to point: As played, Smooth or Steps.</p>
 
 <h2 id="voice">Voice passes</h2>
 <p><span class="ui">+ Voice</span> records the next whole loop from <a href="/help/lucy/">LUCY</a>'s mic as a voice pass, then LUPA is back in Play. Stopped, it starts the jam. With no LUCY yet, it adds one.</p>
@@ -61,6 +88,15 @@ export default {
 <li>LUCY's <strong>mic threshold</strong> (default −45 dB) decides what counts: a loop quieter than it the whole way leaves nothing.</li>
 <li><strong>Normalize</strong> plays each voice pass at the same voice level (peaks under −3 dB). Off plays it as recorded. The audio never changes.</li>
 </ul>
+<h3 id="edit-voice">Trim, fade and reverse</h3>
+<p>Click a voice pass to open it.</p>
+<dl class="controls">
+<dt>Start · End</dt><dd>Drag the two edges on the waveform, or step them: only the part between them plays, in its place in the loop.</dd>
+<dt>Fades</dt><dd>How long the part takes to fade in and out.<span class="range">0 to 2000 ms · default 0</span></dd>
+<dt>Forward · Reverse</dt><dd>Reverse plays that part backwards.</dd>
+<dt>Open in LUCY</dt><dd>Shows LUCY's tab.</dd>
+</dl>
+<p>The recording itself is never cut: <span class="ui">Back to as played</span> brings all of it back.</p>
 
 <h2 id="sections">Sections and the song</h2>
 <dl class="controls">
@@ -81,8 +117,9 @@ export default {
 
 <h2 id="tips">Tips</h2>
 <ul>
-<li>Set Start to Wait so the first lap begins exactly on your first note.</li>
+<li>Set Recording starts to Wait so the first lap begins exactly on your first note.</li>
 <li>Record a few takes of a part, star the best, then Clear unstarred.</li>
+<li>Too busy? Open a drum pass and try it at Half. Too plain? Try Double.</li>
 <li>Play in 5/4 or 7/4: set Time and Length before Pass 1. Length locks once a pass exists.</li>
 </ul>
 `,
