@@ -17,7 +17,7 @@ export default {
 <dt>Play · Record</dt><dd><span class="ui">Play</span>: the loop plays and you can try things on any instrument; nothing is recorded. <span class="ui">Record</span>: every lap from the next bar 1 becomes a pass (pressed in a lap's first beat, that lap). <kbd>Shift+Space</kbd> anywhere switches to Record. Press Play to stop recording at once: the lap so far is kept.</dd>
 <dt>Bar</dt><dd>Where the loop is, for example <span class="ui">3 / 8</span>, with a thin line for the lap. The words beside it say what is happening: the section playing, a count-in, waiting, or the pass being recorded.</dd>
 <dt>Metronome</dt><dd>The metronome button turns the click on or off: filled is on, and its needle swings with the beat. The slider beside it is the click's volume (on a phone it is in Setup). The click is never in Rec, Keep or an export.<span class="range">default 50%</span></dd>
-<dt>Undo · Redo</dt><dd>Undo takes back the last thing you did, then the one before it: what you played in this lap, a recorded pass, an edit, a <a href="#sections">check mark</a>, a longer loop, and everything you deleted or cleared. A deleted pass comes back in its place with all its settings, and a voice pass with its sound. Point at the button to see what is next. Redo does it again. Mute, Solo, level, star, Hide and the order of the list are not in it. Undo starts empty after a reload or when you open another song. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
+<dt>Undo · Redo</dt><dd>Undo takes back the last thing you did, then the one before it: what you played in this lap, a recorded pass, an edit, a <a href="#sections">check mark</a>, a longer loop, a merge or a split, passes you moved or grouped, sections and steps you added to the song, and everything you deleted or cleared. A deleted pass comes back in its place with all its settings, and a voice pass with its sound. Point at the button to see what is next. Redo does it again. Mute, Solo, level, star, Hide, names and the settings in the bar are not in it. Undo starts empty after a reload or when you open another song. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
 </dl>
 
 <h2 id="setup">Setup</h2>
@@ -130,7 +130,7 @@ export default {
 
 <h2 id="songs">Songs and export</h2>
 <dl class="controls">
-<dt>Songs</dt><dd>Your songs in this browser: open, rename or delete one.</dd>
+<dt>Songs</dt><dd>Your songs in this browser: open, rename or delete one. Delete asks for a second press, and the message after it has an Undo that brings the whole song back while it shows.</dd>
 <dt>New song</dt><dd>Starts a new song at the Studio's tempo. The current one stays in Songs.</dd>
 <dt>Export MIDI</dt><dd>Exports every pass you hear as MIDI into a folder you pick: one file with all passes (a track per pass) and one file per pass, as heard, with a README.txt.</dd>
 </dl>
