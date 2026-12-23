@@ -17,7 +17,7 @@ export default {
 <dt>Play · Record</dt><dd><span class="ui">Play</span>: the loop plays and you can try things on any instrument; nothing is recorded. <span class="ui">Record</span>: every lap from the next bar 1 becomes a pass (pressed in a lap's first beat, that lap). <kbd>Shift+Space</kbd> anywhere switches to Record. Press Play to stop recording at once: the lap so far is kept.</dd>
 <dt>Bar</dt><dd>Where the loop is, for example <span class="ui">3 / 8</span>, with a thin line for the lap. The words beside it say what is happening: the section playing, a count-in, waiting, or the pass being recorded.</dd>
 <dt>Metronome</dt><dd>The metronome button turns the click on or off: filled is on, and its needle swings with the beat. The slider beside it is the click's volume (on a phone it is in Setup). The click is never in Rec, Keep or an export.<span class="range">default 50%</span></dd>
-<dt>Undo · Redo</dt><dd>Undo drops this lap if it has notes, else takes back your last edit or the last pass. Redo brings back what Undo took. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
+<dt>Undo · Redo</dt><dd>Undo drops this lap if it has notes, else takes back your last edit, the last pass, or the last check mark you clicked in a <a href="#sections">section</a>, newest first. Redo brings back what Undo took. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
 </dl>
 
 <h2 id="setup">Setup</h2>
@@ -34,7 +34,7 @@ export default {
 <h2 id="grow">A longer loop</h2>
 <p>Start with a short pattern, then put a longer part over it: make the loop longer, and the short one goes on repeating underneath.</p>
 <dl class="controls">
-<dt>+ 2 bars</dt><dd>After the last bar number. It makes the loop twice as long, up to 32 bars, and every pass repeats to fill it. Point at it to see what the new bars will hold. While the loop plays it says <span class="ui">Next: 4 bars</span> and fills up until the loop comes around, then the loop is longer without a gap. Click it again before then to cancel. Undo takes it back, also when the loop comes around.</dd>
+<dt>+ 2 bars</dt><dd>After the last bar number. It makes the loop twice as long, up to 32 bars, and every pass repeats to fill it. Point at it to see what the new bars will hold. While the loop plays it says <span class="ui">Next: 4 bars</span> and fills up until the loop comes around, then the loop is longer without a gap. Click it again before then to cancel. Undo takes it back, also when the loop comes around. With sections, only the one playing gets longer; if you choose another section before the loop comes around, both happen together.</dd>
 <dt>Loop bars 3–4</dt><dd>Under the new bars, once there are some. Only those bars loop, so you can work on them by themselves. Click it again, or press <kbd>L</kbd> with LUPA's tab in front, for the whole loop. While the loop plays, both happen at the end of the lap. You can also drag across any bar numbers to loop those, with the rest of the song still playing.</dd>
 <dt>With the song · Alone</dt><dd>What you hear while some bars loop. From <span class="ui">Loop bars 3–4</span> they start <span class="ui">Alone</span>: only what was recorded or printed in those bars, and what you play. <span class="ui">With the song</span> plays everything, and is how a loop from the bar numbers starts. Mute and Solo stay as they are.</dd>
 </dl>
@@ -120,7 +120,8 @@ export default {
 <h2 id="sections">Sections and the song</h2>
 <dl class="controls">
 <dt>Sections</dt><dd>Parts of your song (Intro, Verse, Chorus), each with its own bars and passes. Tap one, or press <kbd>1</kbd> to <kbd>9</kbd>, to play it next; it starts when the loop ends. Double-click to rename.</dd>
-<dt>+ (new section)</dt><dd>A new section copied from the one selected: its bars and the passes in it. A pass you record plays only in the section it was recorded in. Check or uncheck passes to choose what plays in a section.</dd>
+<dt>+ (new section)</dt><dd>A new section copied from the one selected: its bars and the passes in it. A pass you record plays only in the section it was recorded in.</dd>
+<dt>Check marks</dt><dd>With two sections or more, each pass has one at its left: checked, the pass plays in this section. Click it to take the pass out. The pass turns faint and stays where it is until you go to another section, so another click puts it back, and so does Undo. Taking a pass out deletes nothing, and the other sections don't change. Passes that were not in the section when you came to it are behind <span class="ui">Show other passes</span>, at the end of the list.</dd>
 <dt>Record song</dt><dd>Records which sections you play, lap by lap, from the next bar 1. Stop ends it and makes it the song.</dd>
 <dt>Song</dt><dd>Plays the song from start to end, then stops. Drag sections into it, drag blocks to move them (Option-drag copies), click a block for its times, Duplicate, Rename, Remove, or make it a section of its own.</dd>
 <dt>Ruler</dt><dd>With sections, drag across bar numbers to set the bars of the section playing. Double-click for all of them.</dd>
