@@ -20,7 +20,7 @@ export default {
 <dt id="play">Play</dt>
 <dd>Starts and stops the Studio. Play starts every instrument on the Studio clock. <kbd>Space</kbd> does the same from anywhere on the page, unless you are typing. Until the first Play the Studio is silent: browsers only allow sound after a click or a key.</dd>
 <dt id="play-mode">What Play plays (LUPA · STUDIO)</dt>
-<dd>The small menu next to Play, shown when the Studio holds LUPA. <span class="ui">LUPA</span>: Play, Stop and <kbd>Space</kbd> run LUPA's song (its Jam). <span class="ui">STUDIO</span>: every instrument plays its own pattern and LUPA sits out. A change lands on the next Play. See <a href="/help/lupa/">LUPA</a>.</dd>
+<dd>The small menu next to Play, shown when the Studio holds LUPA. <span class="ui">LUPA</span>: Play, Stop and <kbd>Space</kbd> run LUPA's song (its Start). <span class="ui">STUDIO</span>: every instrument plays its own pattern and LUPA sits out. A change lands on the next Play. See <a href="/help/lupa/">LUPA</a>.</dd>
 <dt id="tempo">BPM</dt>
 <dd>The tempo for the whole Studio. Every instrument and module follows it; inside the Studio the instruments have no tempo slider of their own. Type a value and press Enter.<span class="range">40 to 240 BPM · default 120</span></dd>
 <dt id="swing">% Swing</dt>
@@ -202,9 +202,10 @@ export default {
 <table>
 <thead><tr><th>Key</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><kbd>Space</kbd></td><td>Play / Stop. With LUPA running the song, LUPA's Jam / Stop.</td></tr>
+<tr><td><kbd>Space</kbd></td><td>Play / Stop. With LUPA running the song, LUPA's Start / Stop.</td></tr>
 <tr><td><kbd>Shift+Space</kbd></td><td>LUPA: Record, from any tab.</td></tr>
 <tr><td><kbd>Backspace</kbd> · <kbd>Shift+Backspace</kbd></td><td>LUPA: Undo / Redo, from any tab, while LUPA is in the Studio.</td></tr>
+<tr><td><kbd>⌘Z</kbd> · <kbd>⇧⌘Z</kbd></td><td>LUPA's tab: Undo / Redo (<kbd>Ctrl</kbd> on Windows). See <a href="/help/lupa/#edit">Editing a pass</a>.</td></tr>
 <tr><td><kbd>⌘S</kbd> · <kbd>Ctrl+S</kbd></td><td>Save the Scene, from anywhere in the Studio.</td></tr>
 <tr><td><kbd>K</kbd></td><td>Open Keep (unless the instrument in front plays K as a note, as ASTRID does).</td></tr>
 <tr><td><kbd>?</kbd> · <kbd>Esc</kbd></td><td>Help mode on and off.</td></tr>
