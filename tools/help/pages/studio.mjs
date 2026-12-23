@@ -9,7 +9,7 @@ export default {
 <h2 id="layout">How the page is laid out</h2>
 <p>From the top down:</p>
 <ol>
-<li><strong>The header</strong>: Play, tempo and swing, Rec and Keep, the Scene's name, and the MIDI, Picker, Look and <span class="ui">?</span> items.</li>
+<li><strong>The header</strong>: Play, tempo and swing, Rec and Keep, the Scene's name, and the MIDI, Picker, Look and Help items. When the window is narrow, some of these shorten to icons; point at one to see what it is.</li>
 <li><strong>The Mix</strong>: one channel strip per instrument that makes sound, then the master. Each strip's tab sits right under it and names it.</li>
 <li><strong>The instrument shown</strong>: click a tab to show that instrument below the Mix. Its name runs down its left edge, for example <span class="ui">Synth / 01</span>.</li>
 </ol>
