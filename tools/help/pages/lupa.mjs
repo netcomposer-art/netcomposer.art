@@ -37,11 +37,11 @@ export default {
 <dt>M · S</dt><dd>Mute or solo the pass at once. Mute wins over solo. Shift-click any <span class="ui">M</span> to turn every mute off, or any <span class="ui">S</span> to turn every solo off, in the whole song.</dd>
 <dt>Volume</dt><dd>This pass's level. Notes play softer as it goes down.</dd>
 <dt>☆</dt><dd>Star the passes you like. <span class="ui">Clear unstarred</span> deletes the rest, except hidden passes.</dd>
-<dt>Hide (the eye)</dt><dd>Takes the pass off the list to save space. It keeps playing; use <span class="ui">M</span> to silence it. The line under the list has a button for each hidden pass: click it to bring the pass back. <span class="ui">Hide all</span> hides every pass, and Shift-clicking several rows lets you hide just those. A new recording always shows.</dd>
+<dt>Hide (the eye)</dt><dd>Takes the pass off the list to save space. It keeps playing; use <span class="ui">M</span> to silence it. A thicker, brighter line stays where it was: click the line to bring the pass back. When several are hidden next to each other they share one line, and each click brings back the last one hidden. <span class="ui">Show all</span> brings back everything. <span class="ui">Hide all</span> hides every pass, and Shift-clicking several rows lets you hide just those. A new recording always shows.</dd>
 <dt>Repeat</dt><dd>A pass shorter than the song: <span class="ui">×N</span> repeats it to fill the song; <span class="ui">once</span> plays it once.</dd>
 <dt>Delete</dt><dd>Deletes the pass. Undo brings it back.</dd>
 </dl>
-<p>What you set in a pass's editor shows in small words under its name: its own quantize, half or double speed, reversed, trimmed, edited.</p>
+<p>What you set in a pass's editor shows in small words under its name: its own quantize, its speed, reversed, trimmed, edited.</p>
 <h3 id="pass-kinds">Kinds of pass</h3>
 <ul>
 <li><strong>Note passes</strong>: what you played on ASTRID, NYX (and through LAYLA), or what CALLIOPE played. A newer CALLIOPE pass on the same instrument replaces the older one.</li>
@@ -76,7 +76,7 @@ export default {
 <dl class="controls">
 <dt>Move</dt><dd>The pass a bar earlier or later, wrapping at the song's end.</dd>
 <dt>Timing</dt><dd>A little early or late, to push or lay back.<span class="range">−80 to 80 ms</span></dd>
-<dt>Speed</dt><dd><span class="ui">Half</span> plays the notes half as fast, so the pass takes twice as long to go round: a 4-bar pass lasts two laps. <span class="ui">Double</span> plays them twice as fast, so it plays twice each lap. A note beside the name says so while either is on. <span class="ui">Normal</span> is exactly as before. Half counts from Start, or from where a section begins. For notes and hits.</dd>
+<dt>Speed</dt><dd>How fast the pass plays: <span class="ui">0.5</span>, <span class="ui">1.0</span>, <span class="ui">2x</span>, <span class="ui">3x</span> or <span class="ui">4x</span>. At 0.5 a 4-bar pass takes two laps to go round, counted from Start or from where a section begins. At 2x, 3x and 4x it plays two, three or four times each lap. A note beside the name says so. <span class="ui">1.0</span> is exactly as before. Quantize works on the timing at 1.0, then speeds up with it. A pass can be as short as one beat. For notes and hits.</dd>
 <dt>Transpose</dt><dd>Every note up or down.<span class="range">−24 to 24 semitones</span></dd>
 <dt>Plays on</dt><dd>Which instrument plays the pass.</dd>
 </dl>
@@ -120,7 +120,7 @@ export default {
 <ul>
 <li>Set Recording starts to Wait so the first lap begins exactly on your first note.</li>
 <li>Record a few takes of a part, star the best, then Clear unstarred.</li>
-<li>Too busy? Open a drum pass and try it at Half. Too plain? Try Double.</li>
+<li>Too busy? Open a drum pass and try it at 0.5. Too plain? Try 2x.</li>
 <li>Play in 5/4 or 7/4: set Time and Length before Pass 1. Length locks once a pass exists.</li>
 </ul>
 `,
