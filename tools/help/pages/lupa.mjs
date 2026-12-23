@@ -37,7 +37,7 @@ export default {
 <dt>M · S</dt><dd>Mute or solo the pass at once. Mute wins over solo. Shift-click any <span class="ui">M</span> to turn every mute off, or any <span class="ui">S</span> to turn every solo off, in the whole song.</dd>
 <dt>Volume</dt><dd>This pass's level. Notes play softer as it goes down.</dd>
 <dt>☆</dt><dd>Star the passes you like. <span class="ui">Clear unstarred</span> deletes the rest, except hidden passes.</dd>
-<dt>Hide (the eye)</dt><dd>Takes the pass off the list to save space. It keeps playing; use <span class="ui">M</span> to silence it. A thicker, brighter line stays where it was: click the line to bring the pass back. When several are hidden next to each other they share one line, and each click brings back the last one hidden. <span class="ui">Show all</span> brings back everything. <span class="ui">Hide all</span> hides every pass, and Shift-clicking several rows lets you hide just those. A new recording always shows.</dd>
+<dt>Hide (the eye)</dt><dd>Takes the pass off the list to save space. It keeps playing; use <span class="ui">M</span> to silence it. The divider where it was turns slightly lighter: click the line to bring the pass back. When several are hidden next to each other they share one line, and each click brings back the last one hidden. <span class="ui">Show all</span> brings back everything. <span class="ui">Hide all</span> hides every pass, and Shift-clicking several rows lets you hide just those. A new recording always shows.</dd>
 <dt>Repeat</dt><dd>A pass shorter than the song: <span class="ui">×N</span> repeats it to fill the song; <span class="ui">once</span> plays it once.</dd>
 <dt>Delete</dt><dd>Deletes the pass. Undo brings it back.</dd>
 </dl>
