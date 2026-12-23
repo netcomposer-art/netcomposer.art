@@ -35,7 +35,7 @@
 <dt>Play · Record</dt><dd><span class="ui">Play</span>: the loop plays and you can try things on any instrument; nothing is recorded. <span class="ui">Record</span>: every lap from the next bar 1 becomes a pass (pressed in a lap's first beat, that lap). <kbd>Shift+Space</kbd> anywhere switches to Record. Press Play to stop recording at once: the lap so far is kept.</dd>
 <dt>Bar</dt><dd>Where the loop is, for example <span class="ui">3 / 8</span>, with a thin line for the lap. The words beside it say what is happening: the section playing, a count-in, waiting, or the pass being recorded.</dd>
 <dt>Metronome</dt><dd>The metronome button turns the click on or off: filled is on, and its needle swings with the beat. The slider beside it is the click's volume (on a phone it is in Setup). The click is never in Rec, Keep or an export.<span class="range">default 50%</span></dd>
-<dt>Undo · Redo</dt><dd>Undo drops this lap if it has notes, else takes back your last edit, the last pass, or the last check mark you clicked in a <a href="#sections">section</a>, newest first. Redo brings back what Undo took. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
+<dt>Undo · Redo</dt><dd>Undo takes back the last thing you did, then the one before it: what you played in this lap, a recorded pass, an edit, a <a href="#sections">check mark</a>, a longer loop, and everything you deleted or cleared. A deleted pass comes back in its place with all its settings, and a voice pass with its sound. Point at the button to see what is next. Redo does it again. Mute, Solo, level, star, Hide and the order of the list are not in it. Undo starts empty after a reload or when you open another song. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
 </dl>
 
 <h2 id="setup">Setup<a class="anchor" href="#setup" aria-label="Link to this section">#</a></h2>
@@ -72,7 +72,7 @@
 <dl class="controls">
 <dt>M · S</dt><dd>Mute or solo the pass at once. Mute wins over solo. Shift-click any <span class="ui">M</span> to turn every mute off, or any <span class="ui">S</span> to turn every solo off, in the whole song.</dd>
 <dt>Volume</dt><dd>This pass's level. Notes play softer as it goes down.</dd>
-<dt>☆</dt><dd>Star the passes you like. <span class="ui">Clear unstarred</span> deletes the rest, except hidden passes.</dd>
+<dt>☆</dt><dd>Star the passes you like. <span class="ui">Clear unstarred</span> deletes the rest, except hidden passes. Undo brings them back.</dd>
 <dt>Hide (the eye)</dt><dd>Takes the pass off the list to save space. It keeps playing; use <span class="ui">M</span> to silence it. The divider where it was turns slightly lighter: click the line to bring the pass back. When several are hidden next to each other they share one line, and each click brings back the last one hidden. <span class="ui">Show all</span> brings back everything. <span class="ui">Hide all</span> hides every pass, and Shift-clicking several rows lets you hide just those. A new recording always shows.</dd>
 <dt>Repeat</dt><dd>A pass shorter than the song: <span class="ui">×N</span> repeats it to fill the song; <span class="ui">once</span> plays it once. While some bars loop by themselves, <a href="#print">Print</a> stands here.</dd>
 <dt>Delete</dt><dd>Deletes the pass. Undo brings it back.</dd>
