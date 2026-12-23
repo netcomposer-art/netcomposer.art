@@ -24,12 +24,23 @@ export default {
 <p>On the right of the bar. On a phone it folds to one line; tap <span class="ui">Setup</span> to open it.</p>
 <dl class="controls">
 <dt>Tempo</dt><dd>The song's tempo: the Studio's. It locks once Pass 1 exists.</dd>
-<dt>Length</dt><dd>How long one lap is. Locked once Pass 1 exists.<span class="range">1 to 32 bars · default 8</span></dd>
+<dt>Length</dt><dd>How long one lap is. Once there are passes it only gets longer, and what is there repeats (see <a href="#grow">A longer loop</a>).<span class="range">1 to 32 bars · default 8</span></dd>
 <dt>Time</dt><dd>The song's time signature. Length, the click, Wait, shifting and Export MIDI follow it.<span class="range">2/4 to 9/4 · default 4/4</span></dd>
 <dt>Recording starts</dt><dd>How a recording begins. <span class="ui">Count-in</span>: one bar of clicks, counted over every tab, then the pass. <span class="ui">No count-in</span>: at once. <span class="ui">Wait</span>: it waits for the first sound from any instrument, and the loop starts on that beat. In Play it is greyed: the loop starts at once. A first note played a little early (up to 150 ms, never more than a 16th) counts for the first beat.</dd>
 <dt>Instruments</dt><dd><span class="ui">Sit out</span>: only your passes, the click and what you play. <span class="ui">Play along</span>: every instrument's own pattern plays under the song.</dd>
 <dt>Quantize · Strength</dt><dd>Moves notes onto the grid when they replay (Off, 1/4, 1/8, 1/8T, 1/16, 1/32), and how far (Strength, shown when Quantize is on: 50, 75 or 100%). It is for every pass that has no Quantize of its own. Off plays them as you played them. Passes always keep what you played.</dd>
 </dl>
+
+<h2 id="grow">A longer loop</h2>
+<p>Start with a short pattern, then put a longer part over it: make the loop longer, and the short one goes on repeating underneath.</p>
+<dl class="controls">
+<dt>+ 2 bars</dt><dd>After the last bar number. It makes the loop twice as long, up to 32 bars, and every pass repeats to fill it. Point at it to see what the new bars will hold. While the loop plays it says <span class="ui">Next: 4 bars</span> and fills up until the loop comes around, then the loop is longer without a gap. Click it again before then to cancel. Undo takes it back, also when the loop comes around.</dd>
+<dt>Loop bars 3–4</dt><dd>Under the new bars, once there are some. Only those bars loop, so you can work on them by themselves. Click it again, or press <kbd>L</kbd> with LUPA's tab in front, for the whole loop. While the loop plays, both happen at the end of the lap. You can also drag across any bar numbers to loop those.</dd>
+<dt>With the song · Alone</dt><dd>What you hear while some bars loop. They start <span class="ui">Alone</span>: only what was recorded or printed in those bars, and what you play. <span class="ui">With the song</span> plays everything. Mute and Solo stay as they are.</dd>
+</dl>
+<h3 id="print">Print</h3>
+<p>In the new bars most passes only repeat what they play in the first ones. <span class="ui">Print</span>, on a pass's row while some bars loop, turns those repeats into the pass's own notes, so you can change them there without changing the other bars. It sounds the same until you change something. <span class="ui">Print notes</span> does it for every pass at once. Undo takes it back, and so does <span class="ui">Back to as played</span>.</p>
+<p>Open a pass while some bars loop and you see just those bars. Dashed notes repeat other bars and can't be changed until you print them. Print is there for notes, hits, knobs and voice, but not for a pass that is muted, set to <span class="ui">once</span>, or playing at a speed that doesn't fit in the bars.</p>
 
 <h2 id="passes">Passes</h2>
 <p>Each pass is a row: its name and instrument, a picture of what is in it, and its controls. Click it to <a href="#edit">open it</a>. Up to 32 passes; when it is full, delete one to record.</p>
@@ -38,7 +49,7 @@ export default {
 <dt>Volume</dt><dd>This pass's level. Notes play softer as it goes down.</dd>
 <dt>☆</dt><dd>Star the passes you like. <span class="ui">Clear unstarred</span> deletes the rest, except hidden passes.</dd>
 <dt>Hide (the eye)</dt><dd>Takes the pass off the list to save space. It keeps playing; use <span class="ui">M</span> to silence it. The divider where it was turns slightly lighter: click the line to bring the pass back. When several are hidden next to each other they share one line, and each click brings back the last one hidden. <span class="ui">Show all</span> brings back everything. <span class="ui">Hide all</span> hides every pass, and Shift-clicking several rows lets you hide just those. A new recording always shows.</dd>
-<dt>Repeat</dt><dd>A pass shorter than the song: <span class="ui">×N</span> repeats it to fill the song; <span class="ui">once</span> plays it once.</dd>
+<dt>Repeat</dt><dd>A pass shorter than the song: <span class="ui">×N</span> repeats it to fill the song; <span class="ui">once</span> plays it once. While some bars loop by themselves, <a href="#print">Print</a> stands here.</dd>
 <dt>Delete</dt><dd>Deletes the pass. Undo brings it back.</dd>
 </dl>
 <p>What you set in a pass's editor shows in small words under its name: its own quantize, its speed, reversed, trimmed, edited.</p>
@@ -105,7 +116,8 @@ export default {
 <dt>+ (new section)</dt><dd>A new section copied from the one selected: its bars and the passes in it. A pass you record plays only in the section it was recorded in. Check or uncheck passes to choose what plays in a section.</dd>
 <dt>Record song</dt><dd>Records which sections you play, lap by lap, from the next bar 1. Stop ends it and makes it the song.</dd>
 <dt>Song</dt><dd>Plays the song from start to end, then stops. Drag sections into it, drag blocks to move them (Option-drag copies), click a block for its times, Duplicate, Rename, Remove, or make it a section of its own.</dd>
-<dt>Ruler</dt><dd>Drag across bar numbers to repeat just those bars; click one to repeat it. Double-click to clear.</dd>
+<dt>Ruler</dt><dd>With sections, drag across bar numbers to set the bars of the section playing. Double-click for all of them.</dd>
+<dt>A longer section</dt><dd>The <span class="ui">+</span> after the last bar number, and Length, make only the section playing longer. The others sound as before. A pass that another section plays too, and that can't repeat here without changing it there, plays once; LUPA says so. The section's blocks in the song get longer with it.</dd>
 </dl>
 
 <h2 id="songs">Songs and export</h2>
@@ -121,7 +133,7 @@ export default {
 <li>Set Recording starts to Wait so the first lap begins exactly on your first note.</li>
 <li>Record a few takes of a part, star the best, then Clear unstarred.</li>
 <li>Too busy? Open a drum pass and try it at 0.5. Too plain? Try 2x.</li>
-<li>Play in 5/4 or 7/4: set Time and Length before Pass 1. Length locks once a pass exists.</li>
+<li>Play in 5/4 or 7/4: set Time before Pass 1. After that only Length can change, and only to get longer.</li>
 </ul>
 `,
 };
