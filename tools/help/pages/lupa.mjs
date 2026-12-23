@@ -35,12 +35,19 @@ export default {
 <p>Start with a short pattern, then put a longer part over it: make the loop longer, and the short one goes on repeating underneath.</p>
 <dl class="controls">
 <dt>+ 2 bars</dt><dd>After the last bar number. It makes the loop twice as long, up to 32 bars, and every pass repeats to fill it. Point at it to see what the new bars will hold. While the loop plays it says <span class="ui">Next: 4 bars</span> and fills up until the loop comes around, then the loop is longer without a gap. Click it again before then to cancel. Undo takes it back, also when the loop comes around.</dd>
-<dt>Loop bars 3–4</dt><dd>Under the new bars, once there are some. Only those bars loop, so you can work on them by themselves. Click it again, or press <kbd>L</kbd> with LUPA's tab in front, for the whole loop. While the loop plays, both happen at the end of the lap. You can also drag across any bar numbers to loop those.</dd>
-<dt>With the song · Alone</dt><dd>What you hear while some bars loop. They start <span class="ui">Alone</span>: only what was recorded or printed in those bars, and what you play. <span class="ui">With the song</span> plays everything. Mute and Solo stay as they are.</dd>
+<dt>Loop bars 3–4</dt><dd>Under the new bars, once there are some. Only those bars loop, so you can work on them by themselves. Click it again, or press <kbd>L</kbd> with LUPA's tab in front, for the whole loop. While the loop plays, both happen at the end of the lap. You can also drag across any bar numbers to loop those, with the rest of the song still playing.</dd>
+<dt>With the song · Alone</dt><dd>What you hear while some bars loop. From <span class="ui">Loop bars 3–4</span> they start <span class="ui">Alone</span>: only what was recorded or printed in those bars, and what you play. <span class="ui">With the song</span> plays everything, and is how a loop from the bar numbers starts. Mute and Solo stay as they are.</dd>
 </dl>
 <h3 id="print">Print</h3>
 <p>In the new bars most passes only repeat what they play in the first ones. <span class="ui">Print</span>, on a pass's row while some bars loop, turns those repeats into the pass's own notes, so you can change them there without changing the other bars. It sounds the same until you change something. <span class="ui">Print notes</span> does it for every pass at once. Undo takes it back, and so does <span class="ui">Back to as played</span>.</p>
 <p>Open a pass while some bars loop and you see just those bars. Dashed notes repeat other bars and can't be changed until you print them. Print is there for notes, hits, knobs and voice, but not for a pass that is muted, set to <span class="ui">once</span>, or playing at a speed that doesn't fit in the bars.</p>
+<h3 id="print-to-lucy">Print to LUCY</h3>
+<p><span class="ui">Print to LUCY</span>, at the end of the Passes heading, turns what you hear into sound: the next time around the loop is recorded into <a href="/help/lucy/#takes">LUCY</a> as takes, to trim, loop or send to NYX. The bar under the bar numbers shows when it prints. Your passes keep playing, and the takes wait in LUCY until you play them.</p>
+<dl class="controls">
+<dt>One sound</dt><dd>Everything you hear, mixed, as one take: <span class="ui">Loop 3–4</span>.</dd>
+<dt>One per instrument</dt><dd>A take for each instrument that sounds, all the same length, and one for the reverb and delay if you use them. Played together they are the mix.</dd>
+</dl>
+<p>What you hear is what prints: Mute, Solo, <span class="ui">Alone</span> and anything you play along, but never the metronome. If LUPA is stopped it starts, goes around once, and prints the second time. <span class="ui">Cancel print</span>, or a click on the bar, stops it; so does changing the loop, its length, the section or the tempo. Afterwards <span class="ui">Show in LUCY</span> takes you there, and <span class="ui">Undo</span> takes the takes out again.</p>
 
 <h2 id="passes">Passes</h2>
 <p>Each pass is a row: its name and instrument, a picture of what is in it, and its controls. Click it to <a href="#edit">open it</a>. Up to 32 passes; when it is full, delete one to record.</p>
