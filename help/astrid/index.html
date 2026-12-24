@@ -23,7 +23,7 @@
 <ol class="crumbs" aria-label="Breadcrumbs"><li><a href="/">TRIKI</a></li><li><a href="/help/">Help</a></li><li aria-current="page">ASTRID · Synth</li></ol>
 <h1>ASTRID <span class="kind">/ Synth</span></h1>
 <p class="lede">ASTRID is TRIKI's core synthesizer: two oscillators and a sub, a filter, an amplifier, an arp and up to four effects. It plays pads, strings, leads and bass.</p>
-<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#overview">What it is for</a></li><li><a href="#keyboard">Keyboard</a></li><li><a href="#presets">Presets</a></li><li><a href="#place">Place</a></li><li><a href="#arp">Arp</a></li><li><a href="#output">Output</a></li><li><a href="#vco">VCO: the oscillators</a></li><li><a href="#modulation">Modulation</a></li><li><a href="#vcf">VCF: the filter</a></li><li><a href="#vca">VCA: the amplifier</a></li><li><a href="#hacks">Hacks</a></li><li><a href="#studio">In the Studio and on its own page</a></li><li><a href="#tips">Tips</a></li></ol></nav>
+<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#overview">What it is for</a></li><li><a href="#keyboard">Keyboard</a></li><li><a href="#presets">Presets</a></li><li><a href="#place">Place</a></li><li><a href="#arp">Arp</a></li><li><a href="#output">Output</a></li><li><a href="#vco">VCO: the oscillators</a></li><li><a href="#modulation">Modulation</a></li><li><a href="#vcf">VCF: the filter</a></li><li><a href="#vca">VCA: the amplifier</a></li><li><a href="#hacks">Hacks</a></li><li><a href="#studio">In the Studio and on its own page</a></li><li><a href="#tips">Tips</a></li><li><a href="#credits">Credits</a></li></ol></nav>
 <h2 id="overview">What it is for<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
 <p>Use ASTRID for anything melodic or chordal. Play it from your computer keys or a MIDI keyboard, hold chords and let its arp run them, or let <a href="/help/calliope/">CALLIOPE</a>, <a href="/help/vane/">VANE</a> or <a href="/help/layers/">LAYLA</a> play it. Every control works without pressing Play.</p>
 <p>The page has modules, numbered as on screen: <a href="#keyboard">Keyboard</a> (01, with Presets, Place, the Arp and Output), <a href="#vco">VCO</a> (02), <a href="#vcf">VCF</a> (03), <a href="#vca">VCA</a> (04) and <a href="#hacks">Hacks</a> (05). The <span class="ui">−</span> on a module folds it to a slim bar. On a desktop the whole Keyboard column folds sideways with <span class="ui">‹</span>, so the sound-design modules sit level while a pattern plays.</p>
@@ -102,7 +102,11 @@
 <dt>Waveform</dt>
 <dd>Sine (pure, no harmonics, good for sub bass), Triangle (mellow, flute-like), Square (hollow and woody), Saw (bright and buzzy, the classic string and brass sound), Noise (no pitch: for hats, wind and texture). <strong>Pulse width</strong> sets the square's duty cycle: 50% is hollow, narrower is thinner and more nasal.</dd>
 <dt>Wavetable · Position · Warp</dt>
-<dd>In Wavetable mode: which table to read, where in it you are (moving it morphs from one wave to the next), and a bend for a brighter, edgier tone. A picture shows one cycle as it sounds now.</dd>
+<dd>In Wavetable mode: which table to read, where in it you are (moving it morphs from one wave to the next), and a bend for a brighter, edgier tone. The picture shows every wave in the table, front to back; the lit one is what plays now, and it moves with Position while notes sound. The corner button opens it larger.</dd>
+<dt id="sweep">Sweep</dt>
+<dd>Moves Position by itself: <span class="ui">Slow</span>, <span class="ui">Fast</span> or <span class="ui">By envelope</span> (once through the table, on every note). It sets a row of <span class="ui">Modulation</span> for you, so change the row as you like. If both rows are in use, or both LFOs move something else, it says so.</dd>
+<dt id="moving-tables">Moving tables</dt>
+<dd>64 waves cut along a real sound, so a sweep sounds like the sound itself moving. <strong>Singer</strong>, <strong>String</strong> and <strong>Bass</strong> come with ASTRID. Make your own: <span class="ui">From a file…</span> in the Table menu, drop an audio file on the picture, or send a stretch from <a href="/help/lucy/#moving-table">LUCY</a>. It comes in already sweeping, and <span class="ui">Undo</span> puts everything back. For a file, set <strong>Start</strong> and <strong>Length</strong> (8 seconds at most); <strong>Even</strong> keeps a sweep about as loud, <strong>As recorded</strong> keeps the sound's own swells. One note at a time works best: chords, drums and noise become a buzzing tone with their colour. The table is saved with your sound, up to two in one sound (one for each oscillator), and goes with a shared link.</dd>
 <dt>Ground</dt>
 <dd>A wavetable made of live ground motion from <a href="/help/aria/">ARIA</a>, a few seconds behind. <strong>Speed</strong> moves through it in real time, or 10 or 100 times faster through the last 30 minutes. <strong>Freeze</strong> holds the shape still until you release it.</dd>
 <dt id="lucy-wave">A wave from LUCY</dt>
@@ -143,6 +147,7 @@
 <dt>Source</dt>
 <dd>What moves the setting:
 <ul>
+<li><strong>Each note</strong>: goes once from 0 to full over every note, in the row's <strong>Time</strong>. It is what <a href="#sweep">Sweep By envelope</a> uses.</li>
 <li><strong>LFO 1, LFO 2, Manual</strong>: ASTRID's own <a href="#shared-modulators">shared modulators</a>.</li>
 <li><strong>Global LFO 1 to 4</strong>: the Studio's LFOs from <a href="/help/olga/">OLGA</a>, in phase in every instrument.</li>
 <li><strong>PETRA's drums</strong> (Kick, Snare, Clap, Hat closed, Hat open, Rim, Tom, Crash, Ride, Metal, Shaker, Any hit): each hit moves the setting. They read <span class="ui">silent</span> when no PETRA plays that drum.</li>
@@ -208,6 +213,8 @@
 <li>Route Manual to Cutoff and Resonance together, then sweep both with one slider.</li>
 <li>Store variations of a sound in slots 1 to 0 and switch between them with the number keys while a pattern plays.</li>
 </ul>
+<h2 id="credits">Credits<a class="anchor" href="#credits" aria-label="Link to this section">#</a></h2>
+<p>The String and Bass wavetables are made from two notes of <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a> by nbrosowsky, under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. They were shortened and analysed, and the bass was also distorted and filtered. Singer is made by computer.</p>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/help/studio/"><span>Previous</span>Studio</a><a class="next" href="/help/petra/"><span>Next</span>PETRA · Rhythm</a></nav>
 </main>
 </div>
