@@ -45,6 +45,8 @@ export default {
 <dd>Connects the Sample Picker, a separate app that runs on your own computer, to the Studio. Once connected it shows a NYX's pads and loads sounds onto them. Without the Picker running, leave this off.</dd>
 <dt>Hear a sound in your track</dt>
 <dd>With the Studio playing, hold <kbd>Shift</kbd> in the Picker and move over a sound, or choose <span class="ui">In your track</span>. Loops join at their place in the bar, at your tempo, and one-shots repeat in time.</dd>
+<dt id="picker-key">Sounds in your song's key</dt>
+<dd>When your song has a key, set in LUPA's Key menu or suggested by LUPA, the Picker moves sounds from other keys to it, up to 3 semitones. The label under a sound says how far: <span class="ui">C minor, up 2</span>. Drums, and sounds with no key in their name, never move. A sound you keep has the same amount on its pad's Tune in NYX. To turn this off, choose <span class="ui">Match the song's key: Off</span> in the Picker's <span class="ui">⋯</span> menu.</dd>
 <dt id="look">Look</dt>
 <dd>Theme (System, Light or Dark), skin (Prussian, Graphite, Oxide, Steel, Verdigris) and panels (Outlined or Filled). Kept in this browser and applied to every instrument. Instrument colours stay the same in every skin.</dd>
 <dt id="help-mode">?</dt>
