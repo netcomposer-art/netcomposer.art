@@ -72,7 +72,7 @@
 <p>Each pass is a row: its name and instrument, a picture of what is in it, and its controls. Click it to <a href="#edit">open it</a>. Up to 32 passes; when it is full, delete one to record.</p>
 <dl class="controls">
 <dt>M · S</dt><dd>Mute or solo the pass at once. Mute wins over solo. Shift-click any <span class="ui">M</span> to turn every mute off, or any <span class="ui">S</span> to turn every solo off, in the whole song.</dd>
-<dt>Volume</dt><dd>This pass's level. Notes play softer as it goes down.</dd>
+<dt>Volume</dt><dd>This pass's level, evenly spaced: halfway is about half as loud (−10 dB), all the way left is silent. The dB beside it is what you hear, and the sound itself stays the same at any level. A change is heard from the next beat; a note already sounding rings on as it was. In a song from before this changed, a pass sounds as it did until you move its slider.</dd>
 <dt>☆</dt><dd>Star the passes you like. <span class="ui">Clear unstarred</span> deletes the rest, except hidden passes. Undo brings them back.</dd>
 <dt>Hide (the eye)</dt><dd>Takes the pass off the list to save space. It keeps playing; use <span class="ui">M</span> to silence it. The divider where it was turns slightly lighter: click the line to bring the pass back. When several are hidden next to each other they share one line, and each click brings back the last one hidden. <span class="ui">Show all</span> brings back everything. <span class="ui">Hide all</span> hides every pass, and Shift-clicking several rows lets you hide just those. A new recording always shows.</dd>
 <dt>Repeat</dt><dd>A pass shorter than the song: <span class="ui">×N</span> repeats it to fill the song; <span class="ui">once</span> plays it once. While some bars loop by themselves, <a href="#print">Print</a> stands here.</dd>
@@ -152,7 +152,7 @@
 <dl class="controls">
 <dt>Songs</dt><dd>Your songs in this browser: open, rename or delete one. Delete asks for a second press, and the message after it has an Undo that brings the whole song back while it shows.</dd>
 <dt>New song</dt><dd>Starts a new song at the Studio's tempo. The current one stays in Songs.</dd>
-<dt>Export MIDI</dt><dd>Exports every pass you hear as MIDI into a folder you pick: one file with all passes (a track per pass) and one file per pass, as heard, with a README.txt.</dd>
+<dt>Export MIDI</dt><dd>Exports every pass you hear as MIDI into a folder you pick: one file with all passes (a track per pass) and one file per pass, as heard, with a README.txt. A pass's level is written as the track's MIDI volume, so the velocities stay as you played them.</dd>
 </dl>
 <p>A Studio Scene saves LUPA's song with it.</p>
 
