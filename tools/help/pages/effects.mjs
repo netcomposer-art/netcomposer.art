@@ -160,6 +160,13 @@ ${fx([
   ["Release", "How fast it lets go.", "10 to 1000 ms · default 150 ms"],
   ["Makeup", "Turns the result back up.", "0 to +24 dB"],
 ])}
+<h3 id="compressor-presets">Compressor presets</h3>
+<p>In the Mix, on a channel or the master, a <span class="ui">Preset</span> menu sits under the meters. Picking one sets every slider; <span class="ui">Undo</span> puts them back. Once you move a slider the menu reads, for example, <span class="ui">Edited · Punchy</span>; pick Punchy again to return to it. Settings that are not a preset read <span class="ui">Custom</span>.</p>
+<ul>
+<li><strong>Default</strong>: the Compressor as it comes.</li>
+<li><strong>Punchy</strong> (Drums): hits jump out, what follows is tucked in.</li>
+<li><strong>Smashed</strong> (Drums): flattened and pumping, the quiet parts come up loud.</li>
+</ul>
 
 <h2 id="width">Width</h2>
 <p>Makes the stereo image narrower or wider, and moves it. A mono sound has no sides, so width leaves it as it is.</p>

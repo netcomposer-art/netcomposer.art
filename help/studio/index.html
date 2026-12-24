@@ -102,11 +102,28 @@
 <dd>The master's own effects on the whole mix: none until you add one, up to three (EQ, compressor, drive and so on).</dd>
 <dt>Sends</dt>
 <dd>Shows or hides the two send effects, A · Reverb and B · Delay. It is outlined while a channel sends to them. They keep sounding either way.</dd>
+<dt>Loudness</dt>
+<dd>Makes the whole mix louder without its peaks going over. The button shows the setting, for example <span class="ui">Loudness +6</span>. See <a href="#loudness">Loudness</a>.</dd>
 <dt>Fader</dt>
 <dd>The master level, 0 dB by default. A safety limiter after it keeps every peak, including those between samples, at or below −1 dBTP, the ceiling streaming services ask for. Below that it changes nothing.</dd>
 <dt>+ Meters</dt>
 <dd>Adds analog-style VU meters for the finished mix beside the master: left on top, right below. 0 VU is −18 dBFS RMS; the red is louder than that. They can fold to two thin bars, or be hidden again.</dd>
 </dl>
+<h3 id="loudness">Loudness<a class="anchor" href="#loudness" aria-label="Link to this section">#</a></h3>
+<p>Press <span class="ui">Loudness</span> on the master to open its panel. It pushes the finished mix up into the limiter: the peaks stay where they are and everything under them gets louder. Push far enough and the limiter starts to flatten the drums and make the mix pump, so the panel shows both what you gain and what it costs.</p>
+<dl class="controls">
+<dt>The big number</dt>
+<dd>How loud the finished mix is, over the last 3 seconds, in LUFS, the scale streaming services use. The mark on the bar is −14, about where they play music.</dd>
+<dt>Loudness</dt>
+<dd>0 to +9 dB, in half dBs. At 0 the master is exactly as it was. Double-click for 0.</dd>
+<dt>The line under it</dt>
+<dd><strong>As your mix is</strong> at 0. Then <strong>Clean</strong>, <strong>Working hard</strong> (listen for pumping) or <strong>Squashed</strong> (it pumps more than it gets louder), from how much the limiter has turned down over the last 3 seconds.</dd>
+<dt>Off the peaks</dt>
+<dd>How much the limiter turns the peaks down, in dB, its most just now.</dd>
+<dt>Same volume</dt>
+<dd>On, you hear the louder mix at the volume it had, so you can judge the sound and not just the level. Only your speakers are turned down: Rec, Keep and Grab still get the full loudness, and the master's meters show it. It is off again after a reload.</dd>
+</dl>
+<p>Loudness is saved with the Mix and in Scenes. Same volume is not.</p>
 <div class="note"><p>Every instrument leaves its own output at the same level standard, so a mix of several channels at their default levels sits at a sensible loudness without touching the master.</p></div>
 
 <h2 id="adding">Adding and removing instruments<a class="anchor" href="#adding" aria-label="Link to this section">#</a></h2>
