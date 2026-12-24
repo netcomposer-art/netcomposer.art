@@ -1,4 +1,4 @@
-import{a3 as xe,a4 as Se,a5 as U,a6 as Me,p as ke,a7 as Ae,a8 as Pe,D as Ee,a9 as ce}from"./index-D6_I7Z3-.js";import{h as We}from"./preset-store-CFfUdBSE.js";import"./share-link-BHT8o5oR.js";const De=`
+import{a9 as xe,aa as Se,ab as U,ac as Me,p as ke,ad as Ae,ae as Pe,D as Ee,af as ce}from"./index-DMFC5Ur-.js";import{h as We}from"./preset-store-Df3B-ALA.js";import"./share-link-pWb_RYlm.js";const De=`
 /* What is in each preset (opts.info, 2026-12-21, option C). Nothing below applies without it. The name never gives way:
    the components line after it is cut first. The descriptor columns line up down the list, under their labels in
    the count line; in a narrow list they go under the name. */

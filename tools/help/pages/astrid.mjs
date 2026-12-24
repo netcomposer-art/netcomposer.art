@@ -87,6 +87,8 @@ export default {
 <dd>In Wavetable mode: which table to read, where in it you are (moving it morphs from one wave to the next), and a bend for a brighter, edgier tone. A picture shows one cycle as it sounds now.</dd>
 <dt>Ground</dt>
 <dd>A wavetable made of live ground motion from <a href="/help/aria/">ARIA</a>, a few seconds behind. <strong>Speed</strong> moves through it in real time, or 10 or 100 times faster through the last 30 minutes. <strong>Freeze</strong> holds the shape still until you release it.</dd>
+<dt id="lucy-wave">A wave from LUCY</dt>
+<dd>In <a href="/help/lucy/#play-it">LUCY</a>, a loop under 50 ms can be sent here. It takes OSC 1's place under its own name, and the rest of your sound stays as it is. <span class="ui">Undo</span> under the Table menu puts OSC 1 back. If the loop holds several cycles, <strong>Position</strong> moves through them. The wave is saved with the sound, so you can delete the take. A sound holds one wave from LUCY; OSC 2 can play it too, from its Table menu.</dd>
 <dt id="voices">Voices</dt>
 <dd><span class="ui">Poly</span> plays chords. <span class="ui">Mono</span> plays one note at a time, the newest key winning. <span class="ui">Legato</span> is Mono, but a note played over a held one only moves the pitch.</dd>
 <dt>Glide</dt>
