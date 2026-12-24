@@ -82,9 +82,15 @@
 <p>Zoom in far enough and a loop becomes a tone. In the take opened large, zoom goes past 128× to 8k×, then <span class="ui">Samples</span>: one dot per sample. Deep in, the labels are milliseconds.</p>
 <dl class="controls">
 <dt>Start, End, Length</dt><dd>In milliseconds: type a value, or nudge with ◀ ▶ (ten with <kbd>Shift</kbd>). With Snap Off a nudge is one sample; with Zero it is the next rising zero crossing.<span class="range">shortest loop 1 ms (Off or Zero) · a 16th with the other snaps</span></dd>
-<dt>Pitch</dt><dd>Under 50 ms the loop's pitch shows: hertz, the nearest note and cents. A loop is a whole number of samples, so it lands close to a note, not always on it.</dd>
+<dt>Pitch</dt><dd>Under 50 ms the loop's pitch shows: hertz, the nearest note and cents. A loop is a whole number of samples, so it lands close to a note, not always on it. A loop that holds several cycles shows the note you hear, that of one cycle.</dd>
 <dt>Crossfade</dt><dd>Blends the loop's end into the audio just before Start, so the join doesn't click or dip.<span class="range">0 to 50% of the loop</span></dd>
 <dt>Drone</dt><dd>A loop shorter than a 16th runs free as a drone: it ignores the bar and the tempo and plays at its own pitch. Longer loops stay in time with the song. Download and Send to NYX write about two seconds of the drone, so NYX gets a playable note.</dd>
+</dl>
+<h3 id="play-it">Play it<a class="anchor" href="#play-it" aria-label="Link to this section">#</a></h3>
+<p>Under 50 ms a loop is an oscillator, whatever it was cut from: a voice, a bass, a door. A small keyboard appears in the take opened large.</p>
+<dl class="controls">
+<dt>The keys</dt><dd>Click them, use the computer keys (<kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd>, from C) or a MIDI keyboard. Play chords if you like. <kbd>Z</kbd> and <kbd>X</kbd> move an octave down and up. Every key is its true note, whatever Tune is. The first key stops the running loop; <span class="ui">Play take</span> brings it back.</dd>
+<dt>Send to ASTRID as a wave</dt><dd>The loop becomes a wavetable on <a href="/help/astrid/#lucy-wave">ASTRID</a>'s OSC 1, with ASTRID's filter, envelopes and voices. ASTRID opens, says what the wave replaced and offers Undo. With no ASTRID in the Studio, it adds one. The wave goes as recorded, before the Hacks.</dd>
 </dl>
 <h3 id="tune">Tune<a class="anchor" href="#tune" aria-label="Link to this section">#</a></h3>
 <p>In the take opened large, <span class="ui">Tune</span> shows the note heard from Start to End and moves it to fit the song. The speed never changes, so it stays in time, and you hear each change as the loop plays.</p>
@@ -141,7 +147,7 @@
 <li><strong>In the Studio</strong>, LUCY can record the Master and plays into its own Mix channel. It comes in with the Studio's Play but has its own Play and Stop.</li>
 <li><strong>With LUPA</strong>, LUCY records voice passes: LUPA's <span class="ui">+ Voice</span>, or LUCY's Record while LUPA jams, records the next whole loop from LUCY's mic. See <a href="/help/lupa/#voice">LUPA</a>.</li>
 <li><strong>On its own page</strong> (<a href="/lucy/">/lucy/</a>), LUCY records the mic or Computer audio at its own tempo.</li>
-<li>LUCY takes no notes: MIDI keyboards and CALLIOPE don't play it.</li>
+<li>MIDI keyboards play LUCY only while a <a href="#play-it">loop under 50 ms</a> is open large. CALLIOPE doesn't play it, and LUPA doesn't record those keys: for that, send the loop to ASTRID.</li>
 </ul>
 
 <h2 id="tips">Tips<a class="anchor" href="#tips" aria-label="Link to this section">#</a></h2>
