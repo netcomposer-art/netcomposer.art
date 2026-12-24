@@ -48,7 +48,7 @@ export default {
 <li><a href="/help/olive/">OLIVE · Bass</a><span>The bass line sequencer with the Acid and Deep voices.</span></li>
 <li><a href="/help/nyx/">NYX · Sampler</a><span>Sixteen pads, a step grid, the Library, chopping and Instrument mode.</span></li>
 <li><a href="/help/lucy/">LUCY · Audio</a><span>Record loops from your mic, your computer or the Studio's master.</span></li>
-<li><a href="/help/calliope/">CALLIOPE · Generator</a><span>Chord pads, progressions, rhythm styles and an arp that play other instruments.</span></li>
+<li><a href="/help/calliope/">CALLIOPE · Generator</a><span>Chords in a row, what could come next, and how other instruments play them.</span></li>
 <li><a href="/help/vane/">VANE · Arp</a><span>Up to four arp lanes that never restart, a Drone lane and the Catcher.</span></li>
 <li><a href="/help/lupa/">LUPA · Looper</a><span>Play in laps; every lap becomes a pass you can edit. Sections, songs, MIDI export.</span></li>
 <li><a href="/help/olga/">OLGA · LFO</a><span>Four Global LFOs that every instrument can use.</span></li>
