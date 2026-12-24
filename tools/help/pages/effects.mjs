@@ -220,6 +220,6 @@ ${fx([
 <p><strong>Plugins.</strong> Add also has a Plugins section for effects from files on your computer: <span class="ui">Load plugin folder…</span> or <span class="ui">Load plugin from files…</span> pick a <code>plugin.json</code> and its file, say who made it, and run only after <span class="ui">Load and run</span>. A copy is kept in this browser. A plugin that crashes is stopped and its card says so; the mix plays on.</p>
 
 <h2 id="sends">Sends</h2>
-<p>Each channel's <strong>A</strong> and <strong>B</strong> knobs feed two shared effects: <strong>A · Reverb</strong> and <strong>B · Delay</strong>. The master's <span class="ui">Sends</span> button shows or hides them; it is outlined while a channel sends to them, and they sound either way. Folded, click a column to open it. Sending several instruments to one reverb puts them in the same room.</p>
+<p>Each channel's <strong>A</strong> and <strong>B</strong> knobs feed two shared effects: <strong>A · Reverb</strong> and <strong>B · Delay</strong>. Halfway is about half as loud (−10 dB); all the way is 0 dB. The master's <span class="ui">Sends</span> button shows or hides them; it is outlined while a channel sends to them, and they sound either way. Folded, click a column to open it. Sending several instruments to one reverb puts them in the same room.</p>
 `,
 };
