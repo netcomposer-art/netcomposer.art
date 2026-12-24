@@ -43,6 +43,8 @@ export default {
 <dd>Connects a MIDI keyboard. See <a href="#midi">MIDI keyboards</a>.</dd>
 <dt>Picker</dt>
 <dd>Connects the Sample Picker, a separate app that runs on your own computer, to the Studio. Once connected it shows a NYX's pads and loads sounds onto them. Without the Picker running, leave this off.</dd>
+<dt>Hear a sound in your track</dt>
+<dd>With the Studio playing, hold <kbd>Shift</kbd> in the Picker and move over a sound, or choose <span class="ui">In your track</span>. Loops join at their place in the bar, at your tempo, and one-shots repeat in time.</dd>
 <dt id="look">Look</dt>
 <dd>Theme (System, Light or Dark), skin (Prussian, Graphite, Oxide, Steel, Verdigris) and panels (Outlined or Filled). Kept in this browser and applied to every instrument. Instrument colours stay the same in every skin.</dd>
 <dt id="help-mode">?</dt>
