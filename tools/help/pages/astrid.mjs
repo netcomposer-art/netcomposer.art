@@ -84,7 +84,11 @@ export default {
 <dt>Waveform</dt>
 <dd>Sine (pure, no harmonics, good for sub bass), Triangle (mellow, flute-like), Square (hollow and woody), Saw (bright and buzzy, the classic string and brass sound), Noise (no pitch: for hats, wind and texture). <strong>Pulse width</strong> sets the square's duty cycle: 50% is hollow, narrower is thinner and more nasal.</dd>
 <dt>Wavetable · Position · Warp</dt>
-<dd>In Wavetable mode: which table to read, where in it you are (moving it morphs from one wave to the next), and a bend for a brighter, edgier tone. A picture shows one cycle as it sounds now.</dd>
+<dd>In Wavetable mode: which table to read, where in it you are (moving it morphs from one wave to the next), and a bend for a brighter, edgier tone. The picture shows every wave in the table, front to back; the lit one is what plays now, and it moves with Position while notes sound. The corner button opens it larger.</dd>
+<dt id="sweep">Sweep</dt>
+<dd>Moves Position by itself: <span class="ui">Slow</span>, <span class="ui">Fast</span> or <span class="ui">By envelope</span> (once through the table, on every note). It sets a row of <span class="ui">Modulation</span> for you, so change the row as you like. If both rows are in use, or both LFOs move something else, it says so.</dd>
+<dt id="moving-tables">Moving tables</dt>
+<dd>64 waves cut along a real sound, so a sweep sounds like the sound itself moving. <strong>Singer</strong>, <strong>String</strong> and <strong>Bass</strong> come with ASTRID. Make your own: <span class="ui">From a file…</span> in the Table menu, drop an audio file on the picture, or send a stretch from <a href="/help/lucy/#moving-table">LUCY</a>. It comes in already sweeping, and <span class="ui">Undo</span> puts everything back. For a file, set <strong>Start</strong> and <strong>Length</strong> (8 seconds at most); <strong>Even</strong> keeps a sweep about as loud, <strong>As recorded</strong> keeps the sound's own swells. One note at a time works best: chords, drums and noise become a buzzing tone with their colour. The table is saved with your sound, up to two in one sound (one for each oscillator), and goes with a shared link.</dd>
 <dt>Ground</dt>
 <dd>A wavetable made of live ground motion from <a href="/help/aria/">ARIA</a>, a few seconds behind. <strong>Speed</strong> moves through it in real time, or 10 or 100 times faster through the last 30 minutes. <strong>Freeze</strong> holds the shape still until you release it.</dd>
 <dt id="lucy-wave">A wave from LUCY</dt>
@@ -125,6 +129,7 @@ export default {
 <dt>Source</dt>
 <dd>What moves the setting:
 <ul>
+<li><strong>Each note</strong>: goes once from 0 to full over every note, in the row's <strong>Time</strong>. It is what <a href="#sweep">Sweep By envelope</a> uses.</li>
 <li><strong>LFO 1, LFO 2, Manual</strong>: ASTRID's own <a href="#shared-modulators">shared modulators</a>.</li>
 <li><strong>Global LFO 1 to 4</strong>: the Studio's LFOs from <a href="/help/olga/">OLGA</a>, in phase in every instrument.</li>
 <li><strong>PETRA's drums</strong> (Kick, Snare, Clap, Hat closed, Hat open, Rim, Tom, Crash, Ride, Metal, Shaker, Any hit): each hit moves the setting. They read <span class="ui">silent</span> when no PETRA plays that drum.</li>
@@ -190,5 +195,7 @@ export default {
 <li>Route Manual to Cutoff and Resonance together, then sweep both with one slider.</li>
 <li>Store variations of a sound in slots 1 to 0 and switch between them with the number keys while a pattern plays.</li>
 </ul>
+<h2 id="credits">Credits</h2>
+<p>The String and Bass wavetables are made from two notes of <a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments</a> by nbrosowsky, under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. They were shortened and analysed, and the bass was also distorted and filtered. Singer is made by computer.</p>
 `,
 };

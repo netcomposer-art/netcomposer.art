@@ -40,5 +40,7 @@ Kept under their own licenses:
 - create/synth-audio/: its own LICENSE in that folder.
 - Fonts in create/fonts/: Inter and IBM Plex Mono, SIL Open Font License
   1.1 (OFL.txt and IBMPlexMono-OFL.txt beside them).
-- Third-party code and fonts inside each built app: listed in that app's
-  NOTICE in the TRIKI repository.
+- Third-party code, fonts and sounds inside each built app: listed in that
+  app's NOTICE in the TRIKI repository. ASTRID's String and Bass wavetables
+  are made from tonejs-instruments by nbrosowsky, CC BY 3.0
+  (https://creativecommons.org/licenses/by/3.0/).
