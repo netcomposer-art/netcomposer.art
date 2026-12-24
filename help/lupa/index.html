@@ -44,6 +44,7 @@
 <dt>Tempo</dt><dd>The song's tempo: the Studio's. It locks once Pass 1 exists.</dd>
 <dt>Length</dt><dd>How long one lap is. Once there are passes it only gets longer, and what is there repeats (see <a href="#grow">A longer loop</a>).<span class="range">1 to 32 bars · default 8</span></dd>
 <dt>Time</dt><dd>The song's time signature. Length, the click, Wait, shifting and Export MIDI follow it.<span class="range">2/4 to 9/4 · default 4/4</span></dd>
+<dt id="key">Key</dt><dd>The key the song is in, for LUCY's <a href="/help/lucy/#tune">Match song</a>. LUPA suggests one from the notes you record, shown with a question mark until you choose; a dash means the notes don't say yet. Changing it never changes what plays.</dd>
 <dt>Recording starts</dt><dd>How a recording begins. <span class="ui">Count-in</span>: one bar of clicks, counted over every tab, then the pass. <span class="ui">No count-in</span>: at once. <span class="ui">Wait</span>: it waits for the first sound from any instrument, and the loop starts on that beat. In Play it is greyed: the loop starts at once. A first note played a little early (up to 150 ms, never more than a 16th) counts for the first beat.</dd>
 <dt>Instruments</dt><dd><span class="ui">Sit out</span>: only your passes, the click and what you play. <span class="ui">Play along</span>: every instrument's own pattern plays under the song.</dd>
 <dt>Quantize · Strength</dt><dd>Moves notes onto the grid when they replay (Off, 1/4, 1/8, 1/8T, 1/16, 1/32), and how far (Strength, shown when Quantize is on: 50, 75 or 100%). It is for every pass that has no Quantize of its own. Off plays them as you played them. Passes always keep what you played.</dd>
@@ -84,6 +85,7 @@
 <li><strong>Pattern passes</strong>: an instrument's own pattern, recorded once and again when it changes. It doesn't replay while that instrument plays its pattern itself.</li>
 <li><strong>Knob passes</strong>: the knobs you moved in a lap. They move again on replay. If you grab a knob yourself, the pass lets go of it until the lap ends.</li>
 <li><strong>Voice passes</strong>: audio from LUCY's mic. See <a href="#voice">Voice passes</a>.</li>
+<li id="from-lucy"><strong>Sounds from LUCY</strong>: part of a take, put in the song with LUCY's <a href="/help/lucy/#add-to-song">Add to song</a>. They are voice passes too, so you can trim, fade, reverse, move and mute them.</li>
 </ul>
 <h3 id="select">Select, merge and group<a class="anchor" href="#select" aria-label="Link to this section">#</a></h3>
 <p><kbd>Shift</kbd>-click a pass to select it, and the next ones to add them. On a phone, tap <span class="ui">Select</span>, then the passes. <kbd>Esc</kbd> clears. With more than one selected:</p>

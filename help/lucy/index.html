@@ -72,7 +72,7 @@
 <dt>Snap</dt><dd>What the markers snap to: off; <span class="ui">Zero</span>, the nearest point where the wave crosses zero going up, so the loop joins without a click; or a bar, a beat, an eighth or a sixteenth at the take's tempo, so the loop is whole beats and sits in time.</dd>
 <dt>Timing ◀ ▶</dt><dd>Plays the take a millisecond earlier or later (ten with Shift). Double-click the value for 0. The recording is never changed.</dd>
 <dt>Normalize</dt><dd>On, the take plays at TRIKI's level, so a quiet one fits the mix; it never pushes a peak past −3 dBFS. Off, it plays as recorded. The audio itself never changes.</dd>
-<dt>Facts</dt><dd>Where it came from (Mic, Master, Computer audio, File or LUPA), its bars, seconds, the tempo it was recorded at, mono or stereo, sample rate, and when. At another tempo a take plays faster or slower, and its pitch follows.</dd>
+<dt>Facts</dt><dd>Where it came from (Mic, Master, Computer audio, File or LUPA), its bars, seconds, the tempo it was recorded at, mono or stereo, sample rate, and when. At another tempo a take plays faster or slower, and its pitch follows; a take you have <a href="#tune">tuned</a> keeps its pitch.</dd>
 <dt>⋯</dt><dd>Download as WAV, or Delete (Undo in the message brings it back).</dd>
 </dl>
 <p>Click a waveform to open the take large: drag Start and End (with <kbd>⌘</kbd> or <kbd>Ctrl</kbd> to place them freely, <kbd>Shift</kbd> with the arrows to move a bar), set Snap, Normalize and Timing, Reset, and Play the loop.</p>
@@ -86,6 +86,26 @@
 <dt>Crossfade</dt><dd>Blends the loop's end into the audio just before Start, so the join doesn't click or dip.<span class="range">0 to 50% of the loop</span></dd>
 <dt>Drone</dt><dd>A loop shorter than a 16th runs free as a drone: it ignores the bar and the tempo and plays at its own pitch. Longer loops stay in time with the song. Download and Send to NYX write about two seconds of the drone, so NYX gets a playable note.</dd>
 </dl>
+<h3 id="tune">Tune<a class="anchor" href="#tune" aria-label="Link to this section">#</a></h3>
+<p>In the take opened large, <span class="ui">Tune</span> shows the note heard from Start to End and moves it to fit the song. The speed never changes, so it stays in time, and you hear each change as the loop plays.</p>
+<dl class="controls">
+<dt>The note</dt><dd>What is heard now, how many cents sharp or flat, and whether it is in the song's key. In a phrase it is the note heard longest, with the others listed. A chord, drums or noise says <span class="ui">No clear note</span>: tune those by ear.</dd>
+<dt>Match song</dt><dd>The smallest move that puts every note heard into the song's key, on pitch. The key is set in <a href="/help/lupa/#key">LUPA</a>.</dd>
+<dt>The notes</dt><dd>The key's notes. Click one to bring the main note there, the short way up or down.</dd>
+<dt>Semitones · Fine</dt><dd>Move it by hand.<span class="range">±24 semitones · ±100 cents</span></dd>
+<dt>Keep voice natural</dt><dd>On: the same person, singing higher or lower. Off: the voice gets smaller or bigger with the notes. It starts On for a sung take from the mic and Off for everything else; after that it stays as you set it.</dd>
+<dt>Back to as recorded</dt><dd>Takes the tuning off.</dd>
+</dl>
+<p>A tuned take keeps its pitch when the song's tempo changes. Each snippet keeps its own tuning. Send to NYX, Download and Add to song use what you hear, tuned.</p>
+<p>A loop shorter than a 16th is a tone, so its note is exact, from its length. Match song puts it on pitch.</p>
+<h3 id="add-to-song">Add to song<a class="anchor" href="#add-to-song" aria-label="Link to this section">#</a></h3>
+<p>Found a good bit in a take? Set Start and End around it, tune it if you like, then click <span class="ui">Add to song</span>. It becomes a pass of its own in <a href="/help/lupa/#from-lucy">LUPA</a>.</p>
+<dl class="controls">
+<dt>Loop it</dt><dd>Round and round, in time. The menu says how often: every beat, bar, two bars and so on, the shortest that holds the whole sound. A sound longer than the song's loop makes the loop longer, and one Undo takes both back.</dd>
+<dt>Play it once</dt><dd>Once each time the song's loop comes around, from the bar and beat you choose.</dd>
+<dt>Hold it</dt><dd>For a loop shorter than a 16th, in place of Loop it: one note, as long as the loop.</dd>
+</dl>
+<p>The song gets its own copy. Move the markers, tune the take again or delete it, and the song still plays what you added. <span class="ui">Undo</span> next to the message takes it out again. With no LUPA in the Studio, Add to song adds one.</p>
 <h3 id="snippets">Snippets<a class="anchor" href="#snippets" aria-label="Link to this section">#</a></h3>
 <p>In the take opened large, <span class="ui">Snippets</span> keeps up to ten Start–End pairs, so you can try a few cuts before you send one to <a href="/help/nyx/">NYX</a>. They are kept with the take, after a reload and in the Studio's Presets.</p>
 <dl class="controls">
@@ -96,7 +116,7 @@
 <p>A slot holding a snippet is filled; an empty one is dashed. The numbers over the waveform show where each snippet is. Send to NYX sends whatever Start and End are set, so recall a snippet, play it, then send it, or send them all at once with <a href="#send">All snippets</a>.</p>
 <h3 id="undo">Undo for Start and End<a class="anchor" href="#undo" aria-label="Link to this section">#</a></h3>
 <p>Try Start and End as many ways as you like: <span class="ui">Undo</span> puts the last move back, and <span class="ui">Redo</span> puts it forward again. In the take opened large they sit at the foot; hover Undo and a dashed line shows where the marker goes back to. On a take's card, a quiet Undo shows next to ⋯ while there is something to undo. <kbd>⌘</kbd> <kbd>Z</kbd> (<kbd>Ctrl</kbd> <kbd>Z</kbd>) is Undo and <kbd>Shift</kbd> with it is Redo.</p>
-<p>One step is a whole drag, one arrow press (held or not), Home or End, a double-click, Reset, or a snippet recall. Undoing a recall that is waiting for the loop's end cancels it. Each take remembers its last 50 steps until you reload the page or load a Scene.</p>
+<p>One step is a whole drag, one arrow press (held or not), Home or End, a double-click, Reset, a snippet recall, or a change to Tune. Undoing a recall that is waiting for the loop's end cancels it. Each take remembers its last 50 steps until you reload the page or load a Scene.</p>
 <h3 id="load-files">Loading audio files<a class="anchor" href="#load-files" aria-label="Link to this section">#</a></h3>
 <p>Click <span class="ui">Load file</span> above the takes, or drag audio files from your computer onto LUCY and drop them anywhere on the page. On a phone or tablet, tap the empty area to choose a file. Up to 8 files at a time; each becomes a take marked <span class="ui">File</span>, kept in this browser.</p>
 <dl class="controls">
