@@ -1,8 +1,8 @@
 app: ASTRID (NetComposer Synth)
 repo: netcomposer-art/triki
 path: apps/astrid
-commit: 017700fa5933116d0fc961656b2f9632f02d3926
-built: 2026-12-22T02:25:12.804Z
+commit: f0798661523e066e72c0193274b0c4b9551aa97a
+built: 2026-12-24T04:53:05.105Z
 base: /synth/
 api: https://synth.netcomposer.art
 migrate-from: https://synth.netcomposer.art
