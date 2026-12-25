@@ -1,7 +1,7 @@
 repo: netcomposer-art/triki
 path: packages/nc-ui
-commit: 017700fa5933116d0fc961656b2f9632f02d3926
-branch: HEAD
+commit: 7531a92d5e365b18af28419561746f367371895c
+branch: lupa-quiet
 version: 0.2.0
-date: 2026-12-22T02:25:07.030Z
+date: 2026-12-25T19:37:30.631Z
 base: /nc-ui/
