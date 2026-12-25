@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CALLIOPE / Generator — TRIKI Help</title>
-<meta name="description" content="CALLIOPE, TRIKI's note generator: modes, the chord library, sixteen chord pads, progressions, rhythm styles and the arp, targets and ARIA inputs.">
+<meta name="description" content="CALLIOPE, TRIKI's chords: a chain of chords drawn as flowing voices, what could come next, sixteen pads, every chord there is, how they're played and which instruments play them.">
 <link rel="canonical" href="https://netcomposer.art/help/calliope/">
 <link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
 <link rel="stylesheet" href="/nc-ui/nc-ui.css">
@@ -22,84 +22,92 @@
 <details class="pages-phone"><summary>All help pages</summary><ul><li class="nav-group"><span class="nav-head">Start</span><ul><li><a href="/help/">Help home</a></li><li><a href="/help/studio/">Studio</a></li></ul></li><li class="nav-group"><span class="nav-head">Instruments</span><ul><li><a href="/help/astrid/">ASTRID · Synth</a></li><li><a href="/help/petra/">PETRA · Rhythm</a></li><li><a href="/help/olive/">OLIVE · Bass</a></li><li><a href="/help/nyx/">NYX · Sampler</a></li><li><a href="/help/lucy/">LUCY · Audio</a></li></ul></li><li class="nav-group"><span class="nav-head">Modules</span><ul><li><a href="/help/calliope/" aria-current="page">CALLIOPE · Generator</a></li><li><a href="/help/vane/">VANE · Arp</a></li><li><a href="/help/lupa/">LUPA · Looper</a></li><li><a href="/help/olga/">OLGA · LFO</a></li><li><a href="/help/layers/">LAYLA · Layers</a></li><li><a href="/help/aria/">ARIA · Situation</a></li></ul></li><li class="nav-group"><span class="nav-head">Reference</span><ul><li><a href="/help/effects/">Effects</a></li><li><a href="/help/glossary/">Glossary</a></li><li><a href="/help/troubleshooting/">Troubleshooting</a></li></ul></li></ul></details>
 <ol class="crumbs" aria-label="Breadcrumbs"><li><a href="/">TRIKI</a></li><li><a href="/help/">Help</a></li><li aria-current="page">CALLIOPE · Generator</li></ol>
 <h1>CALLIOPE <span class="kind">/ Generator</span></h1>
-<p class="lede">CALLIOPE makes no sound of its own. It plays chords, progressions, rhythms and arps into the Studio's instruments, on the Studio clock.</p>
-<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#overview">What it is for</a></li><li><a href="#mode">Mode</a></li><li><a href="#chord">Chord</a></li><li><a href="#pads">Chord pads</a></li><li><a href="#rhythm">Rhythm</a></li><li><a href="#targets">Targets</a></li><li><a href="#studio">In the Studio and on its own page</a></li><li><a href="#tips">Tips</a></li></ol></nav>
+<p class="lede">CALLIOPE makes no sound of its own. You put chords in a row, and it plays them into the Studio's instruments, in time.</p>
+<nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#overview">What it is for</a></li><li><a href="#song">Chords for a song</a></li><li><a href="#chain">The chords</a></li><li><a href="#choose">Choosing a chord</a></li><li><a href="#played">How they're played</a></li><li><a href="#who">Who plays</a></li><li><a href="#studio">In the Studio and on its own page</a></li><li><a href="#tips">Tips</a></li></ol></nav>
 <h2 id="overview">What it is for<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
-<p>Harmony and patterns without playing them by hand. Pick a chord or a progression, choose how it is played, and send it to <a href="/help/astrid/">ASTRID</a> as chords, to <a href="/help/olive/">OLIVE</a> or <a href="/help/nyx/">NYX</a> as roots. Click chord pads to change the harmony live.</p>
-<p>The page has <a href="#mode">Mode</a> (01), <a href="#chord">Chord</a> (01a), <a href="#pads">Chord pads</a> (02), <a href="#rhythm">Rhythm</a> (03) and <a href="#targets">Targets</a> (04).</p>
+<p>Finding chords that go together, without having to know why. It asks three things, from the top of the page down: <a href="#chain">which chords</a>, <a href="#played">how they're played</a>, and <a href="#who">who plays</a>. <a href="/help/astrid/">ASTRID</a> plays the chords; <a href="/help/olive/">OLIVE</a> and <a href="/help/nyx/">NYX</a> take their roots.</p>
+<p>A quick start: press <span class="ui">Play</span>, then click one of the eight chords under <span class="ui">Could come next</span>. It joins the chain and plays from the next bar. Click another. Undo takes back anything.</p>
+<p>With <a href="/help/lupa/#chords">LUPA</a> in the Studio, the chords you make are your song's: see <a href="#song">Chords for a song</a>.</p>
 <dl class="controls">
-<dt>Play</dt><dd>Plays CALLIOPE: its targets play what you set here. While LUPA records, it keeps what CALLIOPE plays; Stop leaves the loop playing it.</dd>
-<dt>Save · Load</dt><dd>Download CALLIOPE's settings, pads and targets as a file, or load one. What plays changes on the next beat.</dd>
+<dt>Play</dt><dd>With LUPA: starts the song, chords and all, as LUPA's Start does. Without it: plays the chords, from the one selected. When something else is already playing it says <span class="ui">Play along</span>.</dd>
+<dt>Key</dt><dd>The key the choices are made in. Choosing another leaves your chords where they are; <span class="ui">Move them too</span> beside the message moves them.</dd>
+<dt>Undo</dt><dd>Takes back the last change, then the one before it. <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd>.</dd>
+<dt>Save · Load</dt><dd>Download the chords, pads and settings as a file, or load one. What plays changes on the next beat.</dd>
 <dt>Panic</dt><dd>Stops every note CALLIOPE is playing. It plays on from the next step.</dd>
 </dl>
 
-<h2 id="mode">Mode<a class="anchor" href="#mode" aria-label="Link to this section">#</a></h2>
+<h2 id="song">Chords for a song<a class="anchor" href="#song" aria-label="Link to this section">#</a></h2>
+<p>With LUPA in the Studio, every section of the song has its own chords. Its sections are at the top of the page: click one to work on it, here and in LUPA. LUPA plays the chords with the song, and one Undo covers both.</p>
+<p>A section with no chords yet offers three ways to start:</p>
 <dl class="controls">
-<dt>Mode</dt><dd><span class="ui">Off</span> rests. <span class="ui">Single</span> plays the Note. <span class="ui">Chord</span> plays the chord, pads and progression. <span class="ui">Random</span> picks notes from the Octave up (Range sets how many octaves).</dd>
-<dt>Note</dt><dd>The root note, and the key of a progression.</dd>
-<dt>Octave</dt><dd>The octave the notes start from (C3 is the octave below middle C).<span class="range">1 to 6</span></dd>
+<dt>Fit what's playing</dt><dd>Chords that go with the bass line you recorded, or with the section's other notes, in the song's key. When it can't tell, it says so.</dd>
+<dt>A known progression</dt><dd>One people know, in your key.</dd>
+<dt>One chord</dt><dd>Starts at home, or on the chord you just played on a MIDI keyboard. Then find the next one.</dd>
+</dl>
+<p>Your pads are there too, to play: LUPA records them when Record is on. More chords than the section has bars make it longer; fewer go round. The Key is the song's. How they're played belongs to the section, and Who plays to the whole song.</p>
+<p>OLIVE plays the roots only while it is playing: set <span class="ui">Instruments</span> to <span class="ui">Play along</span> in LUPA, or press Play in OLIVE. What you have recorded never changes.</p>
+<p>A second CALLIOPE has chords of its own. LUPA records what it plays, as a pass.</p>
+
+<h2 id="chain">The chords<a class="anchor" href="#chain" aria-label="Link to this section">#</a></h2>
+<p>Each chord is a block, as wide as it is long. Under them every note of every chord is a line, so you see which voices stay and which move, and by how much. A line across shows what plays now.</p>
+<dl class="controls">
+<dt>Click a chord</dt><dd>Selects it. Stopped, you hear it. Playing, CALLIOPE goes to it on the next bar.</dd>
+<dt>⋯</dt><dd><span class="ui">Lasts</span>: half a bar, or 1 to 8 bars. <span class="ui">Lowest note</span>: Automatic picks what moves least from the chord before; or choose which of its notes is at the bottom. Play it again after, Move earlier or later, Put it on a pad, Remove.</dd>
+<dt>Move</dt><dd>Drag a chord along the row, or <kbd>Alt</kbd> with <kbd>←</kbd> <kbd>→</kbd>.</dd>
+<dt>Goes round · Waits for me</dt><dd>For chords that aren't a song's. Goes round plays the chain over and over. Waits for me stays on a chord until you click another.</dd>
+<dt>Known progressions</dt><dd>Puts a progression people know in place of your chords, in your key. The dots say how adventurous it is.</dd>
 </dl>
 
-<h2 id="chord">Chord<a class="anchor" href="#chord" aria-label="Link to this section">#</a></h2>
-<p>The chord that plays when no pad holds and no progression runs. It shows its name, family and notes, for example <span class="ui">Am7 · Minor 7 · Seventh · A3 C4 E4 G4</span>.</p>
+<h2 id="choose">Choosing a chord<a class="anchor" href="#choose" aria-label="Link to this section">#</a></h2>
+<p>With the Studio stopped, rest the pointer on any chord here to hear it. Nothing records that.</p>
 <dl class="controls">
-<dt>Library</dt><dd>Opens the chord library: <strong>Category</strong> (Favorites, Essential, Seventh, Extended, Altered, Experimental), <strong>Search</strong> by name or symbol across every category, and a ★ on each chord to make it a favorite.</dd>
+<dt>Could come next</dt><dd>Eight chords that could follow the selected one. Each is drawn: the lines show how its notes come from the chord before. Under it: Home, In key, or how many of its notes are outside the key. <span class="ui">How far to go</span> moves from close to home to surprising; <span class="ui">How rich</span> goes from three notes to six.</dd>
+<dt>My pads</dt><dd>Sixteen places for chords you like. The star on any chord puts it on a pad, and an empty pad takes the selected chord. × empties one; drag to reorder. A pad sounds the moment you press it. With Just play, LUPA records it when Record is on.</dd>
+<dt>Any chord</dt><dd>Every chord there is, on any root. The ones that belong to your key stand out.</dd>
+<dt>Add after · Swap · Just play</dt><dd>What a click does: put the chord after the selected one, put it in its place, or only sound it. With Just play a pad plays while you hold it, over whatever is playing.</dd>
+</dl>
+<p>Keys: <kbd>1</kbd> to <kbd>8</kbd> choose, <kbd>←</kbd> <kbd>→</kbd> select, <kbd>Delete</kbd> removes. On a MIDI keyboard, the chord you hold sounds and becomes the first choice; its pads are your sixteen.</p>
+
+<h2 id="played">How they're played<a class="anchor" href="#played" aria-label="Link to this section">#</a></h2>
+<p>Each button shows one bar of it.</p>
+<dl class="controls">
+<dt>Held</dt><dd>The notes ring until the chord changes.</dd>
+<dt>Drift · Pulse · Push · Strum · Broken · Offbeat · Arp</dt><dd>Slowly changing shapes; repeated with accents; pushed ahead of the bar; like a guitar; one note at a time around the chord; between the beats; climbing.</dd>
+<dt>More</dt><dd>Block, four walks through the inversions, Oom-pah, Charleston, Skank, Montuno, One note (the root), Random notes, and Silent.</dd>
+<dt>Speed · Note length · Spread</dt><dd>How often it plays, how long each note lasts as a share of its step, and how wide the chord is laid out. Grey when the way you chose has no use for it.</dd>
+<dt>Climb · Order</dt><dd>With Arp: how many octaves, and the order of the notes (the same orders as <a href="/help/astrid/#arp">ASTRID's arp</a>). Euclidean adds Hits, Steps and Turn.</dd>
+<dt>More options</dt><dd><span class="ui">Extra notes</span>: how often a 9th, 11th or 13th that suits the chord joins it. <span class="ui">Strum</span>: spread the notes in time, down on the beat and up off it. <span class="ui">Octave</span>. <span class="ui">Beat</span>: straight, dotted or triplets. <span class="ui">Voices flow</span> moves each chord as little as it can; <span class="ui">Chords jump</span> plays every one from its root.</dd>
 </dl>
 
-<h2 id="pads">Chord pads<a class="anchor" href="#pads" aria-label="Link to this section">#</a></h2>
-<p>Sixteen pads that play your chords. Click a pad: its chord plays from the next beat and holds. With the Studio stopped you hear it at once. A held pad pauses the Progression; click a Progression step to go back to it.</p>
+<h2 id="who">Who plays<a class="anchor" href="#who" aria-label="Link to this section">#</a></h2>
+<p>Every instrument in the Studio that can play from CALLIOPE, with what it takes. A pink light shows when it sounds.</p>
 <dl class="controls">
-<dt>Root</dt><dd><span class="ui">Pad root</span>: each pad plays its own root. <span class="ui">Follow root</span>: pads keep only the chord type and play on the Note.</dd>
-<dt>⋯</dt><dd>A pad's menu: its chord, root and inversion, or empty it. Starring a favorite fills the first empty pad.</dd>
-<dt>Reorder</dt><dd>Drag a pad, or <kbd>Alt</kbd> with the arrow keys.</dd>
+<dt>ASTRID</dt><dd>The chord, its root, its top note, or Off.</dd>
+<dt>OLIVE</dt><dd>The root, in its own rhythm: each of its steps plays the root of the chord at that moment.</dd>
+<dt>NYX</dt><dd>The root, on the pads you set to follow.</dd>
+<dt>Octave</dt><dd>Up to three octaves up or down, for that instrument.</dd>
 </dl>
-<h3 id="progression">Progression<a class="anchor" href="#progression" aria-label="Link to this section">#</a></h3>
+<p>Until you choose yourself, CALLIOPE turns on the best instrument it finds: the first ASTRID, or without one the first OLIVE or NYX. With no ASTRID in the Studio it offers <span class="ui">Add ASTRID</span>. PETRA and LUCY take no notes.</p>
+<h3 id="inputs">Moved by ARIA<a class="anchor" href="#inputs" aria-label="Link to this section">#</a></h3>
+<p>Signals from <a href="/help/aria/">ARIA</a> can steer CALLIOPE's own chords; it isn't shown while you work on a song's. Each can move one thing; Ignore leaves it out.</p>
 <dl class="controls">
-<dt>Progression</dt><dd>A chord progression in the Note's key, from simple (I–V–vi–IV) to advanced (Giant Steps cycle). Dots show how adventurous each is (●○○ to ●●●). ◀ ▶ step through them. Click a chord in the strip to play from it on the next bar line. Off plays the single Chord.</dd>
-<dt>Bars</dt><dd>How long each chord lasts. As written keeps the progression's own lengths.</dd>
-<dt>Inversion</dt><dd>Which chord tone is lowest: Root, 1st, 2nd, 3rd.</dd>
-<dt>Voice leading</dt><dd><span class="ui">Smooth</span> moves each chord to the nearest voicing, so changes move a step instead of jumping. <span class="ui">Fixed</span> keeps the Inversion.</dd>
-</dl>
-
-<h2 id="rhythm">Rhythm<a class="anchor" href="#rhythm" aria-label="Link to this section">#</a></h2>
-<dl class="controls">
-<dt>Style</dt><dd>How the chord is played across the bar: Block, Inversion walk (up, down, up-down, random), Oom-pah, Alberti, Pulse + accents, Charleston, Skank, House stab, Montuno, Push, Strum, Voicing drift. The roll below shows one bar of it on the current chord.</dd>
-<dt>Grid</dt><dd>How often a step plays: from 1/1 to 1/32, with dotted and triplet values.</dd>
-<dt>Arp</dt><dd>Plays the chord one note at a time instead of the Style. With the Studio stopped, turning it on or changing a setting plays one bar at once, so you hear it; Play runs it in time. <strong>latch</strong> on: a pad press holds the pad; off, a pad plays while you press it. <strong>Note order</strong> (the same orders as <a href="/help/astrid/#arp">ASTRID's arp</a>; Euclidean adds Hits, Steps and Rotate), <strong>Octaves</strong> (1 to 4), <strong>Spread</strong> (Compact, Wide, Wider, Maximum) and <strong>Rate</strong> (the Grid and the tempo).</dd>
-<dt>Strum</dt><dd>Spreads the chord's notes in time like a guitar: down on the beat, up off it. Off plays them together.</dd>
-<dt>Tension</dt><dd>How often a colour tone (a 9th, 11th or 13th that suits the chord) joins it.</dd>
-<dt>Gate</dt><dd>How long each note lasts, as a share of its step.<span class="range">default 75%</span></dd>
-</dl>
-<p>With no Synth in the Studio, the Arp says <span class="ui">Add a Synth to hear the arp</span> with an Add Synth button.</p>
-
-<h2 id="targets">Targets<a class="anchor" href="#targets" aria-label="Link to this section">#</a></h2>
-<p><span class="ui">Now playing</span> shows the chord now and what comes next. Under it, every instrument in the Studio has a row:</p>
-<dl class="controls">
-<dt>On</dt><dd>Plays this instrument from CALLIOPE. Off, it plays its own part again.</dd>
-<dt>Role</dt><dd><span class="ui">Chord</span>: every note. <span class="ui">Root</span>: the chord's root only. <span class="ui">Top</span>: the top note only. OLIVE and NYX take the root only and keep their own rhythm: each OLIVE step plays the root of the chord at that beat; NYX's following pads are tuned to it.</dd>
-<dt>Octave</dt><dd>Moves what this instrument gets up or down by whole octaves.<span class="range">−3 to +3</span></dd>
-</dl>
-<p>Until you switch a target on or off yourself, CALLIOPE turns on the best instrument it finds: the first Synth, as Chord; with no Synth, the first Bass or Sampler, as Root. PETRA and LUCY take no notes and aren't listed.</p>
-<h3 id="inputs">Inputs<a class="anchor" href="#inputs" aria-label="Link to this section">#</a></h3>
-<p>Signals from <a href="/help/aria/">ARIA</a> that steer CALLIOPE. Each can set one thing; Ignore leaves it out. They need ARIA in the Studio.</p>
-<dl class="controls">
-<dt>Ground Energy</dt><dd>How much the ground moves. Its normal keeps the Rhythm as set.</dd>
-<dt>Phone Tilt X · Tilt Y · Heading</dt><dd>Tip the phone left or right, forward or back, or turn it, to raise or lower Density, Gate, Tension, Octave or Strum. Centre (or south, for Heading) keeps the Rhythm as set.</dd>
-<dt>Phone Shake</dt><dd>Each shake starts a new phrase, moves to the next chord, or plays the next pad, on the next bar.</dd>
+<dt>Ground Energy · Phone Tilt X · Tilt Y · Heading</dt><dd>Raise or lower Speed, Note length, Extra notes, Octave or Strum around where you set them.</dd>
+<dt>Phone Shake</dt><dd>Starts a new phrase on the next bar, goes to the next chord, or plays the next pad.</dd>
 </dl>
 
 <h2 id="studio">In the Studio and on its own page<a class="anchor" href="#studio" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>CALLIOPE lives in the Studio: it needs instruments to play. Its tab has a pink dot, and each instrument it plays shows a pink dot on its Mix tab. You can add several copies.</li>
 <li>ASTRID shows <span class="ui">Played by CALLIOPE</span> with a way to take its notes back; OLIVE and NYX show a line to take the pitch back.</li>
-<li>On its own page (<a href="/calliope/">/calliope/</a>) you can set it up and save or load its file. What it plays are the Studio's instruments.</li>
+<li>On its own page (<a href="/calliope/">/calliope/</a>) you can set it up and save or load its file, but nothing sounds.</li>
+<li>Songs and files from before December 2026 open and sound the same: a progression is now its chords in a row, and a pad you were holding is that one chord.</li>
 </ul>
 
 <h2 id="tips">Tips<a class="anchor" href="#tips" aria-label="Link to this section">#</a></h2>
 <ul>
-<li>Fill the pads with the chords of a song, then play the song by clicking pads while PETRA and OLIVE run.</li>
-<li>Send the same progression to ASTRID as Chord and to OLIVE as Root, an octave down.</li>
-<li>Style Strum plus a little Tension sounds like a rhythm guitar on a plucked ASTRID patch.</li>
+<li>Set it to Waits for me and Swap, and play the pads like an instrument while PETRA and OLIVE run: each lands on the beat.</li>
+<li>If a change feels too big, look for the choice whose lines stay flattest.</li>
+<li>Try Held with Spread on Wide for a pad sound, or Strum with a few Extra notes for a rhythm guitar.</li>
 </ul>
 <nav class="pager" aria-label="Previous and next page"><a class="prev" href="/help/lucy/"><span>Previous</span>LUCY · Audio</a><a class="next" href="/help/vane/"><span>Next</span>VANE · Arp</a></nav>
 </main>

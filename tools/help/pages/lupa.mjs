@@ -18,7 +18,7 @@ export default {
 <dt>Play · Record</dt><dd><span class="ui">Play</span>: the loop plays and you can try things on any instrument; nothing is recorded. <span class="ui">Record</span>: every lap from the next bar 1 becomes a pass (pressed in a lap's first beat, that lap). <kbd>Shift+Space</kbd> anywhere switches to Record. Press Play to stop recording at once: the lap so far is kept.</dd>
 <dt>Bar</dt><dd>Where the loop is, for example <span class="ui">3 / 8</span>, with a thin line for the lap. The words beside it say what is happening: the section playing, the one that comes next, a count-in, waiting, or the pass being recorded. For the whole song it counts the song's bars and says how long it is.</dd>
 <dt>Metronome</dt><dd>The metronome button turns the click on or off: filled is on, and its needle swings with the beat. The slider beside it is the click's volume (on a phone it is in Setup). The click is never in Rec, Keep or an export.<span class="range">default 50%</span></dd>
-<dt>Undo · Redo</dt><dd>Undo takes back the last thing you did, then the one before it: what you played in this lap, a recorded pass, an edit, a <a href="#sections">check mark</a>, a longer loop, a merge or a split, passes you moved or grouped, everything you do to the sections and the song (names too), and everything you deleted or cleared. A deleted pass comes back in its place with all its settings, and a voice pass with its sound. Point at the button to see what is next. Redo does it again. Mute, Solo, level, Hide, the names of passes and groups, and the settings in the bar are not in it. Undo starts empty after a reload or when you open another song. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
+<dt>Undo · Redo</dt><dd>Undo takes back the last thing you did, then the one before it: what you played in this lap, a recorded pass, an edit, a <a href="#sections">check mark</a>, a longer loop, a section's chords, the key, a merge or a split, passes you moved or grouped, everything you do to the sections and the song (names too), and everything you deleted or cleared. A deleted pass comes back in its place with all its settings, and a voice pass with its sound. Point at the button to see what is next. Redo does it again. Mute, Solo, level, Hide, the names of passes and groups, and the settings in the bar are not in it. Undo starts empty after a reload or when you open another song. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
 </dl>
 
 <h2 id="setup">Setup</h2>
@@ -27,7 +27,7 @@ export default {
 <dt>Tempo</dt><dd>The song's tempo: the Studio's. It locks once Pass 1 exists.</dd>
 <dt>Length</dt><dd>How long one lap is. Once there are passes it only gets longer, and what is there repeats (see <a href="#grow">A longer loop</a>).<span class="range">1 to 32 bars · default 8</span></dd>
 <dt>Time</dt><dd>The song's time signature. Length, the click, Wait, shifting and Export MIDI follow it.<span class="range">2/4 to 9/4 · default 4/4</span></dd>
-<dt id="key">Key</dt><dd>The key the song is in, for LUCY's <a href="/help/lucy/#tune">Match song</a>. LUPA suggests one from the notes you record, shown with a question mark until you choose; a dash means the notes don't say yet. Changing it never changes what plays.</dd>
+<dt id="key">Key</dt><dd>The key the song is in, for LUCY's <a href="/help/lucy/#tune">Match song</a>. LUPA suggests one from the notes you record, shown with a question mark until you choose; a dash means the notes don't say yet. CALLIOPE chooses chords in it. Changing it never changes what plays.</dd>
 <dt>Recording starts</dt><dd>How a recording begins. <span class="ui">Count-in</span>: one bar of clicks, counted over every tab, then the pass. <span class="ui">No count-in</span>: at once. <span class="ui">Wait</span>: it waits for the first sound from any instrument, and the loop starts on that beat. In Play it is greyed: the loop starts at once. A first note played a little early (up to 150 ms, never more than a 16th) counts for the first beat.</dd>
 <dt>Instruments</dt><dd><span class="ui">Sit out</span>: only your passes, the click and what you play. <span class="ui">Play along</span>: every instrument's own pattern plays under the song.</dd>
 <dt>Quantize · Strength</dt><dd>Moves notes onto the grid when they replay (Off, 1/4, 1/8, 1/8T, 1/16, 1/32), and how far (Strength, shown when Quantize is on: 50, 75 or 100%). It is for every pass that has no Quantize of its own. Off plays them as you played them. Passes always keep what you played.</dd>
@@ -74,6 +74,16 @@ export default {
 <dt>Merge</dt><dd>Note passes of the same instrument, heard and in the same sections, become one pass that plays exactly as they did. <span class="ui">Split</span>, in the merged pass's editor, brings them back any time later.</dd>
 <dt>Group</dt><dd>Puts the selected passes under one name. Fold a group to save space; it plays as before. A group has its own mute, solo and level on top of each pass's own. Ungroup leaves the passes as they were.</dd>
 </dl>
+
+<h2 id="chords">Chords</h2>
+<p>Every section can have chords. They have a row of their own above the passes: the chords by name over the bars they last, and their notes flowing from one into the next. They are not a pass, and don't count toward the 32.</p>
+<dl class="controls">
+<dt>+ Chords</dt><dd>Opens <a href="/help/calliope/#song">CALLIOPE</a> on this section, to fit chords to what plays, pick a progression, or start with one chord.</dd>
+<dt>Click the row</dt><dd>Changes the chords, in CALLIOPE.</dd>
+<dt>M</dt><dd>Silences them.</dd>
+<dt>The trash</dt><dd>Takes them out of this section. Undo brings them back.</dd>
+</dl>
+<p>ASTRID plays the chords. OLIVE takes their roots in its own rhythm when it plays along. Chords longer than the section make it longer; shorter ones go round. A new section starts with the chords of the one selected. Print to LUCY and Export MIDI include them.</p>
 
 <h2 id="edit">Editing a pass</h2>
 <p>Click a pass and it opens large, in its instrument's colour, while the loop goes on. <span class="ui">‹ ›</span> goes to the pass before or after; <span class="ui">Done</span> or <kbd>Esc</kbd> goes back to the list. Click the name to rename the pass. Every change is one Undo, and <span class="ui">Back to as played</span> brings back the recording as it was.</p>
