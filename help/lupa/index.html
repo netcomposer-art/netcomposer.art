@@ -25,17 +25,18 @@
 <p class="lede">LUPA works like a tape loop that goes round and round. You add something each time around; every lap you play into becomes a pass that replays through the same instrument.</p>
 <nav class="toc" aria-labelledby="toc-h"><h2 class="toc-h" id="toc-h">On this page</h2><ol><li><a href="#overview">What it is for</a></li><li><a href="#jam">Play and Record</a></li><li><a href="#setup">Setup</a></li><li><a href="#grow">A longer loop</a></li><li><a href="#passes">Passes</a></li><li><a href="#edit">Editing a pass</a></li><li><a href="#voice">Voice passes</a></li><li><a href="#sections">Sections and the song</a></li><li><a href="#songs">Songs and export</a></li><li><a href="#tips">Tips</a></li></ol></nav>
 <h2 id="overview">What it is for<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
-<p>Building a song by playing. Start the loop, play ASTRID, NYX or CALLIOPE, and on the next lap you hear it back while you add the next part. Mute, solo, star and undo passes as you go, and click a pass to change what is in it. Group passes into sections (Intro, Verse, Chorus) and record the order you play them in as the song.</p>
+<p>Building a song by playing. Start the loop, play ASTRID, NYX or CALLIOPE, and on the next lap you hear it back while you add the next part. Mute, solo and undo passes as you go, and click a pass to change what is in it. Group passes into sections (Intro, Verse, Chorus) and put them in order: that is the song.</p>
 <p>Add LUPA from the Mix's Add list (Looper); there is one per Studio. With LUPA in the Studio, the Studio's Play can run LUPA's song: see <a href="/help/studio/#play-mode">What Play plays</a>. Everything stays in this browser.</p>
 
 <h2 id="jam">Play and Record<a class="anchor" href="#jam" aria-label="Link to this section">#</a></h2>
 <p>The bar across the top holds everything that runs the loop, and it stays there while you scroll. Hover over any part of it for a hint.</p>
 <dl class="controls">
 <dt>Start · Stop</dt><dd>Starts the loop. In Play it starts at once. In Record (an empty song always records) it uses Count-in or Wait, as set, then every lap is a pass. <kbd>Space</kbd> anywhere. Stop stops the Studio; a lap you were in is kept if it has notes.</dd>
+<dt>This section · Whole song</dt><dd>What Start plays, once there are two sections. <span class="ui">This section</span> loops the one selected. <span class="ui">Whole song</span> plays the song from its first block to its end, then stops. Changed while the loop plays, the song begins when the lap ends, or stays in the section it is in. With Record on, each lap becomes a pass in the section it was played in.</dd>
 <dt>Play · Record</dt><dd><span class="ui">Play</span>: the loop plays and you can try things on any instrument; nothing is recorded. <span class="ui">Record</span>: every lap from the next bar 1 becomes a pass (pressed in a lap's first beat, that lap). <kbd>Shift+Space</kbd> anywhere switches to Record. Press Play to stop recording at once: the lap so far is kept.</dd>
-<dt>Bar</dt><dd>Where the loop is, for example <span class="ui">3 / 8</span>, with a thin line for the lap. The words beside it say what is happening: the section playing, a count-in, waiting, or the pass being recorded.</dd>
+<dt>Bar</dt><dd>Where the loop is, for example <span class="ui">3 / 8</span>, with a thin line for the lap. The words beside it say what is happening: the section playing, the one that comes next, a count-in, waiting, or the pass being recorded. For the whole song it counts the song's bars and says how long it is.</dd>
 <dt>Metronome</dt><dd>The metronome button turns the click on or off: filled is on, and its needle swings with the beat. The slider beside it is the click's volume (on a phone it is in Setup). The click is never in Rec, Keep or an export.<span class="range">default 50%</span></dd>
-<dt>Undo · Redo</dt><dd>Undo takes back the last thing you did, then the one before it: what you played in this lap, a recorded pass, an edit, a <a href="#sections">check mark</a>, a longer loop, a merge or a split, passes you moved or grouped, sections and steps you added to the song, and everything you deleted or cleared. A deleted pass comes back in its place with all its settings, and a voice pass with its sound. Point at the button to see what is next. Redo does it again. Mute, Solo, level, star, Hide, names and the settings in the bar are not in it. Undo starts empty after a reload or when you open another song. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
+<dt>Undo · Redo</dt><dd>Undo takes back the last thing you did, then the one before it: what you played in this lap, a recorded pass, an edit, a <a href="#sections">check mark</a>, a longer loop, a merge or a split, passes you moved or grouped, everything you do to the sections and the song (names too), and everything you deleted or cleared. A deleted pass comes back in its place with all its settings, and a voice pass with its sound. Point at the button to see what is next. Redo does it again. Mute, Solo, level, Hide, the names of passes and groups, and the settings in the bar are not in it. Undo starts empty after a reload or when you open another song. <kbd>⌘Z</kbd> and <kbd>⇧⌘Z</kbd> (<kbd>Ctrl</kbd> on Windows) in LUPA, or <kbd>Backspace</kbd> and <kbd>Shift+Backspace</kbd> anywhere.</dd>
 </dl>
 
 <h2 id="setup">Setup<a class="anchor" href="#setup" aria-label="Link to this section">#</a></h2>
@@ -61,7 +62,7 @@
 <p>In the new bars most passes only repeat what they play in the first ones. <span class="ui">Print</span>, on a pass's row while some bars loop, turns those repeats into the pass's own notes, so you can change them there without changing the other bars. It sounds the same until you change something. <span class="ui">Print notes</span> does it for every pass at once. Undo takes it back, and so does <span class="ui">Back to as played</span>.</p>
 <p>Open a pass while some bars loop and you see just those bars. Dashed notes repeat other bars and can't be changed until you print them. Print is there for notes, hits, knobs and voice, but not for a pass that is muted, set to <span class="ui">once</span>, or playing at a speed that doesn't fit in the bars.</p>
 <h3 id="print-to-lucy">Print to LUCY<a class="anchor" href="#print-to-lucy" aria-label="Link to this section">#</a></h3>
-<p><span class="ui">Print to LUCY</span>, at the end of the Passes heading, turns what you hear into sound: the next time around the loop is recorded into <a href="/help/lucy/#takes">LUCY</a> as takes, to trim, loop or send to NYX. The bar under the bar numbers shows when it prints. Your passes keep playing, and the takes wait in LUCY until you play them.</p>
+<p><span class="ui">Print to LUCY</span>, above the passes, turns what you hear into sound: the next time around the loop is recorded into <a href="/help/lucy/#takes">LUCY</a> as takes, to trim, loop or send to NYX. The bar under the bar numbers shows when it prints. Your passes keep playing, and the takes wait in LUCY until you play them.</p>
 <dl class="controls">
 <dt>One sound</dt><dd>Everything you hear, mixed, as one take: <span class="ui">Loop 3–4</span>.</dd>
 <dt>One per instrument</dt><dd>A take for each instrument that sounds, all the same length, and one for the reverb and delay if you use them. Played together they are the mix.</dd>
@@ -69,16 +70,14 @@
 <p>What you hear is what prints: Mute, Solo, <span class="ui">Alone</span> and anything you play along, but never the metronome. If LUPA is stopped it starts, goes around once, and prints the second time. <span class="ui">Cancel print</span>, or a click on the bar, stops it; so does changing the loop, its length, the section or the tempo. Afterwards <span class="ui">Show in LUCY</span> takes you there, and <span class="ui">Undo</span> takes the takes out again.</p>
 
 <h2 id="passes">Passes<a class="anchor" href="#passes" aria-label="Link to this section">#</a></h2>
-<p>Each pass is a row: its name and instrument, a picture of what is in it, and its controls. Click it to <a href="#edit">open it</a>. Up to 32 passes; when it is full, delete one to record.</p>
+<p>Each pass is one line: its number, its instrument in that instrument's colour, a picture of what is in it, its level and its controls. A pass you named shows the name too. Point at the number to see what the pass holds and how it is set. Click it to <a href="#edit">open it</a>. Up to 32 passes; when it is full, delete one to record.</p>
 <dl class="controls">
 <dt>M · S</dt><dd>Mute or solo the pass at once. Mute wins over solo. Shift-click any <span class="ui">M</span> to turn every mute off, or any <span class="ui">S</span> to turn every solo off, in the whole song.</dd>
 <dt>Volume</dt><dd>This pass's level, evenly spaced: halfway is about half as loud (−10 dB), all the way left is silent. The dB beside it is what you hear, and the sound itself stays the same at any level. A change is heard from the next beat; a note already sounding rings on as it was. In a song from before this changed, a pass sounds as it did until you move its slider.</dd>
-<dt>☆</dt><dd>Star the passes you like. <span class="ui">Clear unstarred</span> deletes the rest, except hidden passes. Undo brings them back.</dd>
-<dt>Hide (the eye)</dt><dd>Takes the pass off the list to save space. It keeps playing; use <span class="ui">M</span> to silence it. The divider where it was turns slightly lighter: click the line to bring the pass back. When several are hidden next to each other they share one line, and each click brings back the last one hidden. <span class="ui">Show all</span> brings back everything. <span class="ui">Hide all</span> hides every pass, and Shift-clicking several rows lets you hide just those. A new recording always shows.</dd>
+<dt>Hide (the eye)</dt><dd>Takes the pass off the list to save space. It keeps playing; use <span class="ui">M</span> to silence it. The divider where it was turns slightly lighter: click the line to bring the pass back. When several are hidden next to each other they share one line, and each click brings back the last one hidden. The eye above the passes hides them all, and <span class="ui">Show all</span> beside it brings back everything. Shift-click several rows to hide just those. A new recording always shows.</dd>
 <dt>Repeat</dt><dd>A pass shorter than the song: <span class="ui">×N</span> repeats it to fill the song; <span class="ui">once</span> plays it once. While some bars loop by themselves, <a href="#print">Print</a> stands here.</dd>
 <dt>Delete</dt><dd>Deletes the pass. Undo brings it back.</dd>
 </dl>
-<p>What you set in a pass's editor shows in small words under its name: its own quantize, its speed, reversed, trimmed, edited.</p>
 <h3 id="pass-kinds">Kinds of pass<a class="anchor" href="#pass-kinds" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Note passes</strong>: what you played on ASTRID, NYX (and through LAYLA), or what CALLIOPE played. A newer CALLIOPE pass on the same instrument replaces the older one.</li>
@@ -88,7 +87,7 @@
 <li id="from-lucy"><strong>Sounds from LUCY</strong>: part of a take, put in the song with LUCY's <a href="/help/lucy/#add-to-song">Add to song</a>. They are voice passes too, so you can trim, fade, reverse, move and mute them.</li>
 </ul>
 <h3 id="select">Select, merge and group<a class="anchor" href="#select" aria-label="Link to this section">#</a></h3>
-<p><kbd>Shift</kbd>-click a pass to select it, and the next ones to add them. On a phone, tap <span class="ui">Select</span>, then the passes. <kbd>Esc</kbd> clears. With more than one selected:</p>
+<p><kbd>Shift</kbd>-click a pass to select it, and the next ones to add them. On a phone, choose <span class="ui">Select passes</span> from the three dots above the passes, then tap them. <kbd>Esc</kbd> clears. With more than one selected you can also mute, hide or delete them together:</p>
 <dl class="controls">
 <dt>Merge</dt><dd>Note passes of the same instrument, heard and in the same sections, become one pass that plays exactly as they did. <span class="ui">Split</span>, in the merged pass's editor, brings them back any time later.</dd>
 <dt>Group</dt><dd>Puts the selected passes under one name. Fold a group to save space; it plays as before. A group has its own mute, solo and level on top of each pass's own. Ungroup leaves the passes as they were.</dd>
@@ -114,7 +113,7 @@
 <dl class="controls">
 <dt>Move</dt><dd>The pass a bar earlier or later, wrapping at the song's end.</dd>
 <dt>Timing</dt><dd>A little early or late, to push or lay back.<span class="range">−80 to 80 ms</span></dd>
-<dt>Speed</dt><dd>How fast the pass plays: <span class="ui">0.5</span>, <span class="ui">1.0</span>, <span class="ui">2x</span>, <span class="ui">3x</span> or <span class="ui">4x</span>. At 0.5 a 4-bar pass takes two laps to go round, counted from Start or from where a section begins. At 2x, 3x and 4x it plays two, three or four times each lap. A note beside the name says so. <span class="ui">1.0</span> is exactly as before. Quantize works on the timing at 1.0, then speeds up with it. A pass can be as short as one beat. For notes and hits.</dd>
+<dt>Speed</dt><dd>How fast the pass plays: <span class="ui">0.5</span>, <span class="ui">1.0</span>, <span class="ui">2x</span>, <span class="ui">3x</span> or <span class="ui">4x</span>. At 0.5 a 4-bar pass takes two laps to go round, counted from Start or from where a section begins. At 2x, 3x and 4x it plays two, three or four times each lap. Point at the pass's number and the hint says so. <span class="ui">1.0</span> is exactly as before. Quantize works on the timing at 1.0, then speeds up with it. A pass can be as short as one beat. For notes and hits.</dd>
 <dt>Transpose</dt><dd>Every note up or down.<span class="range">−24 to 24 semitones</span></dd>
 <dt>Plays on</dt><dd>Which instrument plays the pass.</dd>
 </dl>
@@ -125,7 +124,7 @@
 <p><span class="ui">+ Voice</span> records the next whole loop from <a href="/help/lucy/">LUCY</a>'s mic as a voice pass, then LUPA is back in Play. Stopped, it starts the jam. With no LUCY yet, it adds one.</p>
 <ul>
 <li>LUCY's <strong>mic threshold</strong> (default −45 dB) decides what counts: a loop quieter than it the whole way leaves nothing.</li>
-<li><strong>Normalize</strong> plays each voice pass at the same voice level (peaks under −3 dB). Off plays it as recorded. The audio never changes.</li>
+<li><strong>Normalize</strong> plays each voice pass at the same voice level (peaks under −3 dB). Off plays it as recorded. The audio never changes. <span class="ui">Normalize voice passes</span>, behind the three dots above the passes, turns it on for all of them.</li>
 </ul>
 <h3 id="edit-voice">Trim, fade and reverse<a class="anchor" href="#edit-voice" aria-label="Link to this section">#</a></h3>
 <p>Click a voice pass to open it.</p>
@@ -138,12 +137,15 @@
 <p>The recording itself is never cut: <span class="ui">Back to as played</span> brings all of it back.</p>
 
 <h2 id="sections">Sections and the song<a class="anchor" href="#sections" aria-label="Link to this section">#</a></h2>
+<p>The row of blocks over the passes is the song, in order. Each block is a section (Intro, Verse, Chorus) with its own bars and passes, as wide as it is long. A new song is one block. The list below shows the passes of the block selected.</p>
 <dl class="controls">
-<dt>Sections</dt><dd>Parts of your song (Intro, Verse, Chorus), each with its own bars and passes. Tap one, or press <kbd>1</kbd> to <kbd>9</kbd>, to play it next; it starts when the loop ends. Double-click to rename.</dd>
-<dt>+ (new section)</dt><dd>A new section copied from the one selected: its bars and the passes in it. A pass you record plays only in the section it was recorded in.</dd>
-<dt>Check marks</dt><dd>With two sections or more, each pass has one at its left: checked, the pass plays in this section. Click it to take the pass out. The pass turns faint and stays where it is until you go to another section, so another click puts it back, and so does Undo. Taking a pass out deletes nothing, and the other sections don't change. Passes that were not in the section when you came to it are behind <span class="ui">Show other passes</span>, at the end of the list.</dd>
-<dt>Record song</dt><dd>Records which sections you play, lap by lap, from the next bar 1. Stop ends it and makes it the song.</dd>
-<dt>Song</dt><dd>Plays the song from start to end, then stops. Drag sections into it, drag blocks to move them (Option-drag copies), click a block for its times, Duplicate, Rename, Remove, or make it a section of its own.</dd>
+<dt>A block</dt><dd>Click it to work on it. While a section loops, the one you click is dashed, <span class="ui">Next</span>, and starts when the loop ends; click it again to cancel. <kbd>1</kbd> to <kbd>9</kbd> do the same. While the whole song plays, the song goes on from the block you click. Drag a block to move it, Option-drag (Alt on Windows) to copy it, double-click to rename it.</dd>
+<dt>Three dots</dt><dd>Everything you can do with a block; a right-click opens them too. <span class="ui">Plays</span> sets how many times in a row it plays, <span class="ui">Move earlier</span> and <span class="ui">Move later</span> move it, and <span class="ui">Repeat it later in the song</span> adds the same section again. <span class="ui">Make this one different</span>, on a section used more than once, gives this block a copy of its own to change. <span class="ui">Record it again</span> clears its passes and keeps its place. <span class="ui">Take it out of the song</span> keeps the section, and <span class="ui">Delete</span> removes it everywhere. Each has an Undo.</dd>
+<dt>+</dt><dd><span class="ui">New section</span> starts as a copy of the one selected: its bars and its passes. <span class="ui">New empty section</span> starts with none. Both go to the end of the song. Under <span class="ui">Again</span>, any section goes in once more. Up to nine sections.</dd>
+<dt>Build the song by playing it</dt><dd>In the <span class="ui">+</span> menu. The music plays, and every section you click, lap by lap, is noted from the next bar 1. Stop, and that is your song; Undo brings the one before back. <span class="ui">Done</span> ends it and the music goes on.</dd>
+<dt>Unused</dt><dd>A section that is not in the song waits, dashed, at the end of the row. You can work on it as on any other. Drag it into the song, or choose <span class="ui">Put it in the song</span>.</dd>
+<dt>Deleted</dt><dd>Where a deleted section was, an empty dashed block keeps its place, and the whole song skips it. Click it to put another section there or to remove it.</dd>
+<dt>Check marks</dt><dd>With two sections or more, each pass has one at its left: checked, the pass plays in this section. Click it to take the pass out; it stays in the list, faint, so another click puts it back, and so does Undo. Taking a pass out deletes nothing, and the other sections don't change. A pass you record plays only in the section it was recorded in.</dd>
 <dt>Ruler</dt><dd>With sections, drag across bar numbers to set the bars of the section playing. Double-click for all of them.</dd>
 <dt>A longer section</dt><dd>The <span class="ui">+</span> after the last bar number, and Length, make only the section playing longer. The others sound as before. A pass that another section plays too, and that can't repeat here without changing it there, plays once; LUPA says so. The section's blocks in the song get longer with it.</dd>
 </dl>
@@ -159,7 +161,7 @@
 <h2 id="tips">Tips<a class="anchor" href="#tips" aria-label="Link to this section">#</a></h2>
 <ul>
 <li>Set Recording starts to Wait so the first lap begins exactly on your first note.</li>
-<li>Record a few takes of a part, star the best, then Clear unstarred.</li>
+<li>Record a few takes of a part, listen with <span class="ui">S</span>, then Shift-click the ones you don't want and delete them together.</li>
 <li>Too busy? Open a drum pass and try it at 0.5. Too plain? Try 2x.</li>
 <li>Play in 5/4 or 7/4: set Time before Pass 1. After that only Length can change, and only to get longer.</li>
 </ul>

@@ -91,6 +91,7 @@ export default {
 <dt>Tune · Fine</dt><dd>Pitch in semitones (up to two octaves either way) and cents. Higher also plays faster, like a record, unless the pad is fitted with Keep pitch on.</dd>
 <dt>Fit</dt><dd>Makes the pad last exactly this many bars at the tempo, and keeps it in time when the tempo changes. <strong>Keep pitch</strong> on stretches without changing the pitch; off, it speeds up or slows down like a record. Far past ×0.75 to ×1.5 the sound may smear.</dd>
 <dt>Auto-fit</dt><dd>On: a loop that arrives with its tempo (from My samples, the Picker, or a name like <code>Loop_100_Am</code>) is fitted to its bars with Keep pitch. One-shots never are.</dd>
+<dt>Sounds from the Picker</dt><dd>A sound the Picker moved to your song's key arrives with that amount on Tune. Change it as you like; set Tune to 0 to hear the sound as it was recorded. <span class="ui">Undo fit and tune</span> takes both back on a loop. If your song's key changes later, pads you already have stay as they are.</dd>
 <dt>Attack · Decay</dt><dd>How each hit fades in and dies away. Decay all the way up is Hold: no fade.</dd>
 <dt>Cutoff · Resonance</dt><dd>One filter knob: left of centre cuts the highs, right of centre cuts the lows; centre leaves the pad open.</dd>
 </dl>
