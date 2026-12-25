@@ -41,7 +41,7 @@ const terms = [
   ["standalone", "Standalone page", "Each instrument's own page, such as <a href=\"/synth/\">/synth/</a>. It keeps its own work, separate from the Studio's; presets are shared."],
   ["swing", "Swing", "Pushes every second 16th note later. 50% is straight, 75% a full shuffle. One swing for the whole Studio."],
   ["take", "Take", "A recording in LUCY, or a sound recorded onto a NYX pad with Take."],
-  ["target", "Target", "An instrument CALLIOPE plays, with its role (Chord, Root, Top) and octave."],
+  ["target", "Target", "An instrument CALLIOPE plays, with what it takes (the chord, its root or its top note) and its octave."],
   ["trim", "Trim", "A channel's input gain, before its effects and fader."],
   ["voice-pass", "Voice pass", "A LUPA pass recorded from LUCY's mic."],
 ];

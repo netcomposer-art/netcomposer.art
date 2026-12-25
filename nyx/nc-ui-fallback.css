@@ -3273,6 +3273,40 @@ button.nc-pads-label[aria-pressed="true"] { color: var(--nc-ui-accent); }
   cursor: pointer;
   transition: none;
 }
+/* Popover (popover.js; Peter, 2026-12-24, CALLIOPE): a panel under its button. Items are full-width rows. */
+.nc-pop {
+  position: absolute;
+  z-index: 30;
+  box-sizing: border-box;
+  width: calc(var(--nc-ui-space-40) * 6);
+  max-width: calc(100vw - var(--nc-ui-space-16));
+  padding: var(--nc-ui-control-gap) 0;
+  border: var(--nc-ui-hairline) solid var(--nc-ui-text-sub);
+  border-radius: var(--nc-ui-radius-xs);
+  background: var(--nc-ui-surface-page);
+  color: var(--nc-ui-text);
+}
+.nc-pop[data-nc-tall] { width: calc(var(--nc-ui-space-40) * 8); max-height: calc(var(--nc-ui-space-48) * 8); overflow-y: auto; }
+.nc-pop-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nc-ui-module-gap);
+  width: 100%;
+  min-height: var(--nc-ui-space-32);
+  padding: var(--nc-ui-space-5) var(--nc-ui-space-12);
+  border: 0;
+  background: transparent;
+  color: var(--nc-ui-text);
+  font-size: var(--nc-ui-body-size);
+  text-align: left;
+  cursor: pointer;
+}
+.nc-pop-item > small { color: var(--nc-ui-text-sub); font-size: var(--nc-ui-label-size); }
+.nc-pop-item[aria-current="true"] { font-weight: var(--nc-ui-font-weight-semibold); }
+.nc-pop-item:is(:hover, :focus-visible) { background: var(--nc-ui-surface-raised); outline: none; }
+.nc-pop-item:focus-visible { box-shadow: inset var(--nc-ui-rule-strong) 0 0 var(--nc-ui-focus-ring); }
+@media (pointer: coarse) { .nc-pop-item { min-height: var(--nc-ui-target-min); } }
 /* 44 px on every pointer (desktop too): a touch band drawn at the 20 px slider pitch; the extra height overlaps the
    gaps, not the rows. */
 .nc-field[data-nc-slider] .nc-range {
