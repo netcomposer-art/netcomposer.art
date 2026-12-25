@@ -9,13 +9,26 @@ export default {
 <h2 id="overview">What it is for</h2>
 <p>Finding chords that go together, without having to know why. It asks three things, from the top of the page down: <a href="#chain">which chords</a>, <a href="#played">how they're played</a>, and <a href="#who">who plays</a>. <a href="/help/astrid/">ASTRID</a> plays the chords; <a href="/help/olive/">OLIVE</a> and <a href="/help/nyx/">NYX</a> take their roots.</p>
 <p>A quick start: press <span class="ui">Play</span>, then click one of the eight chords under <span class="ui">Could come next</span>. It joins the chain and plays from the next bar. Click another. Undo takes back anything.</p>
+<p>With <a href="/help/lupa/#chords">LUPA</a> in the Studio, the chords you make are your song's: see <a href="#song">Chords for a song</a>.</p>
 <dl class="controls">
-<dt>Play</dt><dd>Plays the chords, from the one selected. While <a href="/help/lupa/">LUPA</a> loops, it keeps what CALLIOPE plays; Stop leaves the loop playing it. When something else is already playing it says <span class="ui">Play along</span>.</dd>
+<dt>Play</dt><dd>With LUPA: starts the song, chords and all, as LUPA's Start does. Without it: plays the chords, from the one selected. When something else is already playing it says <span class="ui">Play along</span>.</dd>
 <dt>Key</dt><dd>The key the choices are made in. Choosing another leaves your chords where they are; <span class="ui">Move them too</span> beside the message moves them.</dd>
 <dt>Undo</dt><dd>Takes back the last change, then the one before it. <kbd>⌘Z</kbd> or <kbd>Ctrl+Z</kbd>.</dd>
 <dt>Save · Load</dt><dd>Download the chords, pads and settings as a file, or load one. What plays changes on the next beat.</dd>
 <dt>Panic</dt><dd>Stops every note CALLIOPE is playing. It plays on from the next step.</dd>
 </dl>
+
+<h2 id="song">Chords for a song</h2>
+<p>With LUPA in the Studio, every section of the song has its own chords. Its sections are at the top of the page: click one to work on it, here and in LUPA. LUPA plays the chords with the song, and one Undo covers both.</p>
+<p>A section with no chords yet offers three ways to start:</p>
+<dl class="controls">
+<dt>Fit what's playing</dt><dd>Chords that go with the bass line you recorded, or with the section's other notes, in the song's key. When it can't tell, it says so.</dd>
+<dt>A known progression</dt><dd>One people know, in your key.</dd>
+<dt>One chord</dt><dd>Starts at home, or on the chord you just played on a MIDI keyboard. Then find the next one.</dd>
+</dl>
+<p>Your pads are there too, to play: LUPA records them when Record is on. More chords than the section has bars make it longer; fewer go round. The Key is the song's. How they're played belongs to the section, and Who plays to the whole song.</p>
+<p>OLIVE plays the roots only while it is playing: set <span class="ui">Instruments</span> to <span class="ui">Play along</span> in LUPA, or press Play in OLIVE. What you have recorded never changes.</p>
+<p>A second CALLIOPE has chords of its own. LUPA records what it plays, as a pass.</p>
 
 <h2 id="chain">The chords</h2>
 <p>Each chord is a block, as wide as it is long. Under them every note of every chord is a line, so you see which voices stay and which move, and by how much. A line across shows what plays now.</p>
@@ -23,7 +36,7 @@ export default {
 <dt>Click a chord</dt><dd>Selects it. Stopped, you hear it. Playing, CALLIOPE goes to it on the next bar.</dd>
 <dt>⋯</dt><dd><span class="ui">Lasts</span>: half a bar, or 1 to 8 bars. <span class="ui">Lowest note</span>: Automatic picks what moves least from the chord before; or choose which of its notes is at the bottom. Play it again after, Move earlier or later, Put it on a pad, Remove.</dd>
 <dt>Move</dt><dd>Drag a chord along the row, or <kbd>Alt</kbd> with <kbd>←</kbd> <kbd>→</kbd>.</dd>
-<dt>Goes round · Waits for me</dt><dd>Goes round plays the chain over and over. Waits for me stays on a chord until you click another.</dd>
+<dt>Goes round · Waits for me</dt><dd>For chords that aren't a song's. Goes round plays the chain over and over. Waits for me stays on a chord until you click another.</dd>
 <dt>Known progressions</dt><dd>Puts a progression people know in place of your chords, in your key. The dots say how adventurous it is.</dd>
 </dl>
 
@@ -31,7 +44,7 @@ export default {
 <p>With the Studio stopped, rest the pointer on any chord here to hear it. Nothing records that.</p>
 <dl class="controls">
 <dt>Could come next</dt><dd>Eight chords that could follow the selected one. Each is drawn: the lines show how its notes come from the chord before. Under it: Home, In key, or how many of its notes are outside the key. <span class="ui">How far to go</span> moves from close to home to surprising; <span class="ui">How rich</span> goes from three notes to six.</dd>
-<dt>My pads</dt><dd>Sixteen places for chords you like. The star on any chord puts it on a pad, and an empty pad takes the selected chord. × empties one; drag to reorder. A pad sounds the moment you press it. While LUPA loops and CALLIOPE isn't playing, a pad only plays, and LUPA records it.</dd>
+<dt>My pads</dt><dd>Sixteen places for chords you like. The star on any chord puts it on a pad, and an empty pad takes the selected chord. × empties one; drag to reorder. A pad sounds the moment you press it. With Just play, LUPA records it when Record is on.</dd>
 <dt>Any chord</dt><dd>Every chord there is, on any root. The ones that belong to your key stand out.</dd>
 <dt>Add after · Swap · Just play</dt><dd>What a click does: put the chord after the selected one, put it in its place, or only sound it. With Just play a pad plays while you hold it, over whatever is playing.</dd>
 </dl>
@@ -58,7 +71,7 @@ export default {
 </dl>
 <p>Until you choose yourself, CALLIOPE turns on the best instrument it finds: the first ASTRID, or without one the first OLIVE or NYX. With no ASTRID in the Studio it offers <span class="ui">Add ASTRID</span>. PETRA and LUCY take no notes.</p>
 <h3 id="inputs">Moved by ARIA</h3>
-<p>Signals from <a href="/help/aria/">ARIA</a> can steer CALLIOPE. Each can move one thing; Ignore leaves it out.</p>
+<p>Signals from <a href="/help/aria/">ARIA</a> can steer CALLIOPE's own chords; it isn't shown while you work on a song's. Each can move one thing; Ignore leaves it out.</p>
 <dl class="controls">
 <dt>Ground Energy · Phone Tilt X · Tilt Y · Heading</dt><dd>Raise or lower Speed, Note length, Extra notes, Octave or Strum around where you set them.</dd>
 <dt>Phone Shake</dt><dd>Starts a new phrase on the next bar, goes to the next chord, or plays the next pad.</dd>
