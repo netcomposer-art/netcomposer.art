@@ -24,7 +24,7 @@ export default {
 <h2 id="setup">Setup</h2>
 <p>One line on the right of the bar: the song's key and time, and what isn't as usual, such as Quantize when it is on. Click it to open the settings. One that can't be changed now is grey and says why. The tempo is the Studio's, at the top of the page; a song you made at another one says so in the line, for example <span class="ui">Song 96 BPM</span>, and plays at the Studio's. Set the Studio to it to hear the song as it was; how long a section is, is in its <a href="#sections">three dots</a>.</p>
 <dl class="controls">
-<dt id="key">Key</dt><dd>The key the song is in, for LUCY's <a href="/help/lucy/#tune">Match song</a>. LUPA suggests one from the notes you record, shown with a question mark until you choose; a dash means the notes don't say yet, and the line on the bar says Setup. CALLIOPE chooses chords in it. Changing it never changes what plays.</dd>
+<dt id="key">Key</dt><dd>The key the song is in, for LUCY's <a href="/help/lucy/#tune">Match song</a>. LUPA suggests one from the notes you record, shown with a question mark until you choose; a dash means the notes don't say yet, and the line on the bar says Setup. Changing it never changes what plays.</dd>
 <dt>Time</dt><dd>The song's time signature. The click, waiting for the first sound, moving a pass and Export MIDI follow it. It locks once Pass 1 exists.<span class="range">2/4 to 9/4 · default 4/4</span></dd>
 <dt>Quantize · Strength</dt><dd>Moves notes onto the grid when they replay (Off, 1/4, 1/8, 1/8T, 1/16, 1/32), and how far (Strength, shown when Quantize is on: 50, 75 or 100%). It is for every pass that has no Quantize of its own. Off plays them as you played them. Passes always keep what you played.</dd>
 <dt>Recording starts</dt><dd>How a recording begins. <span class="ui">After a count-in</span>: one bar of clicks, counted over every tab, then the pass. <span class="ui">No count-in</span>: at once. <span class="ui">On the first sound</span>: it waits for one from any instrument, and the loop starts on that beat. In Play it is grey: the loop starts at once. A first note played a little early (up to 150 ms, never more than a 16th) counts for the first beat.</dd>
@@ -76,14 +76,13 @@ export default {
 </dl>
 
 <h2 id="chords">Chords</h2>
-<p>Every section can have chords. They have a row of their own above the passes: the chords by name over the bars they last, and their notes flowing from one into the next. They are not a pass, and don't count toward the 32.</p>
+<p>A song made while CALLIOPE wrote chords into LUPA (24 to 26 December 2026) still has them, and plays them. They have a row of their own above the passes: the chords by name over the bars they last, and their notes flowing from one into the next. They are not a pass, and don't count toward the 32.</p>
 <dl class="controls">
-<dt>+ Chords</dt><dd>Opens <a href="/help/calliope/#song">CALLIOPE</a> on this section, to fit chords to what plays, pick a progression, or start with one chord.</dd>
-<dt>Click the row</dt><dd>Changes the chords, in CALLIOPE.</dd>
 <dt>M</dt><dd>Silences them.</dd>
 <dt>The trash</dt><dd>Shows when you point at the row. Takes them out of this section. Undo brings them back.</dd>
 </dl>
 <p>ASTRID plays the chords. OLIVE takes their roots in its own rhythm when it plays along. Chords longer than the section make it longer; shorter ones go round. A new section starts with the chords of the one selected. Print to LUCY and Export MIDI include them.</p>
+<p>For new chords, press Record here and play <a href="/help/calliope/">CALLIOPE</a>: LUPA keeps them as a pass.</p>
 
 <h2 id="edit">Editing a pass</h2>
 <p>Click a pass and it opens large, in its instrument's colour, while the loop goes on. <span class="ui">‹ ›</span> goes to the pass before or after; <span class="ui">Done</span> or <kbd>Esc</kbd> goes back to the list. Click the name to rename the pass. Every change is one Undo, and <span class="ui">Back to as played</span> brings back the recording as it was.</p>

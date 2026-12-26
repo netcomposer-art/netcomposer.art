@@ -43,7 +43,7 @@ test("the anchors the Studio can deep-link to exist", () => {
     olive: ["pattern", "sequencer", "voice", "hacks"],
     nyx: ["pads", "library", "params", "grab", "chop", "instrument", "hacks"],
     lucy: ["transport", "input", "takes", "hacks"],
-    calliope: ["song", "chain", "choose", "played", "who", "inputs"],
+    calliope: ["mode", "chord", "pads", "rhythm", "targets"],
     vane: ["lanes", "drone", "catcher", "modulation"],
     lupa: ["jam", "setup", "passes", "chords", "edit", "voice", "sections"],
     olga: ["lfo"],
