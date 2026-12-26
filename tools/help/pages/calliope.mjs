@@ -29,11 +29,31 @@ export default {
 </dl>
 
 <h2 id="pads">Chord pads</h2>
-<p>Sixteen pads that play your chords. Click a pad: its chord plays from the next beat and holds. With the Studio stopped you hear it at once. A held pad pauses the Progression; click a Progression step to go back to it.</p>
+<p>Two tabs: <span class="ui">Pads</span> and <a href="#rings">Rings</a>. Pads are sixteen chords of yours. Click a pad: its chord plays from the next beat and holds. With the Studio stopped you hear it at once. A held pad pauses the Progression; click a Progression step to go back to it.</p>
 <dl class="controls">
 <dt>Root</dt><dd><span class="ui">Pad root</span>: each pad plays its own root. <span class="ui">Follow root</span>: pads keep only the chord type and play on the Note.</dd>
 <dt>⋯</dt><dd>A pad's menu: its chord, root and inversion, or empty it. Starring a favorite fills the first empty pad.</dd>
 <dt>Reorder</dt><dd>Drag a pad, or <kbd>Alt</kbd> with the arrow keys.</dd>
+</dl>
+<h3 id="rings">Rings</h3>
+<p>The <span class="ui">Rings</span> tab, where the pads are, shows the chords near the one in the middle. Click one to hear it. The direction says how it moves from the middle:</p>
+<dl class="controls">
+<dt>Up: melodic</dt><dd>By a step, like a tune climbing or falling.</dd>
+<dt>Down: harmonic</dt><dd>By a fifth, the strongest pull there is.</dd>
+<dt>Left: close</dt><dd>By a third, sharing most of its notes.</dd>
+<dt>Right: color</dt><dd>The same root with another chord on it, brighter or darker.</dd>
+<dt>Outward</dt><dd>Further from the key. The first ring is nearly always in the key, the next usually has one note outside it, and the outer ring has the surprises.</dd>
+<dt>Key</dt><dd>The key the rings are drawn in. <span class="ui">Song</span> follows LUPA's key.</dd>
+<dt>Middle</dt><dd><span class="ui">Stays</span>: double-click a chord to put it in the middle (<kbd>M</kbd> on the keyboard). <span class="ui">Moves</span>: every chord you play goes there and the rings form around it.</dd>
+<dt>Enlarge</dt><dd>The arrows beside the tabs, on a wide screen: the rings across the whole Generator, with each chord's notes and a keyboard. <kbd>Esc</kbd> brings the rest back.</dd>
+</dl>
+<h3 id="played">Played</h3>
+<p>The chords you play on the rings collect in a row, up to sixteen. Drag a chord's right edge to make it last 1, 2 or 4 bars. Click one to hear it; × takes it out.</p>
+<dl class="controls">
+<dt>Play these</dt><dd>Plays the row round and round, with your Rhythm, into the Targets that are on.</dd>
+<dt>Send to LUPA</dt><dd>Adds the row to <a href="/help/lupa/">LUPA</a>'s song as a pass, as each Synth in Targets plays it. An empty song becomes as long as the chords; a loop that doesn't fit them gets longer. OLIVE and NYX aren't part of the pass.</dd>
+<dt>Put on pads</dt><dd>Puts the chords on your empty pads.</dd>
+<dt>Clear</dt><dd>Empties the row. Undo clear brings it back.</dd>
 </dl>
 <h3 id="progression">Progression</h3>
 <dl class="controls">
