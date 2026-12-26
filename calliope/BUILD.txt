@@ -1,6 +1,6 @@
 app: CALLIOPE Generator
 repo: netcomposer-art/triki
 path: apps/calliope
-commit: 665dd3000ed8c1be7b16ba1037b43d2270736d9e
-built: 2026-12-25T23:33:50.017Z
+commit: 4c0ab8a5dd6402483479efc0ec1e698777859cd4
+built: 2026-12-26T14:57:18.977Z
 base: /calliope/
