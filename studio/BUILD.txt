@@ -1,6 +1,6 @@
 app: NetComposer Studio
 repo: netcomposer-art/triki
 path: apps/studio
-commit: d7335e0b1ef4f09fe9a5bd1345512e926d6d32cc
-built: 2026-12-26T22:09:08.163Z
+commit: 61d4b8f1dbd377ab0bc2406ad487a5cd8f1bc554
+built: 2026-12-27T01:04:13.072Z
 base: /studio/
