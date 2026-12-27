@@ -68,11 +68,12 @@ export default {
 <dl class="controls">
 <dt>Cutoff · Resonance · Env amount · Decay</dt><dd>The filter, how far each note opens it (in octaves) and how fast it closes.</dd>
 <dt>Osc 1 · Osc 2</dt><dd>Each oscillator's wave: Sine, Triangle, Square, Saw.</dd>
+<dt>Attack</dt><dd>How fast the filter opens at the start of a note. For a note that fades in, use Amp attack under More.</dd>
 <dt>Sustain</dt><dd>Where the filter rests while a note is held.</dd>
 <dt>Glide</dt><dd>How long one note takes to slide into the next on slide steps.</dd>
 <dt>Sub</dt><dd>A wave an octave below for weight. It stays in the centre.</dd>
 <dt>Stack</dt><dd>How many copies of the oscillators play at once: 1 (tight), 3, or 5 (the big unison sound).</dd>
-<dt>More</dt><dd>Oscillators: Osc 2 level, interval (semitones) and detune, pulse width, Sync, Poly mod (the filter envelope bends Osc 2's pitch), Noise, Sub wave, Spread. Filter and amp: the filter model (Ladder, Diode, SVF), filter Attack and Release, the amp's Attack, Decay, Sustain and Release, Key track, Drive, Accent. Movement: LFO rate (in time with the tempo), LFO to cutoff, LFO to pitch, and Tune.</dd>
+<dt>More</dt><dd>Oscillators: Osc 2 level, interval (semitones) and detune, pulse width, Sync, Poly mod (the filter envelope bends Osc 2's pitch), Noise, Sub wave, Spread. Filter and amp: the filter model (Ladder, Diode, SVF), filter Release, the amp's Attack, Decay, Sustain and Release, Key track, Drive, Accent. Movement: LFO rate (in time with the tempo), LFO to cutoff, LFO to pitch, and Tune.</dd>
 </dl>
 <h3 id="modulation">Modulation</h3>
 <p>Three rows at the foot of Voice, as in ASTRID. Each row has a <strong>Source</strong> (Off, the Studio's <a href="/help/olga/">Global LFO</a> 1 to 4, or one of PETRA's drums, by its hit or its step shape), a <strong>Destination</strong> (the voice's sliders, then OLIVE's own Hacks) and a bipolar <strong>Amount</strong>. On a moved slider a grey band shows how far it may swing. Folded, the line reads how many rows move something.</p>
