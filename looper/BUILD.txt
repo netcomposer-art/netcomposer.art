@@ -1,6 +1,6 @@
 app: LOOPER
 repo: netcomposer-art/triki
 path: apps/lupa
-commit: 821f872eea959bf04698ba92769827f7403003b3
-built: 2026-12-26T22:46:24.492Z
+commit: 61d4b8f1dbd377ab0bc2406ad487a5cd8f1bc554
+built: 2026-12-27T01:04:25.339Z
 base: /looper/
