@@ -45,15 +45,17 @@ export default {
 <dt>Outward</dt><dd>Further from the key. The first ring is nearly always in the key, the next usually has one note outside it, and the outer ring has the surprises.</dd>
 <dt>Key</dt><dd>The key the rings are drawn in. <span class="ui">Song</span> follows LUPA's key.</dd>
 <dt>Middle</dt><dd><span class="ui">Stays</span>: double-click a chord to put it in the middle (<kbd>M</kbd> on the keyboard). <span class="ui">Moves</span>: every chord you play goes there and the rings form around it.</dd>
+<dt>Voicing</dt><dd><span class="ui">Smooth</span>: each chord moves as little as it can from the one before, so the same chord can sound different each time you play it. <span class="ui">Fixed</span>: always from its root up. It is the same setting as Voice leading on the Pads tab.</dd>
+<dt>Notes</dt><dd><span class="ui">Together</span>: all of a chord's notes at once. <span class="ui">One by one</span>: an arp, in the <span class="ui">Order</span> you choose (Up, Down, Random and more) at the <span class="ui">Speed</span> you choose. These are Rhythm's Arp, Note order and Grid.</dd>
 <dt>Enlarge</dt><dd>The arrows beside the tabs, on a wide screen: the rings across the whole Generator, with each chord's notes and a keyboard. <kbd>Esc</kbd> brings the rest back.</dd>
 </dl>
 <h3 id="played">Played</h3>
-<p>The chords you play on the rings collect in a row, up to sixteen. Drag a chord's right edge to make it last 1, 2 or 4 bars. Click one to hear it; × takes it out.</p>
+<p>The chords you play on the rings collect in a row, up to sixteen, each with the notes you heard. Play these and Send to LUPA use those same notes. Drag a chord's right edge to make it last 1, 2 or 4 bars. Click one to hear it; × takes it out.</p>
 <dl class="controls">
 <dt>Play these</dt><dd>Plays the row round and round, with your Rhythm, into the Targets that are on.</dd>
 <dt>Send to LUPA</dt><dd>Adds the row to <a href="/help/lupa/">LUPA</a>'s song as a pass, as each Synth in Targets plays it. An empty song becomes as long as the chords; a loop that doesn't fit them gets longer. OLIVE and NYX aren't part of the pass.</dd>
 <dt>Put on pads</dt><dd>Puts the chords on your empty pads.</dd>
-<dt>Clear</dt><dd>Empties the row. Undo clear brings it back.</dd>
+<dt>Clear</dt><dd>Empties the row, and the next chord starts fresh. Undo clear brings it back.</dd>
 </dl>
 <h3 id="progression">Progression</h3>
 <dl class="controls">
