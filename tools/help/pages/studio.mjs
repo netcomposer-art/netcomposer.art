@@ -80,8 +80,8 @@ export default {
 <li><strong>Click</strong> a tab to show that instrument below the Mix.</li>
 <li><strong>Drag</strong> its <span class="ui">⠿</span> to move tab and strip together, or press <kbd>Alt+←</kbd> / <kbd>Alt+→</kbd>.</li>
 <li><strong>Double-click</strong> to rename it (up to 20 characters; Enter keeps it, Escape cancels, empty goes back to the default name).</li>
-<li><strong>Right-click</strong> (touch and hold on a phone) for Shade (one of eight greys, or the default alternation), Minimize strip, Rename, Duplicate and Move.</li>
-<li><strong>Duplicate</strong> (in the right-click menu) adds a copy of the channel next to it: the same sound, patterns, audio and mix. Its audio is its own copy. The copy starts unmuted and not soloed, and MIDI and the computer keys still play only the instrument shown.</li>
+<li><strong>Right-click</strong> (touch and hold on a phone) for <a href="#focus">Focus</a>, Shade (one of eight greys, or the default alternation), Minimize strip, Rename, Duplicate and Move.</li>
+<li><strong>Duplicate</strong> (in the right-click menu) adds a copy of the channel next to it: the same sound, patterns, audio and mix. Its audio is its own copy. The copy starts unmuted and not soloed, and it doesn't take the <a href="#focus">Focus</a>.</li>
 <li><strong>×</strong> removes the instrument from the Studio.</li>
 </ul>
 <p>A minimized strip folds sideways to a narrow column with mute, solo and its meter; its tab shows a short name such as <span class="ui">Sa 2</span>. It keeps playing at the same level. Right-click its tab and choose Expand strip to open it again.</p>
@@ -212,10 +212,21 @@ export default {
 <dt>×</dt><dd>Closes the bar and goes back to your sound.</dd>
 </dl>
 
+<h2 id="focus">Focus: play one instrument from anywhere</h2>
+<p>Your keys normally play the instrument whose tab is open. Focus keeps them on one instrument, so you can play Synth 2 while you work in CALLIOPE, LUPA or the Mix.</p>
+<ul>
+<li><strong>Turn it on:</strong> right-click a channel's tab (touch and hold on a phone) and choose <span class="ui">Focus</span>. A dot appears at the upper left of that tab. Only one instrument has it at a time.</li>
+<li><strong>Turn it off:</strong> choose Focus again. The keys follow the open tab.</li>
+<li><strong>What it moves:</strong> the computer keys and a MIDI keyboard's keys. MIDI drum pads still follow the open tab.</li>
+<li><strong>Which instruments:</strong> ASTRID, NYX and OLIVE, and LUCY while its oscillator is on. OLIVE plays from the A row while it has the Focus: <kbd>A</kbd> is C4, <kbd>Z</kbd> and <kbd>X</kbd> change the octave.</li>
+<li><strong>Shortcuts:</strong> a key the focused instrument plays is a note, even if it is also a shortcut. <kbd>K</kbd> is a note while ASTRID has the Focus, so press the Keep button. Typing in a field never plays notes.</li>
+</ul>
+<p>Focus is saved with the Scene.</p>
+
 <h2 id="midi">MIDI keyboards</h2>
 <p>Plug in a USB MIDI keyboard and press <span class="ui">MIDI</span> in the header, then <span class="ui">Connect</span>. The browser asks once to allow MIDI devices. After that the Studio connects again by itself on later visits.</p>
 <ul>
-<li><strong>Keys play:</strong> by default, the tab in front. In the MIDI menu you can pin one instrument instead, so the keys always play it. Modules that take no keys (LUCY, ARIA, LUPA, and PETRA, which has no keyboard) leave the keys with the last instrument that does.</li>
+<li><strong>Keys play:</strong> by default, the tab in front. Pick one instrument there instead and the keys always play it; this is the same setting as <a href="#focus">Focus</a>. Modules that take no keys (LUCY, ARIA, LUPA, and PETRA, which has no keyboard) leave the keys with the last instrument that does.</li>
 <li><strong>Velocity</strong> is real: play harder for louder.</li>
 <li><strong>Sustain pedal</strong> holds notes until you lift it.</li>
 <li><strong>Pads:</strong> pads on MIDI channel 10, notes 36 to 51, play pads 1 to 16 of the tab in front (for example NYX's).</li>
