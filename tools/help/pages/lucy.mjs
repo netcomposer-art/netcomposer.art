@@ -65,10 +65,19 @@ export default {
 <p>Over the takes, choose how they play:</p>
 <ul>
 <li><strong>One at a time:</strong> a take's Play stops the one before it.</li>
-<li><strong>Together:</strong> each take's Play is its own. Start as many as you like: with music playing, each comes in on the next bar line, and stopping one leaves the rest. A take set to Once drops out when it ends.</li>
+<li><strong>Together:</strong> each take's Play is its own. Start as many as you like; stopping one leaves the rest. A take set to Once drops out when it ends.</li>
 </ul>
 <p>Together, LUCY's own Stop stops them all and Play brings the same set back. Balance them with each take's Level. They share LUCY's Hacks; for a take with its own, use a second LUCY. While LUPA records, each take becomes a pass of its own.</p>
 <p>A take you record from the mic while others play joins them. A recording of the Master doesn't, because the others are already in it, and a loaded file waits for its Play.</p>
+
+<h3 id="play-starts">When a take's Play starts</h3>
+<p><span class="ui">Play starts</span>, over the takes, says when a take comes in if you press its Play while music plays. It always begins at its Start marker.</p>
+<dl class="controls">
+<dt>At once</dt><dd>The moment you click. A loop stays where you started it: a little off the beat stays a little off the beat. Good for voices, effects and one-shots.</dd>
+<dt>Next beat</dt><dd>On the next beat, so it lands in time almost at once.</dd>
+<dt>Next bar</dt><dd>On the next bar line. LUCY starts out this way.</dd>
+</dl>
+<p>Stopping a take is always immediate. LUCY's own Play and the Studio's Play start everything together, in time, whichever you choose.</p>
 
 <h3 id="micro-loops">Micro-loops and drones</h3>
 <p>Zoom in far enough and a loop becomes a tone. In the take opened large, zoom goes past 128× to 8k×, then <span class="ui">Samples</span>: one dot per sample. Deep in, the labels are milliseconds.</p>
