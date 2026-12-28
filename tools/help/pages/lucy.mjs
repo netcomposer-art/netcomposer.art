@@ -18,7 +18,7 @@ export default {
 
 <h2 id="transport">Transport</h2>
 <dl class="controls">
-<dt>Play</dt><dd>Starts or stops the selected take's region looping in time. In the Studio, Stop sits LUCY out while the others play on, and Play brings it back on the next bar.</dd>
+<dt>Play</dt><dd>Starts or stops LUCY in time: the selected take, or every take you had playing <a href="#together">Together</a>. In the Studio, Stop sits LUCY out while the others play on, and Play brings it back on the next bar.</dd>
 <dt>Record</dt><dd>Records the chosen bars from the next bar line: the mic at once, the master once the music plays. While LUPA jams it reads <span class="ui">Record voice pass</span> and records LUPA's next loop as a pass.</dd>
 <dt>Mic threshold</dt><dd>How loud the mic must get for a voice pass to be kept: the mark on the meter. A loop quieter than this the whole way leaves nothing. Drag the mark left if your voice doesn't reach it.<span class="range">default −45 dB</span></dd>
 <dt>Bars</dt><dd>How many bars Record captures. The new take loops at that length.<span class="range">1 · 2 · 4 · 8 bars</span></dd>
@@ -47,12 +47,13 @@ export default {
 </dl>
 
 <h2 id="takes">Takes</h2>
-<p>Everything you record, load or <a href="/help/lupa/#print-to-lucy">print from LUPA</a>, kept in this browser, newest first. The outlined card is the one Record and Play act on: click a card to select it.</p>
+<p>Everything you record, load or <a href="/help/lupa/#print-to-lucy">print from LUPA</a>, kept in this browser, newest first. The outlined card is the selected one: click a card to select it.</p>
 <dl class="controls">
 <dt>Name</dt><dd>Double-click to rename (Enter saves, Escape cancels).</dd>
 <dt>Waveform and markers</dt><dd>The take with its bar lines and beats. Only the part between Start and End plays. Drag a marker (Alt or Option skips the snap), use the arrow keys, or double-click it to put it back.</dd>
 <dt>Snap</dt><dd>What the markers snap to: off; <span class="ui">Zero</span>, the nearest point where the wave crosses zero going up, so the loop joins without a click; or a bar, a beat, an eighth or a sixteenth at the take's tempo, so the loop is whole beats and sits in time.</dd>
 <dt>Timing ◀ ▶</dt><dd>Plays the take a millisecond earlier or later (ten with Shift). Double-click the value for 0. The recording is never changed.</dd>
+<dt>Level</dt><dd>How loud this take is against the others. It goes with the take when you send it to NYX or record it into LUPA. Double-click for 0 dB.<span class="range">Off to +6 dB</span></dd>
 <dt>Normalize</dt><dd>On, the take plays at TRIKI's level, so a quiet one fits the mix; it never pushes a peak past −3 dBFS. Off, it plays as recorded. The audio itself never changes.</dd>
 <dt>Facts</dt><dd>Where it came from (Mic, Master, Computer audio, File or LUPA), its bars, seconds, the tempo it was recorded at, mono or stereo, sample rate, and when. At another tempo a take plays faster or slower, and its pitch follows; a take you have <a href="#tune">tuned</a> keeps its pitch.</dd>
 <dt>⋯</dt><dd>Download as WAV, or Delete (Undo in the message brings it back).</dd>
@@ -60,6 +61,15 @@ export default {
 <p>Click a waveform to open the take large: drag Start and End (with <kbd>⌘</kbd> or <kbd>Ctrl</kbd> to place them freely, <kbd>Shift</kbd> with the arrows to move a bar), set Snap, Normalize and Timing, Reset, and Play the loop.</p>
 <h3 id="zero">Zero snap</h3>
 <p>With Snap at <span class="ui">Zero</span>, Start and End go where you put them, then move to the nearest zero crossing (within 10 ms). Both sit where the wave rises through zero, so the end of the loop meets its start smoothly: no click at the join. The arrow keys step from crossing to crossing; <kbd>Shift</kbd> still moves a bar.</p>
+<h3 id="together">Play takes together</h3>
+<p>Over the takes, choose how they play:</p>
+<ul>
+<li><strong>One at a time:</strong> a take's Play stops the one before it.</li>
+<li><strong>Together:</strong> each take's Play is its own. Start as many as you like: with music playing, each comes in on the next bar line, and stopping one leaves the rest. A take set to Once drops out when it ends.</li>
+</ul>
+<p>Together, LUCY's own Stop stops them all and Play brings the same set back. Balance them with each take's Level. They share LUCY's Hacks; for a take with its own, use a second LUCY. While LUPA records, each take becomes a pass of its own.</p>
+<p>A take you record from the mic while others play joins them. A recording of the Master doesn't, because the others are already in it, and a loaded file waits for its Play.</p>
+
 <h3 id="micro-loops">Micro-loops and drones</h3>
 <p>Zoom in far enough and a loop becomes a tone. In the take opened large, zoom goes past 128× to 8k×, then <span class="ui">Samples</span>: one dot per sample. Deep in, the labels are milliseconds.</p>
 <dl class="controls">
