@@ -25,20 +25,23 @@ export default {
 <h2 id="chord">Chord</h2>
 <p>Choose chords here. What you pick goes to one of three places, and the line under the title says which:</p>
 <ul>
-<li><strong>Changing pad 5:</strong> the pad you clicked last, outlined. Note, Category, the list and Inversion change it, and you hear each choice. <span class="ui">Done</span> or <kbd>Esc</kbd> leaves the pad as it is.</li>
+<li><strong>Changing pad 5:</strong> the pad you clicked last, outlined. Note, Category, the list, Shape and Pad octave change it, and you hear each choice. <span class="ui">Done</span> or <kbd>Esc</kbd> leaves the pad as it is.</li>
 <li><strong>Changing the middle of the rings:</strong> on the <a href="#rings">Rings</a> tab. The rings form around what you pick.</li>
 <li><strong>Click a pad to change it:</strong> no pad is chosen, so a chord you pick only plays. It plays when no pad holds and no progression runs.</li>
 </ul>
 <p><span class="ui">Undo</span> puts back the chord that was there before. The column shows its name, family and notes, for example <span class="ui">Am7 · Minor 7 · Seventh · A3 C4 E4 G4</span>.</p>
 <dl class="controls">
 <dt>Library</dt><dd>Opens the chord library: <strong>Category</strong> (Favorites, Essential, Seventh, Extended, Altered, Experimental), <strong>Search</strong> by name or symbol across every category, and a ★ on each chord to make it a favorite.</dd>
+<dt>Shape</dt><dd>Which note of the chord is lowest: <span class="ui">Root</span>, <span class="ui">1st</span>, <span class="ui">2nd</span> and so on, as plain numbers for big chords. It plays that way every time, and the notes are listed above. <span class="ui">Auto</span> takes the shape closest to the chord before, so it can sound different from one click to the next.</dd>
+<dt>Pad octave</dt><dd>The chosen pad an octave lower or higher.</dd>
 </dl>
 
 <h2 id="pads">Chord pads</h2>
 <p>Two tabs: <span class="ui">Pads</span> and <a href="#rings">Rings</a>. Pads are sixteen chords of yours. Click a pad: its chord plays when <a href="#starts">Play starts</a> says, and holds. To change a pad, click it and pick from <a href="#chord">Chord</a>; an empty one works the same way. A held pad pauses the Progression; click a Progression step to go back to it.</p>
 <dl class="controls">
 <dt>Root</dt><dd><span class="ui">Pad root</span>: each pad plays its own root. <span class="ui">Follow root</span>: pads keep only the chord type and play on the Note.</dd>
-<dt>⋯</dt><dd>A pad's menu: its chord, root and inversion, or empty it. </dd>
+<dt>⋯</dt><dd>A pad's menu: its chord, root and shape, or empty it.</dd>
+<dt>On each pad</dt><dd>Its chord, then its shape and lowest note: <span class="ui">1st · A3</span>. <span class="ui">Auto</span> has no fixed notes. New pads start on Root; pads from before stay on Auto until you choose a shape.</dd>
 <dt>Favorites</dt><dd>Star a chord in the list and it goes on the first empty pad, or over a starter chord when none is empty, so sixteen fit. Pads you chose stay. Your stars are kept in this browser with the root they had: a new Generator, or one after a Reset, starts with them on its pads.</dd>
 <dt>Reorder</dt><dd>Drag a pad, or <kbd>Alt</kbd> with the arrow keys.</dd>
 </dl>
@@ -69,15 +72,14 @@ export default {
 <dl class="controls">
 <dt>Play these</dt><dd>Plays the row round and round, with your Rhythm, into the Targets that are on.</dd>
 <dt>Send to LUPA</dt><dd>Adds the row to <a href="/help/lupa/">LUPA</a>'s song as a pass, as each Synth in Targets plays it. An empty song becomes as long as the chords; a loop that doesn't fit them gets longer. OLIVE and NYX aren't part of the pass.</dd>
-<dt>Put on pads</dt><dd>Puts the chords on your empty pads.</dd>
+<dt>Put on pads</dt><dd>Puts the chords on your empty pads, shaped as you heard them when a pad can play that, otherwise on Root.</dd>
 <dt>Clear</dt><dd>Empties the row, and the next chord starts fresh. Undo clear brings it back.</dd>
 </dl>
 <h3 id="progression">Progression</h3>
 <dl class="controls">
 <dt>Progression</dt><dd>A chord progression in the Note's key, from simple (I–V–vi–IV) to advanced (Giant Steps cycle). Dots show how adventurous each is (●○○ to ●●●). ◀ ▶ step through them. Click a chord in the strip to play from it on the next bar line. Off plays the single Chord.</dd>
 <dt>Bars</dt><dd>How long each chord lasts. As written keeps the progression's own lengths.</dd>
-<dt>Inversion</dt><dd>Which chord tone is lowest: Root, 1st, 2nd, 3rd.</dd>
-<dt>Voice leading</dt><dd><span class="ui">Smooth</span> moves each chord to the nearest voicing, so changes move a step instead of jumping. <span class="ui">Fixed</span> keeps the Inversion.</dd>
+<dt>Voice leading</dt><dd>For progressions, the rings and pads on Auto. <span class="ui">Smooth</span> moves each chord to the nearest voicing, so changes move a step instead of jumping. <span class="ui">Fixed</span> keeps each chord in its own shape.</dd>
 </dl>
 
 <h2 id="rhythm">Rhythm</h2>
