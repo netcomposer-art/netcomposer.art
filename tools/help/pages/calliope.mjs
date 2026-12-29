@@ -32,7 +32,7 @@ export default {
 <p><span class="ui">Undo</span> puts back the chord that was there before. The column shows its name, family and notes, for example <span class="ui">Am7 · Minor 7 · Seventh · A3 C4 E4 G4</span>.</p>
 <dl class="controls">
 <dt>Library</dt><dd>Opens the chord library: <strong>Category</strong> (Favorites, Essential, Seventh, Extended, Altered, Experimental), <strong>Search</strong> by name or symbol across every category, and a ★ on each chord to make it a favorite.</dd>
-<dt>Shape</dt><dd>Which note of the chord is lowest: <span class="ui">Root</span>, <span class="ui">1st</span>, <span class="ui">2nd</span> and so on, as plain numbers for big chords. It plays that way every time, and the notes are listed above. <span class="ui">Auto</span> takes the shape closest to the chord before, so it can sound different from one click to the next.</dd>
+<dt>Shape</dt><dd>Which note of the chord is lowest: <span class="ui">Root</span>, <span class="ui">1st</span>, <span class="ui">2nd</span> and so on, as plain numbers for big chords. It plays that way every time, and the notes are listed above. <span class="ui">Auto</span> takes the shape closest to the chord before, so it can sound different from one click to the next. <span class="ui">Random</span> takes another shape each time you press the pad, and stays around the same octave. Big chords keep their lowest note and move only one or two of the others. The shape holds until you press the pad again.</dd>
 <dt>Pad octave</dt><dd>The chosen pad an octave lower or higher.</dd>
 </dl>
 
@@ -41,7 +41,7 @@ export default {
 <dl class="controls">
 <dt>Root</dt><dd><span class="ui">Pad root</span>: each pad plays its own root. <span class="ui">Follow root</span>: pads keep only the chord type and play on the Note.</dd>
 <dt>⋯</dt><dd>A pad's menu: its chord, root and shape, or empty it.</dd>
-<dt>On each pad</dt><dd>Its chord, then its shape and lowest note: <span class="ui">1st · A3</span>. <span class="ui">Auto</span> has no fixed notes. New pads start on Root; pads from before stay on Auto until you choose a shape.</dd>
+<dt>On each pad</dt><dd>Its chord, then its shape and lowest note: <span class="ui">1st · A3</span>. <span class="ui">Auto</span> and <span class="ui">Random</span> have no fixed notes. New pads start on Root; pads from before stay on Auto until you choose a shape.</dd>
 <dt>Favorites</dt><dd>Star a chord in the list and it goes on the first empty pad, or over a starter chord when none is empty, so sixteen fit. Pads you chose stay. Your stars are kept in this browser with the root they had: a new Generator, or one after a Reset, starts with them on its pads.</dd>
 <dt>Reorder</dt><dd>Drag a pad, or <kbd>Alt</kbd> with the arrow keys.</dd>
 </dl>
