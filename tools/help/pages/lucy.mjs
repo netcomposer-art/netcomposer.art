@@ -56,11 +56,21 @@ export default {
 <dt>Level</dt><dd>How loud this take is against the others. It goes with the take when you send it to NYX or record it into LUPA. Double-click for 0 dB.<span class="range">Off to +6 dB</span></dd>
 <dt>Normalize</dt><dd>On, the take plays at TRIKI's level, so a quiet one fits the mix; it never pushes a peak past −3 dBFS. Off, it plays as recorded. The audio itself never changes.</dd>
 <dt>Facts</dt><dd>Where it came from (Mic, Master, Computer audio, File or LUPA), its bars, seconds, the tempo it was recorded at, mono or stereo, sample rate, and when. At another tempo a take plays faster or slower, and its pitch follows; a take you have <a href="#tune">tuned</a> keeps its pitch.</dd>
-<dt>⋯</dt><dd>Download as WAV, or Delete (Undo in the message brings it back).</dd>
+<dt>⋯</dt><dd>Move earlier, Move later, Download as WAV, or Delete (Undo in the message brings it back).</dd>
 </dl>
-<p>Click a waveform to open the take large: drag Start and End (with <kbd>⌘</kbd> or <kbd>Ctrl</kbd> to place them freely, <kbd>Shift</kbd> with the arrows to move a bar), set Snap, Normalize and Timing, Reset, and Play the loop.</p>
+<p>Click a waveform to open the take large: drag Start and End (with <kbd>⌘</kbd> or <kbd>Ctrl</kbd> to place them freely, <kbd>Shift</kbd> with the arrows to move a bar), set Loop or Once, Level, Snap, Normalize and Timing, Reset, and Play the loop.</p>
 <h3 id="zero">Zero snap</h3>
 <p>With Snap at <span class="ui">Zero</span>, Start and End go where you put them, then move to the nearest zero crossing (within 10 ms). Both sit where the wave rises through zero, so the end of the loop meets its start smoothly: no click at the join. The arrow keys step from crossing to crossing; <kbd>Shift</kbd> still moves a bar.</p>
+<h3 id="columns">Lots of takes: columns, and your own order</h3>
+<p>Three small icons at the top right of the takes show them in one, two or three columns. LUCY keeps the choice with your song. A phone always has one column.</p>
+<ul>
+<li><strong>One column:</strong> everything on the card.</li>
+<li><strong>Two columns:</strong> Play, the waveform with Start and End, length, Loop or Once, and Level.</li>
+<li><strong>Three columns:</strong> Play, the waveform, length and Level.</li>
+</ul>
+<p>Whatever a smaller card leaves out is in the take opened large: click its waveform.</p>
+<p>Drag a card to move it, by anything but its controls; the others make room. On a touchscreen, hold the card a moment first. <kbd>Esc</kbd> puts it back. Takes that are playing play on. A new take always comes first.</p>
+
 <h3 id="together">Play takes together</h3>
 <p>Over the takes, choose how they play:</p>
 <ul>
