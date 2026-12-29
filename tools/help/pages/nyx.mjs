@@ -123,7 +123,16 @@ export default {
 <dt>More</dt><dd>The tempo used, Choke (a new slice stops the last) and Snap to hits.</dd>
 <dt>Clean edges</dt><dd>Re-cuts the slices at the quiet point before each hit, so a slice played alone doesn't click.</dd>
 </dl>
-<p>A <strong>break</strong> chopped to pads gets its own panel. Each slice is sorted as kick, snare, hat or other (tap a tag to change it). <span class="ui">Pattern</span> rolls a new rhythm from the same hits, kicks near the downbeats and snares on the backbeats; Amount morphs from the break as played (0) to all new (100); Keep protects the kick on 1, the snares on 2 and 4, or all of bar 1. <span class="ui">FX</span> puts stutter, reverse, pitch, stretch or gate on some hits. Everything works while stopped: a roll plays the two bars once so you hear it. The panel also sets Crunch, first in the Hacks, for an old sampler's grit.</p>
+<p><strong>Remix</strong> shows on a pad that holds a loop of one or two bars (a longer one gives its first two). One press puts its hits on pads and plays a first new version. A break chopped to pads by hand gets the same panel.</p>
+<ul>
+<li><strong>Threads:</strong> the break as played is on top, the new version below, and a thread joins each new hit to where it came from. Each hit is sorted as kick, snare, hat or other; tap its tag to change it.</li>
+<li><span class="ui">Close</span> to <span class="ui">Far</span> sets how far a version goes from the break; <span class="ui">Dry</span> to <span class="ui">FX</span> sets how many hits get stutter, reverse, pitch, stretch or gate. <span class="ui">Roll again</span> gives another version.</li>
+<li>Drag a hit from the top row down, or click one below to swap it, give it an effect or silence it. What you set by hand has a dot and stays through every roll, until you press <span class="ui">Give back</span>.</li>
+<li><strong>Versions:</strong> every version you land on is saved with your song: the latest 24, and up to 40 you star. Click one to go back to it. Undo never removes a version.</li>
+<li><span class="ui">New</span> and <span class="ui">As played</span> compare the two. On a wide screen the corner icon gives Threads the whole page; Esc goes back.</li>
+<li><span class="ui">More</span> keeps bar 1 as played, picks the effects a roll may use, and sets Crunch, first in the Hacks, for an old sampler's grit.</li>
+</ul>
+<p>It all works while stopped: a change plays the two bars once so you hear it.</p>
 
 <h2 id="instrument">Instrument mode</h2>
 <p>Play one sampled instrument, like a piano or an oboe, from a scale grid on the pads and from the keys.</p>
