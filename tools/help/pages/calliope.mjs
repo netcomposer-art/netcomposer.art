@@ -65,7 +65,7 @@ export default {
 <dt>Enlarge</dt><dd>The arrows beside the tabs, on a wide screen: the rings across the whole Generator, with each chord's notes and a keyboard. <kbd>Esc</kbd> brings the rest back.</dd>
 </dl>
 <h3 id="played">Played</h3>
-<p>The chords you play on the rings collect in a row, up to sixteen, each with the notes you heard. Play these and Send to LUPA use those same notes. Drag a chord's right edge to make it last 1, 2 or 4 bars. Click one to hear it; × takes it out.</p>
+<p>The chords you play on the rings collect in a row, each with the notes you heard. It keeps the last sixteen: after that, each new chord goes on the end and the oldest drops off the front. To keep a progression, send it to LUPA or put it on pads. Play these and Send to LUPA use those same notes. Drag a chord's right edge to make it last 1, 2 or 4 bars. Click one to hear it; × takes it out.</p>
 <dl class="controls">
 <dt>Play these</dt><dd>Plays the row round and round, with your Rhythm, into the Targets that are on.</dd>
 <dt>Send to LUPA</dt><dd>Adds the row to <a href="/help/lupa/">LUPA</a>'s song as a pass, as each Synth in Targets plays it. An empty song becomes as long as the chords; a loop that doesn't fit them gets longer. OLIVE and NYX aren't part of the pass.</dd>
