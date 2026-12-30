@@ -50,9 +50,20 @@ export default {
 <p>The sixteen sounds. Keys <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> play pads 1 to 8; with <kbd>Shift</kbd>, 9 to 16. From a MIDI keyboard, C3 to D♯4 play pads 1 to 16.</p>
 <ul>
 <li><strong>Tap</strong> a pad to play it. While it plays, <span class="ui">■</span> stops it; <kbd>Esc</kbd> stops every pad.</li>
-<li><strong>Load</strong>: tap an empty pad, or drop an audio file on it. An empty pad looks striped, with a dashed edge.</li>
-<li><strong>Double-click</strong> a name to rename. <strong>Long-press</strong> or right-click to load or remove. <kbd>Delete</kbd> removes. <strong>Drag</strong> to swap two pads.</li>
+<li><strong>Load</strong>: tap an empty pad, or drop an audio file on it. An empty pad looks striped, with a dashed edge. Several files at once become a <a href="#folders">folder</a>.</li>
+<li><strong>Double-click</strong> a name to rename. <strong>Long-press</strong> or right-click to load or remove. <kbd>Delete</kbd> removes. <strong>Drag</strong> to swap two pads, or to put one in a folder of sounds.</li>
 <li>A letter badge shows the pad's <strong>choke group</strong>: pads with the same letter cut each other off, like open and closed hats.</li>
+</ul>
+
+<h3 id="folders">Folders</h3>
+<p>A folder keeps up to sixteen sounds on one pad, with their steps, so a kit can hold more than sixteen. <a href="#chop">Remix</a> makes one from a loop; you can make one from any sounds.</p>
+<ul>
+<li><strong>Make one:</strong> press <span class="ui">Pick pads</span>, tick the pads that belong together, then <span class="ui">Put in a folder</span>. Or drop several files, or a folder from your computer, on a pad. If that pad has a sound, the new folder takes the next empty pad.</li>
+<li><strong>Open and close</strong> it with its icon. Open, the pads, their keys and your MIDI pads play what's inside. <kbd>Esc</kbd> closes it. It plays on either way.</li>
+<li><strong>Hear it:</strong> while NYX is stopped, the folder's name or pad plays its two bars once; again stops it.</li>
+<li><strong>Add</strong> a sound by dragging its pad onto the folder. <strong>Take out:</strong> open the folder, <span class="ui">Pick pads</span>, then <span class="ui">Move to the kit</span>. <span class="ui">Ungroup</span> puts all its sounds back on empty pads. Each has an Undo.</li>
+<li><strong>Level</strong>, on every open folder, turns all of it up or down, over each pad's own level. Double-click for 0 dB. Type over the folder's name to rename it.</li>
+<li>One NYX holds up to four folders, remixes included.</li>
 </ul>
 
 <h2 id="library">Library</h2>
@@ -128,7 +139,7 @@ export default {
 <li><strong>The folder icon</strong>, on the row and on the pad, opens and closes the folder. <strong>Its name</strong> plays the loop.</li>
 <li><strong>Open:</strong> the sixteen pads, their keys and your MIDI pads play the slices, which show under the folder on the grid. <strong>Closed</strong> (<span class="ui">Close</span> or <kbd>Esc</kbd>): they are your kit's again. The remix plays in the loop's place either way.</li>
 <li><span class="ui">M</span> and <span class="ui">S</span> on the folder mute or solo all of it; each slice has its own too.</li>
-<li>One NYX holds up to four folders of sixteen slices, one open at a time. <span class="ui">Back to one loop</span> takes a folder away, with an Undo.</li>
+<li>Up to sixteen slices in a folder, one folder open at a time. <span class="ui">Back to one loop</span> takes a folder away, with an Undo.</li>
 </ul>
 <p>With a folder open, Threads is under the pads. A break chopped to pads by hand gets the same panel.</p>
 <ul>
