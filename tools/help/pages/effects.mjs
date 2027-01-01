@@ -6,7 +6,7 @@ export default {
   nav: "Effects",
   title: "Effects (Hacks)",
   description:
-    "Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width, Panner and Filter, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.",
+    "Every TRIKI effect and its controls: Delay, Reverb, Hall, Ensemble, Gate, Crunch, Flanger, Chorus, Phaser, EQ, Drive, Compressor, Width, Panner, Filter and Sidechain, plus ASTRID's Juno chorus and Choir, Mix inserts and sends.",
   lede: "TRIKI calls its effects Hacks. Every instrument and the Mix use the same effects, so a Delay sounds the same wherever you add it.",
   body: `
 <h2 id="where">Where effects live</h2>
@@ -18,7 +18,7 @@ export default {
 <tr><td><a href="/help/olive/#hacks">OLIVE</a> Hacks</td><td>Drive, Delay.</td></tr>
 <tr><td><a href="/help/nyx/#hacks">NYX</a> Hacks</td><td>Crunch, Filter, Drive, Compressor, in that order.</td></tr>
 <tr><td><a href="/help/lucy/#hacks">LUCY</a> Hacks</td><td>EQ, Compressor.</td></tr>
-<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Chorus, Compressor, Crunch, Delay, Drive, Ensemble, EQ, Filter, Flanger, Gate, Hall, Panner, Phaser, Reverb, Width (in the Add menu's alphabetical order).</td></tr>
+<tr><td><a href="#mix-inserts">Mix inserts</a></td><td>Each channel and the master: Chorus, Compressor, Crunch, Delay, Drive, Ensemble, EQ, Filter, Flanger, Gate, Hall, Panner, Phaser, Reverb, Sidechain (channels only), Width (in the Add menu's alphabetical order).</td></tr>
 <tr><td><a href="#sends">Mix sends</a></td><td>A · Reverb and B · Delay, shared by every channel.</td></tr>
 </tbody>
 </table>
@@ -203,6 +203,20 @@ ${fx([
   ["Phase (More)", "Where in its trip it starts. Two Panners 180° apart move opposite ways.", "0 to 360°"],
   ["Smooth (More)", "How gently it glides to each new place.", "1 to 500 ms · default 20 ms"],
   ["Stereo in (More)", "For stereo sounds: Move carries the whole image across; Balance fades the far side.", "Move, Balance"],
+])}
+
+<h2 id="sidechain">Sidechain</h2>
+<p>Makes room in one channel for another: a pad that steps back while a voice sings, or a bass that ducks under the kick. Put it on the channel that should give way and pick the one it listens to. It hears that channel before its effects, fader and mute, so a muted kick can still pump a bass. In the Studio's Mix inserts, on channels.</p>
+<p>In the graph, the bars are what it hears and the curve hanging from the top is what it takes away just now. Drag the two lines to set the range it works in. The headphones play only what it hears, to your speakers; Rec, Keep and Grab still get the mix.</p>
+${fx([
+  ["Preset", "Room for a voice, Kick over bass, Pump, Gentle dip.", ""],
+  ["Listens to", "The channel it makes room for.", "Any other channel"],
+  ["Carve or Duck", "Carve takes out only the tones the other channel is using. Duck turns the whole sound down.", ""],
+  ["Amount", "How much it takes away.", "0 to 100% · default 60%"],
+  ["Attack", "How fast it makes room.", "1 to 200 ms · default 12 ms"],
+  ["Release", "How fast the sound comes back.", "10 ms to 1.5 s · default 140 ms"],
+  ["Works on", "The whole stereo picture, only its middle (where a voice sits), or only its sides.", "All, Middle, Sides"],
+  ["From, Up to (More)", "The range as numbers.", "30 Hz to 16 kHz"],
 ])}
 
 <h2 id="astrid-only">ASTRID only: Juno chorus and Choir</h2>

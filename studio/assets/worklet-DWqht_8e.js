@@ -99,10 +99,10 @@ var L_PRE = 0, L_IN = 1, L_AP1 = 5, L_D1 = 7, L_AP2 = 9, L_D2 = 11, N_LINES = 13
 var PLATE_IG = [0.75, 0.75, 0.625, 0.625];
 
 /** Unit type codes (the engine's numbers for the catalog's types). */
-var UNIT = { drive: 0, delay: 1, plate: 2, eq: 3, compressor: 4, width: 5, flanger: 6, chorus: 7, phaser: 8, lowpass: 9, highpass: 10, bandpass: 11, hall: 12, ensemble: 13, gate: 14, crunch: 15, panner: 16, filter: 17 };
-var UNIT_TYPES = ['drive', 'delay', 'plate', 'eq', 'compressor', 'width', 'flanger', 'chorus', 'phaser', 'lowpass', 'highpass', 'bandpass', 'hall', 'ensemble', 'gate', 'crunch', 'panner', 'filter'];
+var UNIT = { drive: 0, delay: 1, plate: 2, eq: 3, compressor: 4, width: 5, flanger: 6, chorus: 7, phaser: 8, lowpass: 9, highpass: 10, bandpass: 11, hall: 12, ensemble: 13, gate: 14, crunch: 15, panner: 16, filter: 17, sidechain: 18 };
+var UNIT_TYPES = ['drive', 'delay', 'plate', 'eq', 'compressor', 'width', 'flanger', 'chorus', 'phaser', 'lowpass', 'highpass', 'bandpass', 'hall', 'ensemble', 'gate', 'crunch', 'panner', 'filter', 'sidechain'];
 /** Params per unit (k = 0 is the on flag). */
-var UNIT_NPARAMS = [9, 13, 6, 14, 6, 3, 5, 5, 6, 2, 3, 4, 9, 7, 16, 4, 10, 13];
+var UNIT_NPARAMS = [9, 13, 6, 14, 6, 3, 5, 5, 6, 2, 3, 4, 9, 7, 16, 4, 10, 13, 9];
 
 /** ctl() ops. Results are small integers (1 = true), never doubles. */
 var OP_NONE = 0, OP_CLEAR = 1, OP_FADE_BEGIN = 2, OP_FADE_WORK = 3, OP_FADE_DONE = 4, OP_FADE_IDLE = 5,
@@ -130,7 +130,10 @@ function createFxEnv(sampleRate, opts) {
     // The Studio's Global LFOs (the Panner's From): 0 given (1) or not, then 8 values per LFO from 1 + 8 n: wave
     // (nc-notes LFO_WAVES order), sync (1) or Hz, Hz, sync beats, grid beats (0 off), amount, offset (encodeGlobalLfos).
     L: new Float64Array(33),
-    mod: null
+    mod: null,
+    // What the Sidechain hears (createFxCore({ keyInputs: true })): this block's left and right per key input, silence when
+    // nothing is connected. Set once per block by the slot chain.
+    KL: [], KR: []
   };
   E.T[0] = 120;
   E.B[1] = o.startFrame > 0 ? Math.round(o.startFrame) : 0; E.B[2] = 2 / sr; E.B[3] = E.B[1]; E.B[7] = 4;
@@ -2505,6 +2508,171 @@ function unitFilter(E) {
 }
 
 /** A new unit of type code t (UNIT) on env E. Allocates: call on the control path only. */
+// Sidechain (Peter, 2026-12-31: "a general purpose sidechain plug for mix channels"; nc-fx's own): makes room for another
+// channel, heard on a key input (E.KL / E.KR). Two ways, crossfaded by the smoothing below:
+//   Carve  the key's level in 32 bands (30 Hz to 16 kHz, equal on a log axis; two band-passes each, so a loud note
+//          doesn't leak into its neighbours; mean square) sets a cut
+//          in the same band here: 0 at SC_FLOOR_DB, the whole Amount SC_SPAN_DB above it. Each cut is
+//          H = 1 + (g - 1) BP, a bell whose pole doesn't move, so only one number per band glides, sample by sample:
+//          nothing to zipper, no delay, and a band at 0 dB is skipped.
+//   Duck   the key's level between Low and High sets one dip for the whole sound.
+// Cuts follow the key in dB, one-pole, with Attack going down and Release coming back, every SC_GRID samples and
+// linearly between. It works on the mid and the side: All, Middle or Sides.
+// k: 1 key input (1..N, 0 none), 2 mode (0 Carve, 1 Duck), 3 amount 0-1, 4 low Hz, 5 high Hz, 6 attack ms, 7 release ms,
+// 8 where (0 All, 1 Middle, 2 Sides).
+var SC_BANDS = 32, SC_LOW_HZ = 30, SC_HIGH_HZ = 16000, SC_GRID = 32;
+/** The listening band-passes' Q (a pair: neighbours cross 3 dB down) and the cutting bells'. */
+var SC_LISTEN_Q = 3.6, SC_CUT_Q = 2.2;
+/** The most one band is cut and the whole sound is dipped, at Amount 100 %. Neighbouring cuts add up. */
+var SC_CUT_DB = 16, SC_DUCK_DB = 30;
+var SC_FLOOR_DB = -56, SC_SPAN_DB = 40, SC_DUCK_FLOOR_DB = -38, SC_DUCK_SPAN_DB = 30;
+function unitSidechain(E) {
+  var sr = E.sr, IO = E.IO, N = SC_BANDS, D = new Float64Array(2);
+  // 0 on, 1 onT, 2 slept, 3 key, 4 mode, 5 amount, 6 low, 7 high, 8 attack ms, 9 release ms, 10 where, 11 grid count,
+  // 12 dip dB, 13 dip gain - 1 now, 14 its step, 15 mid weight, 16 side weight, 17 bands cutting, 18 key heard lately, 19-20 the bands listened to (from, to before)
+  var A = new Float64Array(21);
+  // The bands: HZ; listening filter KA1-3 (state K1, K2, then K3, K4), power P, its smoothing PC; cutting filter CA1-3 (state per
+  // mid M1 M2 and side S1 S2); CUT dB, G gain - 1 now, GS its step.
+  var HZ = new Float64Array(N), KK = new Float64Array(N), KA1 = new Float64Array(N), KA2 = new Float64Array(N), KA3 = new Float64Array(N),
+    K1 = new Float64Array(N), K2 = new Float64Array(N), K3 = new Float64Array(N), K4 = new Float64Array(N), P = new Float64Array(N), PC = new Float64Array(N),
+    CK = new Float64Array(N), CA1 = new Float64Array(N), CA2 = new Float64Array(N), CA3 = new Float64Array(N),
+    M1 = new Float64Array(N), M2 = new Float64Array(N), S1 = new Float64Array(N), S2 = new Float64Array(N),
+    CUT = new Float64Array(N), G = new Float64Array(N), GS = new Float64Array(N);
+  // For the card: 0 dip dB, then the key's level per band (dB), then the cut per band (dB).
+  var VIEW = new Float32Array(1 + 2 * N), GR = new Float64Array(1);
+  for (var j = 0; j < N; j++) {
+    HZ[j] = SC_LOW_HZ * Math.pow(SC_HIGH_HZ / SC_LOW_HZ, (j + 0.5) / N);
+    var w = Math.tan(PI * Math.min(HZ[j], sr * 0.45) / sr);
+    KK[j] = 1 / SC_LISTEN_Q; KA1[j] = 1 / (1 + w * (w + KK[j])); KA2[j] = w * KA1[j]; KA3[j] = w * KA2[j];
+    CK[j] = 1 / SC_CUT_Q; CA1[j] = 1 / (1 + w * (w + CK[j])); CA2[j] = w * CA1[j]; CA3[j] = w * CA2[j];
+    PC[j] = fxCoef(Math.max(0.004, 1.5 / HZ[j]), sr);
+  }
+  function init() { A.fill(0); A[5] = 0.6; A[6] = 180; A[7] = 9000; A[8] = 12; A[9] = 140; A[15] = 1; A[16] = 1; }
+  init();
+  function clear() {
+    K1.fill(0); K2.fill(0); K3.fill(0); K4.fill(0); P.fill(0); M1.fill(0); M2.fill(0); S1.fill(0); S2.fill(0); CUT.fill(0); G.fill(0); GS.fill(0);
+    A[11] = 0; A[12] = 0; A[13] = 0; A[14] = 0; A[17] = 0; A[18] = 0; VIEW.fill(0); GR[0] = 0;
+  }
+  function set(k, snap) {
+    var x;
+    if (k === 0) { x = E.V[0] ? 1 : 0; E.V[0] = x; if (x && A[2] === 1) { clear(); A[2] = 0; } A[1] = x; if (snap) A[0] = x; return true; }
+    switch (k) {
+      case 1: if (!(E.V[1] = 0, E.V[2] = 8, take(E))) return false; A[3] = E.V[0] = Math.round(E.V[0]); return true;
+      case 2: if (!(E.V[1] = 0, E.V[2] = 1, take(E))) return false; A[4] = E.V[0] = E.V[0] >= 0.5 ? 1 : 0; return true;
+      case 3: if (!(E.V[1] = 0, E.V[2] = 1, take(E))) return false; A[5] = E.V[0]; return true;
+      case 4: if (!(E.V[1] = 20, E.V[2] = 20000, take(E))) return false; A[6] = E.V[0]; return true;
+      case 5: if (!(E.V[1] = 20, E.V[2] = 20000, take(E))) return false; A[7] = E.V[0]; return true;
+      case 6: if (!(E.V[1] = 0.1, E.V[2] = 1000, take(E))) return false; A[8] = E.V[0]; return true;
+      case 7: if (!(E.V[1] = 1, E.V[2] = 5000, take(E))) return false; A[9] = E.V[0]; return true;
+      case 8:
+        if (!(E.V[1] = 0, E.V[2] = 2, take(E))) return false;
+        A[10] = E.V[0] = Math.round(E.V[0]);
+        if (snap) { A[15] = A[10] === 2 ? 0 : 1; A[16] = A[10] === 1 ? 0 : 1; }
+        return true;
+    }
+    return false;
+  }
+  /** Every SC_GRID samples: the key's levels to where each cut goes next. */
+  function follow() {
+    var down = 1 - Math.exp(-SC_GRID * 1000 / (A[8] * sr)), up = 1 - Math.exp(-SC_GRID * 1000 / (A[9] * sr));
+    var carve = A[4] === 0 ? A[5] * SC_CUT_DB : 0, lo = A[6], hi = A[7], sum = 0, cutting = 0, most = 0, b0 = N, b1 = 0, b, db, want, c, g;
+    for (b = 0; b < N; b++) {
+      if (HZ[b] < lo || HZ[b] > hi) { // out of its range: not listened to
+        P[b] = 0; K1[b] = 0; K2[b] = 0; K3[b] = 0; K4[b] = 0;
+      } else { if (b < b0) b0 = b; b1 = b + 1; }
+      if (P[b] < 1e-14) P[b] = 0;
+      db = P[b] > 0 ? 4.342944819032518 * Math.log(P[b]) : -140;
+      VIEW[1 + b] = db;
+      want = 0;
+      if (HZ[b] >= lo && HZ[b] <= hi) {
+        sum += P[b];
+        want = (db - SC_FLOOR_DB) / SC_SPAN_DB;
+        want = want <= 0 ? 0 : -(want > 1 ? 1 : want) * carve;
+      }
+      c = CUT[b];
+      c += (want - c) * (want < c ? down : up);
+      if (want === 0 && c > -0.001) c = 0;
+      CUT[b] = c;
+      VIEW[1 + N + b] = c;
+      if (c < most) most = c;
+      g = c === 0 ? 0 : Math.exp(c * 0.11512925464970229) - 1;
+      GS[b] = (g - G[b]) / SC_GRID;
+      if (g !== 0 || G[b] !== 0) cutting = b + 1;
+      else { M1[b] = 0; M2[b] = 0; S1[b] = 0; S2[b] = 0; }
+    }
+    A[17] = cutting; A[19] = b0; A[20] = b1;
+    want = 0;
+    if (A[4] === 1 && sum > 0) {
+      want = (4.342944819032518 * Math.log(sum) - SC_DUCK_FLOOR_DB) / SC_DUCK_SPAN_DB;
+      want = want <= 0 ? 0 : -(want > 1 ? 1 : want) * A[5] * SC_DUCK_DB;
+    }
+    c = A[12];
+    c += (want - c) * (want < c ? down : up);
+    if (want === 0 && c > -0.001) c = 0;
+    A[12] = c;
+    VIEW[0] = c;
+    if (c < most) most = c;
+    if (A[1] === 1 && -most > GR[0]) GR[0] = -most;
+    g = c === 0 ? 0 : Math.exp(c * 0.11512925464970229) - 1;
+    A[14] = (g - A[13]) / SC_GRID;
+  }
+  function settleAll() { settle(A, 0); }
+  function step(i) {
+    if (!begin(E, A, D)) return;
+    var b, v0, v1, v2, v3, g;
+    if (A[11] === 0) follow();
+    A[11] = A[11] + 1 >= SC_GRID ? 0 : A[11] + 1;
+    // Listen. Quiet for a second (every band-pass has rung out), it stops working until there is sound again.
+    var key = A[3] | 0, x = 0;
+    if (key > 0 && key <= E.KL.length) x = 0.5 * (E.KL[key - 1][i] + E.KR[key - 1][i]);
+    if (x !== x || x > 1e3 || x < -1e3) x = 0;
+    if (x > 1e-7 || x < -1e-7) A[18] = sr;
+    if (A[18] > 0) {
+      A[18]--;
+      for (b = A[19]; b < A[20]; b++) {
+        v3 = x - K2[b];
+        v1 = KA1[b] * K1[b] + KA2[b] * v3;
+        v2 = K2[b] + KA2[b] * K1[b] + KA3[b] * v3;
+        K1[b] = 2 * v1 - K1[b]; K2[b] = 2 * v2 - K2[b];
+        v3 = KK[b] * v1 - K4[b];
+        v1 = KA1[b] * K3[b] + KA2[b] * v3;
+        v2 = K4[b] + KA2[b] * K3[b] + KA3[b] * v3;
+        K3[b] = 2 * v1 - K3[b]; K4[b] = 2 * v2 - K4[b];
+        v0 = KK[b] * v1;
+        P[b] += (v0 * v0 - P[b]) * PC[b];
+      }
+      if (A[18] === 0) { K1.fill(0); K2.fill(0); K3.fill(0); K4.fill(0); P.fill(0); }
+    }
+    A[13] += A[14];
+    if (A[17] === 0 && A[13] < 1e-12 && A[13] > -1e-12) { // nothing to take: the sound as it is
+      A[13] = 0; IO[0] = D[0]; IO[1] = D[1]; finish(IO, D, A); return;
+    }
+    var wm = A[15] += ((A[10] === 2 ? 0 : 1) - A[15]) * E.kFast, ws = A[16] += ((A[10] === 1 ? 0 : 1) - A[16]) * E.kFast;
+    var m = 0.5 * (D[0] + D[1]), s = 0.5 * (D[0] - D[1]), n = A[17];
+    for (b = 0; b < n; b++) {
+      g = G[b] += GS[b];
+      if (g === 0) continue;
+      g *= CK[b];
+      v3 = m - M2[b];
+      v1 = CA1[b] * M1[b] + CA2[b] * v3;
+      v2 = M2[b] + CA2[b] * M1[b] + CA3[b] * v3;
+      M1[b] = 2 * v1 - M1[b]; M2[b] = 2 * v2 - M2[b];
+      m += g * wm * v1;
+      v3 = s - S2[b];
+      v1 = CA1[b] * S1[b] + CA2[b] * v3;
+      v2 = S2[b] + CA2[b] * S1[b] + CA3[b] * v3;
+      S1[b] = 2 * v1 - S1[b]; S2[b] = 2 * v2 - S2[b];
+      s += g * ws * v1;
+    }
+    m *= 1 + A[13] * wm; s *= 1 + A[13] * ws;
+    IO[0] = m + s; IO[1] = m - s;
+    finish(IO, D, A);
+  }
+  var u = unitBase(18, step, set, clear, [A], settleAll);
+  u.gr = GR; u.view = VIEW;
+  return u;
+}
+
 function createUnit(E, t) {
   switch (t) {
     case 0: return unitDrive(E);
@@ -2525,6 +2693,7 @@ function createUnit(E, t) {
     case 15: return unitCrunch(E);
     case 16: return unitPanner(E);
     case 17: return unitFilter(E);
+    case 18: return unitSidechain(E);
   }
   return null;
 }
@@ -2921,8 +3090,8 @@ function createFxDsp(sampleRate, opts) {
 //     it reads the clock once every 4096 loop turns, so a plugin's ordinary loops cost a decrement each.
 // Every buffer is made when the unit is made (on the control path); run() allocates nothing.
 
-/** Plugin unit type codes start here (after the 18 built-in units, UNIT_TYPES). */
-var PLUGIN_BASE = 18;
+/** Plugin unit type codes start here (after the 19 built-in units, UNIT_TYPES). */
+var PLUGIN_BASE = 19;
 /** The most frames a plugin's process() is given at once. */
 var PLUGIN_BLOCK = 128;
 /** Params a plugin may have (the chain's 16 per box, less the on flag). */
@@ -3132,14 +3301,14 @@ var EV_BEAT = -3;     // the beat clock's line-up (Gate): beat v at the event's 
 var EV_FREE = -4;     // the beat clock runs free from the event's frame (the transport stopped)
 var EV_BAR = -5;      // beats per bar (1/8T restarts each bar)
 var MAXK = 16;        // params per box in the event index (b * MAXK + k)
-var NTYPES = 18;
+var NTYPES = 19;
 var MAX_SLOTS = 8;
 var METER_STRIDE = 4; // takeMeter(): uid, input, output, gain reduction per effect
 
 /**
  * @param {number} sampleRate
  * @param {{slots?: number, bypassMode?: 'hold'|'run', limiter?: 'lookahead'|'soft'|'off', preGain?: number,
- *   maxDelaySeconds?: number, startFrame?: number}} [opts]
+ *   maxDelaySeconds?: number, startFrame?: number, keys?: number}} [opts]
  */
 function createFxChainDsp(sampleRate, opts) {
   var o = opts || {};
@@ -3178,6 +3347,9 @@ function createFxChainDsp(sampleRate, opts) {
   var LFREE = new Int32Array(NL), LTOP = new Int32Array(1);
   for (var l0 = 0; l0 < NL; l0++) LFREE[l0] = NL - 1 - l0;
   LTOP[0] = NL;
+  // Key inputs (the Sidechain): how many, and the silence an unconnected one hears.
+  var KEYS = o.keys > 0 ? Math.min(MAX_SLOTS, Math.floor(o.keys)) : 0, NOKEY = new Float32Array(MOD_GRID < 128 ? 128 : MOD_GRID);
+  for (var k0 = 0; k0 < KEYS; k0++) { E.KL.push(NOKEY); E.KR.push(NOKEY); }
   var ZCV = new Float32Array(MOD_GRID);
   function zeroCv(n) { if (ZCV.length < n) ZCV = new Float32Array(n); return ZCV; }
   var Q = createQueue(0, null);
@@ -3544,7 +3716,22 @@ function createFxChainDsp(sampleRate, opts) {
     getTempo: function () { return T[0]; },
     /** As createFxDsp's: instant (every effect's state, as ASTRID's ncChainClear) or fadeMs (delay and reverb tails). */
     clear: function (frame, fadeMs) { return schedule(EV_CLEAR, fadeMs > 0 ? fadeMs : 0, frame, 0); },
-    process: function (inL, inR, outL, outR, frames, blockFrame, mod) {
+    /** What the Sidechain `uid` hears and takes, into `out` (Float32Array of 65; units.js VIEW). False: no such effect. */
+    takeView: function (uid, out) {
+      var b = boxOf(uid | 0), v = b < 0 ? null : CUR[b].view;
+      if (!v) return false;
+      out.set(v);
+      return true;
+    },
+    /** `keys`: the node's inputs and `keyAt`, the first one that is a key (the Sidechain listens to them by number). */
+    process: function (inL, inR, outL, outR, frames, blockFrame, mod, keys, keyAt) {
+      if (KEYS > 0) {
+        if (NOKEY.length < frames) NOKEY = new Float32Array(frames);
+        for (var q = 0; q < KEYS; q++) {
+          var kin = keys && keys.length > keyAt + q ? keys[keyAt + q] : null, kl = kin && kin.length > 0 && kin[0].length >= frames ? kin[0] : NOKEY;
+          E.KL[q] = kl; E.KR[q] = kin && kin.length > 1 && kin[1].length >= frames ? kin[1] : kl;
+        }
+      }
       var start = blockFrame === undefined || blockFrame === null ? T[1] : +blockFrame;
       var b, m, any = false;
       for (b = 0; b < NB; b++) if (STATE[b] === 2 && CUR[b].ctl(OP_MOD_ON, 0) === 1) any = true;
@@ -3605,6 +3792,9 @@ class NcFxProcessor extends AudioWorkletProcessor {
     var eo = { bypassMode: po.bypassMode, limiter: po.limiter, preGain: po.preGain, maxDelaySeconds: po.maxDelaySeconds, startFrame: currentFrame };
     this.slots = typeof po.slots === 'number' && po.slots > 0;
     if (this.slots) eo.slots = po.slots;
+    // Key inputs (the Sidechain): the node's inputs from keyAt on.
+    this.keyAt = 0;
+    if (this.slots && po.keys > 0) { eo.keys = po.keys; this.keyAt = po.keyAt > 0 ? po.keyAt : 1; }
     this.dsp = this.slots ? createFxChainDsp(sampleRate, eo) : createFxDsp(sampleRate, eo);
     if (typeof po.bpm === 'number') this.dsp.setTempo(po.bpm, 0, true);
     if (this.slots) { if (po.chain) this.sync(po.chain, po.order || [], 0); }
@@ -3623,6 +3813,9 @@ class NcFxProcessor extends AudioWorkletProcessor {
     this.mBuf = new Float32Array(this.dsp.meterSize);
     this.mMsg = { t: 'lv', d: this.mBuf };
     this.mQuiet = false;
+    // A Sidechain on screen (its uid): what it hears and takes, METER_S apart, as { t: 'sc', u, d }.
+    this.vUid = 0; this.vN = 0;
+    this.vMsg = { t: 'sc', u: 0, d: new Float32Array(65) };
     // Plugin failures (src/plugin-host.js): uid, code pairs, posted as { t: 'perr', d } when one happens (rare).
     if (this.slots) { this.eBuf = new Int32Array(2 * (2 * this.dsp.slots + 2)); this.eMsg = { t: 'perr', d: this.eBuf, n: 0 }; }
     // Calls made on the main thread before this node existed, in call order. A time at or before the
@@ -3634,7 +3827,7 @@ class NcFxProcessor extends AudioWorkletProcessor {
         var m = pend[k];
         if (!m || typeof m !== 'object') continue;
         // A meter opened before the node existed (a card drawn before the sound starts): taps on, as a live message.
-        if (m.t === 'meter') { this.onMessage(m); continue; }
+        if (m.t === 'meter' || m.t === 'view') { this.onMessage(m); continue; }
         var f = typeof m.when === 'number' && m.when > 0 ? Math.round(m.when * sampleRate) : 0;
         if (f <= currentFrame) this.dispatch(m, 0, true);
         else this.dispatch(m, f, !!m.snap);
@@ -3655,6 +3848,7 @@ class NcFxProcessor extends AudioWorkletProcessor {
       this.dsp.meter(this.mOn);
       return;
     }
+    if (m.t === 'view') { this.vUid = m.uid | 0; this.vN = 0; return; }
     if (m.t === 'dispose') { this.alive = false; this.port.onmessage = null; return; }
     this.dispatch(m, frame, !!m.snap);
   }
@@ -3705,9 +3899,9 @@ class NcFxProcessor extends AudioWorkletProcessor {
     // Input 1 is the mod input (createFxCore({ modInput: true })): its channel 0. A never-connected fx.modInput still
     // feeds silence (the browser hands over silent channels), so mod is a zero buffer then, which renders the same as
     // no mod; null only when input 1 has no channels (e.g. after fx.modInput.disconnect()) or the node has one input.
-    var mi = inputs.length > 1 ? inputs[1] : null;
+    var mi = inputs.length > 1 && this.keyAt !== 1 ? inputs[1] : null;
     var mod = mi && mi.length > 0 ? mi[0] : null;
-    this.dsp.process(inL, inR, out[0], out.length > 1 ? out[1] : null, out[0].length, currentFrame, mod);
+    this.dsp.process(inL, inR, out[0], out.length > 1 ? out[1] : null, out[0].length, currentFrame, mod, inputs, this.keyAt);
     var ck = this.dsp.clock;
     if (ck[6] !== this.cSeen) {
       this.cSeen = ck[6];
@@ -3716,6 +3910,10 @@ class NcFxProcessor extends AudioWorkletProcessor {
       this.port.postMessage(this.cMsg);
     }
     if (this.slots && this.dsp.errorsPending[0] > 0) { this.eMsg.n = this.dsp.takeErrors(this.eBuf); this.port.postMessage(this.eMsg); }
+    if (this.vUid > 0) {
+      this.vN += out[0].length;
+      if (this.vN >= this.mEvery) { this.vN = 0; if (this.dsp.takeView(this.vUid, this.vMsg.d)) { this.vMsg.u = this.vUid; this.port.postMessage(this.vMsg); } }
+    }
     if (this.mOn) {
       this.mN += out[0].length;
       if (this.mN >= this.mEvery) {
